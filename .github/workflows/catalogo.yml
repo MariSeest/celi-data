@@ -32,18 +32,37 @@ jobs:
         run: |
           if [ -f data/SG_ORD_PROD.pdf ]; then python scripts/parse_registro.py data/SG_ORD_PROD.pdf data/registro.csv; fi
 
-      - name: Costruisci il catalogo
-        run: python scripts/build_catalog.py --out out
+      # Scarica il file di Open Food Facts UNA volta sola (leggerlo a pezzi da internet fa scattare
+      # il limite di richieste di Hugging Face: errore 429). Riprova da solo se il server è occupato.
+      - name: Scarica Open Food Facts
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          AUTH=(); if [ -n "$HF_TOKEN" ]; then AUTH=(-H "Authorization: Bearer $HF_TOKEN"); fi
+          curl -L --fail --retry 8 --retry-delay 60 --retry-all-errors "${AUTH[@]}" \
+            -o food.parquet https://huggingface.co/datasets/openfoodfacts/product-database/resolve/main/food.parquet
+          ls -lh food.parquet
 
-      - name: Aggiorna Supabase
+      - name: Costruisci il catalogo
+        run: python scripts/build_catalog.py --parquet food.parquet --out out
+
+      - name: Aggiorna il catalogo su Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python scripts/upload_catalog.py out/catalog.csv
+
+      # Registro e locali vanno caricati anche se il catalogo fallisce
+      - name: Aggiorna il Registro su Supabase
+        if: always()
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
         run: |
-          python scripts/upload_catalog.py out/catalog.csv
           if [ -f data/registro.csv ]; then python scripts/upload_registro.py data/registro.csv "$(cat data/registro_data.txt 2>/dev/null)" out/registro_ean.csv; fi
 
       - name: Locali senza glutine (OpenStreetMap)
+        if: always()
         continue-on-error: true   # se Overpass è lento non blocca il resto
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
