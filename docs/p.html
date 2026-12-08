@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prodotto condiviso – Celì</title>
+<meta property="og:title" content="Prodotto condiviso con Celì">
+<meta property="og:description" content="Quanto è affidabile per chi è celiaco, intollerante al lattosio o vegano.">
+<style>
+/* VOICE: chiaro e prudente, come un'etichetta letta ad alta voce
+   IDEA: la scheda del prodotto vista nell'app, in versione web
+   PICTURE: tre righe colorate con il punteggio
+   COLOUR/TYPE: bianco, barra rossa, testo nero; font di sistema
+   LAYOUT: colonna unica 560px */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#f2f2f2);--mut:light-dark(#5f5f5f,#a8a8a8);--card:light-dark(#f5f5f5,#1e1e1e);--red:#c8102e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{background:var(--red);color:#fff;padding:16px max(5vw,16px);font-weight:700;font-size:20px}
+main{max-width:560px;margin:0 auto;padding:20px max(5vw,16px) 48px}
+h1{font-size:26px;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+.brand{color:var(--mut);margin:0 0 18px}
+.row{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:16px;padding:12px 14px;margin:10px 0}
+.pct{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex:none;font-variant-numeric:tabular-nums}
+.row b{display:block}.row span{color:var(--mut);font-size:15px}
+.ssn{display:inline-block;background:light-dark(#e6f0ff,#13284d);color:light-dark(#123c82,#b9d1ff);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600;margin-bottom:8px}
+.warn{margin-top:22px;padding:14px;border-radius:14px;background:light-dark(#fff6d6,#3a3214);font-size:15px}
+small{color:var(--mut)}
+</style>
+</head>
+<body>
+<header>Celì</header>
+<main id="m"><p>Carico il prodotto…</p></main>
+<script>
+const URL_DB = 'https://phwongvzznvsykgkfqym.supabase.co/rest/v1/';
+const KEY = 'sb_publishable_-KjiriVA8D6c5Y8xE4VPWw_Pcy00qxR';
+const COLORS = { A: '#0b7a4b', B: '#2fa866', C: '#d9a900', D: '#ef7d22', E: '#d7263d', X: '#8a8f98' };
+const TXT = {
+  glutine: ['Senza glutine', { A: 'Certificato', B: 'Senza glutine', C: 'Probabile', D: 'Attenzione', E: 'Contiene glutine', X: 'Dati insufficienti' }],
+  lattosio: ['Senza lattosio', { A: 'Senza lattosio', B: 'Naturalmente privo', C: 'Probabile', D: 'Attenzione', E: 'Contiene lattosio', X: 'Dati insufficienti' }],
+  vegano: ['Vegano', { A: 'Vegan certificato', B: 'Vegano dichiarato', C: 'Probabile', D: 'Attenzione', E: 'Non vegano', X: 'Dati insufficienti' }],
+};
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const ean = (new URLSearchParams(location.search).get('ean') || '').replace(/\D/g, '');
+const m = document.getElementById('m');
+const row = (mode, score, level) => {
+  const lv = level || 'X';
+  return `<div class="row"><div class="pct" style="background:${COLORS[lv]}">${score == null ? '—' : score + '%'}</div>
+    <div><b>${TXT[mode][0]}: ${TXT[mode][1][lv]}</b><span>Indice di affidabilità</span></div></div>`;
+};
+(async () => {
+  if (!ean) { m.innerHTML = '<p>Link non valido.</p>'; return; }
+  try {
+    const r = await fetch(`${URL_DB}catalog?ean=eq.${ean}&select=name,brand,score,level,lf_score,lf_level,veg_score,veg_level,registro`, { headers: { apikey: KEY } });
+    const [p] = await r.json();
+    if (!p) { m.innerHTML = `<h1>Prodotto ${esc(ean)}</h1><p>Questo prodotto non è ancora nel catalogo pubblico. Aprilo con l'app Celì per vederne i dettagli.</p>`; return; }
+    m.innerHTML = `<h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)} · ${esc(ean)}</p>
+      ${p.registro ? '<span class="ssn">Nel Registro nazionale: erogabile con buoni SSN</span>' : ''}
+      ${row('glutine', p.score, p.level)}${row('lattosio', p.lf_score, p.lf_level)}${row('vegano', p.veg_score, p.veg_level)}
+      <div class="warn">⚠︎ Informazioni indicative, non una garanzia: controlla sempre l'etichetta della confezione. Le ricette dei prodotti possono cambiare.</div>
+      <p><small>Dati da Open Food Facts (licenza ODbL), dal Registro nazionale del Ministero della Salute e dalla community di Celì. Celì non è affiliata né certificata dall'AIC.</small></p>`;
+  } catch (e) {
+    m.innerHTML = '<p>Non riesco a caricare il prodotto. Riprova più tardi.</p>';
+  }
+})();
+</script>
+</body>
+</html>

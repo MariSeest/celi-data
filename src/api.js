@@ -45,11 +45,14 @@ const fromRow = (d) => ({
 // Il flag "erogabile SSN" arriva dal catalogo leggero su Supabase.
 export async function getProduct(code) {
   const ean = normalizeCode(code);
-  const [own, cat] = await Promise.all([
+  const [own, cat, reg] = await Promise.all([
     supabase.from('products').select('*').eq('ean', ean).maybeSingle(),
     supabase.from('catalog').select('registro,price,category,ingr_hash').eq('ean', ean).maybeSingle(),
+    supabase.from('registro_by_ean').select('nome,codice,fonte').eq('ean', ean).limit(1).maybeSingle(),
   ]);
-  const extra = Object.fromEntries(Object.entries({ registro: !!cat.data?.registro, price: cat.data?.price, category: cat.data?.category, ingrHash: cat.data?.ingr_hash })
+  // Nel Registro: per abbinamento nome+etichetta (catalogo) o per codice confermato da 2 utenti
+  const inReg = !!cat.data?.registro || !!reg.data;
+  const extra = Object.fromEntries(Object.entries({ registro: inReg, registroInfo: reg.data || undefined, price: cat.data?.price, category: cat.data?.category, ingrHash: cat.data?.ingr_hash })
     .filter(([, v]) => v != null));
   if (own.data) return { ...fromRow(own.data), ...extra, registro: own.data.registro || extra.registro };
   const off = await offlineProduct(ean).catch(() => null);
@@ -199,6 +202,20 @@ export async function searchRegistro(q) {
     .or(`nome.ilike.%${q}%,impresa.ilike.%${q}%`).order('nome').limit(100);
   if (error) throw error;
   return { rows: data, aggiornato: data[0]?.aggiornato || '' };
+}
+export async function getDaTrovare(q) {
+  q = (q || '').replace(/[,()%*]/g, ' ').trim();
+  let req = supabase.from('registro_da_trovare').select('id,nome,impresa,codice').order('nome').limit(100);
+  if (q.length >= 2) req = req.or(`nome.ilike.%${q}%,impresa.ilike.%${q}%`);
+  const { data, error } = await req;
+  if (error) throw error;
+  return { rows: data, aggiornato: '' };
+}
+// "Questo codice a barre è questo prodotto del Registro": diventa ufficiale quando lo confermano 2 utenti diversi
+export async function linkRegistro(registroId, code) {
+  const { data, error } = await supabase.rpc('link_registro', { p_registro_id: registroId, p_ean: normalizeCode(code) });
+  if (error) throw error;
+  return data;   // 'in_attesa' | 'confermato'
 }
 export async function getRegistroVariazioni() {
   const { data, error } = await supabase.from('registro_variazioni').select('id,nome,impresa,codice,tipo,aggiornato')

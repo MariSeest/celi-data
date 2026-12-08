@@ -1,9 +1,10 @@
 // Registro nazionale degli alimenti senza glutine (Ministero della Salute): ricerca e variazioni.
 import { useEffect, useState } from 'react';
 import { View, FlatList, Pressable, StyleSheet } from 'react-native';
+import { router } from 'expo-router';
 import { useTheme } from '../src/theme';
 import Text, { Input } from '../src/Text';
-import { searchRegistro, getRegistroVariazioni } from '../src/api';
+import { searchRegistro, getRegistroVariazioni, getDaTrovare } from '../src/api';
 
 export default function Registro() {
   const { c } = useTheme(); const s = makeS(c);
@@ -14,8 +15,8 @@ export default function Registro() {
 
   useEffect(() => {
     const t = setTimeout(() => {
-      const p = tab === 'cerca' ? searchRegistro(q) : getRegistroVariazioni();
-      p.then((r) => { setRows(r.rows); setInfo(r.aggiornato); }).catch(() => setRows([]));
+      const p = tab === 'cerca' ? searchRegistro(q) : tab === 'trovare' ? getDaTrovare(q) : getRegistroVariazioni();
+      p.then((r) => { setRows(r.rows); if (r.aggiornato) setInfo(r.aggiornato); }).catch(() => setRows([]));
     }, 250);
     return () => clearTimeout(t);
   }, [q, tab]);
@@ -24,20 +25,26 @@ export default function Registro() {
     <View style={{ flex: 1, backgroundColor: c.bg, padding: 16, gap: 10 }}>
       <Text style={s.mut}>Prodotti senza glutine notificati al Ministero della Salute ed erogabili con i buoni SSN.{info ? ` Elenco aggiornato al ${info}.` : ''}</Text>
       <View style={s.seg}>
-        {[['cerca', 'Cerca'], ['variazioni', 'Novità e rimossi']].map(([k, l]) => (
+        {[['cerca', 'Cerca'], ['trovare', 'Da trovare'], ['variazioni', 'Novità']].map(([k, l]) => (
           <Pressable key={k} onPress={() => setTab(k)} style={[s.segB, tab === k && s.segOn]}>
             <Text style={tab === k ? { color: c.onDeep, fontWeight: '700' } : null}>{l}</Text>
           </Pressable>
         ))}
       </View>
-      {tab === 'cerca' && <Input value={q} onChangeText={setQ} placeholder="Cerca per prodotto o azienda (es. pane, Schär)" />}
+      {tab === 'trovare' && <Text style={s.mut}>Questi prodotti non hanno ancora un codice a barre nell'app. Se ne vedi uno al supermercato, scansionalo: con 2 conferme di persone diverse diventa riconoscibile per tutti.</Text>}
+      {tab !== 'variazioni' && <Input value={q} onChangeText={setQ} placeholder="Cerca per prodotto o azienda (es. pane, Schär)" />}
       <FlatList data={rows} keyExtractor={(r, i) => r.id ? String(r.id) : String(i)}
-        ListEmptyComponent={<Text style={[s.mut, { marginTop: 20 }]}>{tab === 'cerca' ? (q ? 'Nessun prodotto trovato.' : 'Scrivi almeno 2 lettere.') : 'Nessuna variazione registrata finora.'}</Text>}
+        ListEmptyComponent={<Text style={[s.mut, { marginTop: 20 }]}>{tab === 'variazioni' ? 'Nessuna variazione registrata finora.' : (q || tab === 'trovare' ? 'Nessun prodotto trovato.' : 'Scrivi almeno 2 lettere.')}</Text>}
         renderItem={({ item }) => (
           <View style={s.row}>
             {item.tipo && <Text style={[s.tag, { backgroundColor: item.tipo === 'aggiunto' ? '#0b7a4b' : '#d7263d' }]}>{item.tipo === 'aggiunto' ? 'Aggiunto' : 'Non più nel Registro'}</Text>}
             <Text style={{ fontWeight: '600' }}>{item.nome}</Text>
             <Text style={s.mut}>{item.impresa} · cod. {item.codice}{item.aggiornato && item.tipo ? ` · ${item.aggiornato}` : ''}</Text>
+            {!item.tipo && (
+              <Pressable onPress={() => router.push({ pathname: '/associa', params: { id: item.id, nome: item.nome } })}>
+                <Text style={{ color: c.deep, fontWeight: '600', marginTop: 4 }}>{tab === 'trovare' ? "L'ho trovato: scansiona il codice" : 'Associa il codice a barre'}</Text>
+              </Pressable>
+            )}
           </View>
         )} />
       <Text style={[s.mut, { fontSize: 12 }]}>Fonte: Registro nazionale degli alimenti senza glutine, Ministero della Salute. Controlla sempre l'etichetta.</Text>

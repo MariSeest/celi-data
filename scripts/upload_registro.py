@@ -37,6 +37,8 @@ def main(path, aggiornato):
         print('Variazioni:', sum(v['tipo'] == 'aggiunto' for v in var), 'aggiunti,', sum(v['tipo'] == 'rimosso' for v in var), 'rimossi')
     # toglie i prodotti usciti dal Registro (così perdono anche il badge) e aggiunge/aggiorna gli altri
     tolti = [k for k in old if k not in rows]
+    if tolti:
+        avvisa_usciti(tolti, old, aggiornato)
     for i in range(0, len(tolti), 200):
         requests.delete(BASE + '?id=in.(' + ','.join(tolti[i:i + 200]) + ')', headers=HEAD, timeout=120).raise_for_status()
     items = list(rows.values())
@@ -45,6 +47,41 @@ def main(path, aggiornato):
         if r.status_code >= 300:
             print('Errore', r.status_code, r.text[:300]); sys.exit(1)
     print('Registro caricato:', len(items), 'prodotti')
+
+def avvisa_usciti(tolti, old, aggiornato):
+    """Annota i codici a barre dei prodotti usciti dal Registro e avvisa con una notifica chi li aveva salvati."""
+    root = os.environ['SUPABASE_URL'].rstrip('/') + '/rest/v1/'
+    usciti = []
+    for i in range(0, len(tolti), 200):
+        r = requests.get(root + 'registro_ean?select=registro_id,ean&registro_id=in.(' + ','.join(tolti[i:i + 200]) + ')', headers=HEAD, timeout=120)
+        r.raise_for_status()
+        usciti += [{'ean': x['ean'], 'nome': old[x['registro_id']]['nome'], 'codice': old[x['registro_id']]['codice'], 'aggiornato': aggiornato} for x in r.json()]
+    if not usciti:
+        return
+    h = {**HEAD, 'Prefer': 'resolution=ignore-duplicates,return=minimal'}
+    requests.post(root + 'registro_usciti?on_conflict=ean,codice', headers=h, json=usciti, timeout=120).raise_for_status()
+    eans = sorted({u['ean'] for u in usciti})
+    nomi = {u['ean']: u['nome'] for u in usciti}
+    saved = []
+    for i in range(0, len(eans), 200):
+        r = requests.get(root + 'saved_products?select=user_id,ean,name&ean=in.(' + ','.join(eans[i:i + 200]) + ')', headers=HEAD, timeout=120)
+        r.raise_for_status(); saved += r.json()
+    users = sorted({x['user_id'] for x in saved})
+    tokens = {}
+    for i in range(0, len(users), 200):
+        r = requests.get(root + 'push_tokens?select=user_id,token&user_id=in.(' + ','.join(users[i:i + 200]) + ')', headers=HEAD, timeout=120)
+        r.raise_for_status()
+        for t in r.json():
+            tokens.setdefault(t['user_id'], []).append(t['token'])
+    msgs = []
+    for x in saved:
+        for t in tokens.get(x['user_id'], []):
+            msgs.append({'to': t, 'title': 'Uscito dal Registro nazionale',
+                         'body': f"{x['name'] or nomi[x['ean']]} non è più nel Registro del Ministero: non è più erogabile con i buoni. Controlla l'etichetta.",
+                         'data': {'url': f"/prodotto/{x['ean']}"}, 'channelId': 'richiami'})
+    for i in range(0, len(msgs), 100):   # l'API di Expo accetta al massimo 100 notifiche per richiesta
+        requests.post('https://exp.host/--/api/v2/push/send', json=msgs[i:i + 100], timeout=60)
+    print('Usciti dal Registro con codice a barre:', len(eans), '- notifiche inviate:', len(msgs))
 
 def upload_links(path):
     """Codici a barre trovati abbinando per nome il Registro a Open Food Facts (fonte 'nome').

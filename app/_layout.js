@@ -9,7 +9,7 @@ import { DisclaimerGate } from '../src/components/Disclaimer';
 
 const TITLES = {
   'prodotto/[ean]': 'Risultato', contribuisci: 'Aggiungi prodotto', menu: 'Menù', viaggio: 'Card viaggio',
-  spesa: 'Lista della spesa', famiglia: 'Profili famiglia', richiami: 'Richiami', feedback: 'Idee e bug', premium: 'Premium', privacy: 'Privacy e dati', cena: 'Vieni a cena da me', scontrino: 'Scontrino', badge: 'I tuoi badge', ricette: 'Ricettario', cucina: 'Cosa cucino?', registro: 'Registro nazionale', diario: 'Diario alimentare',
+  spesa: 'Lista della spesa', famiglia: 'Profili famiglia', richiami: 'Richiami', feedback: 'Idee e bug', premium: 'Premium', privacy: 'Privacy e dati', cena: 'Vieni a cena da me', scontrino: 'Scontrino', badge: 'I tuoi badge', ricette: 'Ricettario', cucina: 'Cosa cucino?', registro: 'Registro nazionale', associa: 'Associa codice', diario: 'Diario alimentare',
 };
 
 function AppStack() {
