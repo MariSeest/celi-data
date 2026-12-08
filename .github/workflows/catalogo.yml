@@ -1,0 +1,44 @@
+# Ogni lunedì alle 4 (ora italiana) ricostruisce il catalogo da Open Food Facts:
+# - aggiorna la tabella `catalog` su Supabase (per la lista "Prodotti" e le alternative)
+# - pubblica il catalogo offline come Release (lo scarica l'app, funzione Premium)
+# Gratis: i repository pubblici hanno minuti illimitati su GitHub Actions.
+name: Catalogo settimanale
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  catalogo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installa le librerie
+        run: pip install duckdb requests
+
+      - name: Costruisci il catalogo
+        run: python scripts/build_catalog.py --out out
+
+      - name: Aggiorna Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python scripts/upload_catalog.py out/catalog.csv
+
+      - name: Pubblica il catalogo offline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(python -c "import json;print(json.load(open('out/latest.json'))['version'])")
+          gh release create "catalogo-$V" "out/celi_offline_$V.db" out/latest.json \
+            --title "Catalogo $V" --notes "Dati prodotti: Open Food Facts, licenza ODbL." --latest

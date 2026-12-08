@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celì – Informativa privacy</title>
+<style>
+/* VOICE: formale, chiaro, da documento legale ben impaginato
+   IDEA: il foglietto informativo che accompagna l'app
+   PICTURE: tabella dei dati trattati, il cuore del documento
+   COLOUR/TYPE: bianco, barra rossa, testo nero; font di sistema
+   LAYOUT: colonna unica 760px, indice orizzontale */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--mut:light-dark(#5f5f5f,#a8a8a8);--line:light-dark(#e6e6e6,#2e2e2e);--card:light-dark(#f5f5f5,#1e1e1e);--red:#c8102e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff;padding:28px max(5vw,16px)}
+header .in,main,nav .in{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:clamp(28px,6vw,40px);line-height:1.1}
+header p{margin:6px 0 0;opacity:.9}
+nav{border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.scroll{display:flex;gap:18px;overflow-x:auto;padding:12px 0;white-space:nowrap}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.scroll a:hover{color:var(--red)}
+main{padding:8px max(5vw,16px) 64px}
+h2{font-size:21px;margin:36px 0 8px;line-height:1.25}
+p,li{max-width:70ch}
+a{color:var(--red)}
+.box{background:var(--card);border-radius:14px;padding:16px 18px;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:700}
+.blank{background:light-dark(#fff3b0,#4a4000);padding:0 4px;border-radius:4px}
+small{color:var(--mut)}
+html{scroll-padding-top:16px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="in">
+  <h1>Informativa privacy di Celì</h1>
+  <p>Ultimo aggiornamento: 4 dicembre 2026</p>
+</div></header>
+<nav><div class="in scroll">
+  <a href="#sintesi">In breve</a><a href="#titolare">Titolare</a><a href="#dati">Dati trattati</a><a href="#salute">Dati sulla salute</a><a href="#fornitori">Fornitori</a><a href="#conservazione">Conservazione</a><a href="#diritti">I tuoi diritti</a><a href="#minori">Minori</a><a href="#modifiche">Modifiche</a>
+</div></nav>
+<main>
+
+<section id="sintesi">
+  <h2>In breve</h2>
+  <div class="box">
+    <ul>
+      <li>Per usare Celì non serve registrarsi: l'app crea un account anonimo, senza nome né email.</li>
+      <li>Le tue intolleranze, i profili famiglia e i buoni SSN restano <strong>solo sul tuo telefono</strong>.</li>
+      <li>Le foto di ingredienti e menù vengono lette <strong>sul telefono</strong> e non vengono mai inviate.</li>
+      <li>Niente pubblicità profilata, niente vendita di dati.</li>
+      <li>Puoi cancellare tutti i tuoi dati dall'app: <em>Altro → Privacy e dati → Elimina i miei dati</em>.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="titolare">
+  <h2>1. Chi è il titolare del trattamento</h2>
+  <p>Maria Luisa Mele, persona fisica, sviluppatrice dell'app Celì.<br>
+  Indirizzo: <span class="blank">[casella postale o indirizzo per le comunicazioni]</span><br>
+  Email per la privacy: <span class="blank">[indirizzo email dedicato]</span></p>
+  <p>Non è stato nominato un responsabile della protezione dei dati (DPO), perché non è obbligatorio per questo trattamento.</p>
+</section>
+
+<section id="dati">
+  <h2>2. Quali dati trattiamo, perché e su quale base</h2>
+  <table class="stack">
+    <thead><tr><th>Dati</th><th>Perché</th><th>Base giuridica (GDPR)</th></tr></thead>
+    <tbody>
+      <tr><td>Identificativo anonimo dell'account, generato dall'app</td><td>Far funzionare l'app e collegare a te liste, prodotti salvati e acquisti</td><td>Esecuzione del contratto, art. 6.1.b</td></tr>
+      <tr><td>Codici a barre (EAN) dei prodotti che cerchi</td><td>Mostrarti la scheda del prodotto. Il codice viene inviato al nostro database e a Open Food Facts, senza dati che ti identifichino</td><td>Esecuzione del contratto, art. 6.1.b</td></tr>
+      <tr><td>Prodotti salvati</td><td>Avvisarti se un prodotto salvato viene richiamato dal Ministero della Salute</td><td>Esecuzione del contratto, art. 6.1.b</td></tr>
+      <tr><td>Token per le notifiche push</td><td>Inviarti gli avvisi di richiamo</td><td>Consenso, art. 6.1.a (lo dai attivando le notifiche; puoi revocarlo dalle impostazioni del telefono)</td></tr>
+      <tr><td>Posizione approssimativa, solo quando apri "Locali"</td><td>Trovare i locali vicini. Le coordinate servono per la ricerca e non vengono conservate</td><td>Consenso, art. 6.1.a (permesso del telefono)</td></tr>
+      <tr><td>Lista della spesa condivisa</td><td>Condividerla con i familiari a cui dai il codice</td><td>Esecuzione del contratto, art. 6.1.b</td></tr>
+      <tr><td>Prodotti che aggiungi: nome, marca, ingredienti, avvertenze</td><td>Arricchire il database per tutti gli utenti. La foto non viene inviata: solo il testo che confermi</td><td>Esecuzione del contratto, art. 6.1.b</td></tr>
+      <tr><td>Recensioni, proposte di funzioni e voti</td><td>Pubblicarli nell'app, senza il tuo nome</td><td>Esecuzione del contratto, art. 6.1.b</td></tr>
+      <tr><td>Segnalazioni di bug: testo, codice EAN, versione dell'app, modello e sistema del telefono</td><td>Correggere i problemi e risponderti nell'app</td><td>Legittimo interesse a far funzionare l'app, art. 6.1.f</td></tr>
+      <tr><td>Stato degli acquisti (Premium, piano Fondatori o Tester)</td><td>Sbloccare le funzioni Premium. Il pagamento è gestito da Apple o Google: noi non vediamo mai i dati della tua carta</td><td>Esecuzione del contratto, art. 6.1.b</td></tr>
+      <tr><td>Accesso alla fotocamera</td><td>Leggere codici a barre, ingredienti e menù. Le immagini restano sul telefono</td><td>Permesso del telefono; nessun dato inviato</td></tr>
+    </tbody>
+  </table>
+  <p>Non usiamo i dati per pubblicità, profilazione o decisioni automatizzate con effetti giuridici su di te.</p>
+</section>
+
+<section id="salute">
+  <h2>3. Dati sulla salute</h2>
+  <p>Celiachia e intolleranza al lattosio sono dati relativi alla salute (art. 9 GDPR). Per questo Celì è progettata per <strong>non riceverli</strong>: le intolleranze scelte, i profili famiglia e i buoni SSN sono salvati solo nella memoria del tuo telefono e non vengono inviati ai nostri server. Se disinstalli l'app, vengono cancellati.</p>
+  <p>Il punteggio di un prodotto viene calcolato sul telefono, a partire da dati pubblici sul prodotto.</p>
+</section>
+
+<section id="fornitori">
+  <h2>4. A chi affidiamo i dati</h2>
+  <p>Usiamo fornitori che trattano i dati per nostro conto (responsabili del trattamento, art. 28) o come titolari autonomi:</p>
+  <table class="stack">
+    <thead><tr><th>Fornitore</th><th>Ruolo</th><th>Dove</th></tr></thead>
+    <tbody>
+      <tr><td>Supabase</td><td>Database e account anonimi</td><td>Unione Europea (Francoforte)</td></tr>
+      <tr><td>RevenueCat</td><td>Gestione dello stato degli abbonamenti</td><td>Stati Uniti (Data Privacy Framework UE-USA e clausole contrattuali tipo)</td></tr>
+      <tr><td>Expo (650 Industries)</td><td>Invio delle notifiche push</td><td>Stati Uniti (clausole contrattuali tipo)</td></tr>
+      <tr><td>Apple e Google</td><td>Distribuzione dell'app, pagamenti, notifiche: titolari autonomi secondo le loro informative</td><td>UE e Stati Uniti</td></tr>
+      <tr><td>Open Food Facts</td><td>Riceve il codice EAN quando cerchi un prodotto non presente nel nostro database</td><td>Francia</td></tr>
+      <tr><td>GitHub</td><td>Ospita il catalogo offline: riceve l'indirizzo IP quando lo scarichi</td><td>Stati Uniti (Data Privacy Framework UE-USA)</td></tr>
+    </tbody>
+  </table>
+  <p>Non vendiamo né cediamo i tuoi dati a terzi.</p>
+</section>
+
+<section id="conservazione">
+  <h2>5. Per quanto tempo li conserviamo</h2>
+  <ul>
+    <li>Dati dell'account, prodotti salvati, liste: finché usi l'app. Gli account senza accessi per 24 mesi vengono cancellati.</li>
+    <li>Segnalazioni di bug: 24 mesi dalla chiusura.</li>
+    <li>Token push: finché non disattivi le notifiche o elimini i dati.</li>
+    <li>Recensioni, proposte e prodotti aggiunti: restano pubblicati senza alcun legame con te dopo la cancellazione del tuo account, perché fanno parte del database comune.</li>
+    <li>Dati di acquisto: per il tempo richiesto dagli obblighi fiscali di Apple e Google.</li>
+  </ul>
+</section>
+
+<section id="diritti">
+  <h2>6. I tuoi diritti</h2>
+  <p>Puoi chiedere in ogni momento accesso, rettifica, cancellazione, limitazione, portabilità dei dati e opporti al trattamento basato sul legittimo interesse (artt. 15–22 GDPR). Puoi revocare il consenso in qualsiasi momento, senza effetti sui trattamenti già fatti.</p>
+  <p>Il modo più rapido per cancellare tutto è nell'app: <em>Altro → Privacy e dati → Elimina i miei dati</em>. Per le altre richieste scrivi a <span class="blank">[indirizzo email dedicato]</span>: rispondiamo entro un mese.</p>
+  <p>Se ritieni che il trattamento violi il GDPR, puoi presentare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it">garanteprivacy.it</a>).</p>
+</section>
+
+<section id="minori">
+  <h2>7. Minori</h2>
+  <p>In Italia chi ha meno di 14 anni può usare servizi come Celì solo con il consenso di chi esercita la responsabilità genitoriale. I profili famiglia dei bambini restano sul telefono del genitore.</p>
+</section>
+
+<section id="modifiche">
+  <h2>8. Modifiche</h2>
+  <p>Se cambiamo questa informativa, aggiorniamo la data in alto e, per cambiamenti importanti, te lo segnaliamo nell'app.</p>
+  <p><small>Celì fornisce informazioni basate sulle etichette dei prodotti e non sostituisce il parere del medico. Celì non è affiliata né certificata dall'Associazione Italiana Celiachia (AIC). Spiga Barrata e Prontuario AIC sono indicati solo come informazioni presenti sull'etichetta o nelle fonti pubbliche.</small></p>
+</section>
+</main>
+</body>
+</html>

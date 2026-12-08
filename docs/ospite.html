@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vieni a cena da me – Celì</title>
+<style>
+/* VOICE: caldo, pratico, come un biglietto lasciato sul frigo
+   IDEA: il foglietto "istruzioni per l'ospite"
+   PICTURE: la lista sì / no in due colonne colorate
+   COLOUR/TYPE: bianco, barra rossa, testo nero; font di sistema
+   LAYOUT: colonna unica 680px */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#f2f2f2);--mut:light-dark(#5f5f5f,#a8a8a8);--card:light-dark(#f5f5f5,#1e1e1e);--line:light-dark(#e6e6e6,#2e2e2e);--red:#c8102e;--ok:#0b7a4b;--no:#d7263d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff;padding:28px max(5vw,16px)}
+header h1{margin:0;font-size:clamp(28px,7vw,40px);line-height:1.1;max-width:680px;margin-inline:auto;text-wrap:balance}
+header p{max-width:680px;margin:8px auto 0;opacity:.92}
+main{max-width:680px;margin:0 auto;padding:12px max(5vw,16px) 56px}
+h2{font-size:22px;margin:30px 0 10px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.col{border-radius:16px;padding:14px 16px;background:var(--card)}
+.col h3{margin:0 0 6px;font-size:16px}
+.col.ok h3{color:var(--ok)}.col.no h3{color:var(--no)}
+.col ul{margin:0;padding-left:18px}
+.tips li{margin:8px 0}
+.cta{margin-top:30px;padding:18px;border-radius:16px;border:2px solid var(--red)}
+small{color:var(--mut)}
+@media(max-width:560px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Grazie per l'invito!</h1>
+  <p id="intro">Ecco cosa posso mangiare e come prepararlo senza rischi. Bastano poche attenzioni.</p>
+</header>
+<main>
+  <div id="sections"></div>
+  <h2>In cucina</h2>
+  <ul class="tips" id="kitchen"></ul>
+  <div class="cta">
+    <b>Al supermercato?</b> Con l'app gratuita <b>Celì</b> inquadri il codice a barre e scopri subito se un prodotto va bene.
+  </div>
+  <p><small>Guida generata con Celì. Le informazioni sono indicative: in caso di dubbio chiedi direttamente a chi ti ha mandato il link. Celì non è affiliata né certificata dall'Associazione Italiana Celiachia (AIC).</small></p>
+</main>
+<script>
+{
+const G={
+  glutine:{t:'Senza glutine (celiachia)',ok:['Riso, mais, patate, legumi','Carne, pesce, uova, latte e formaggi naturali','Frutta e verdura fresche','Prodotti con la scritta "senza glutine"','Pasta e pane senza glutine confezionati'],no:['Pasta, pane, pizza, cracker, grissini normali','Farina di frumento, orzo, segale, farro, kamut','Pangrattato, panature e pastelle','Birra normale, dadi e salse non controllati','Avena non certificata "senza glutine"'],k:['Anche una briciola fa male: usa pentole, taglieri e colini lavati, mai quelli appena usati per la pasta normale.','Cuoci la pasta senza glutine in acqua nuova, mai in quella della pasta normale.','Non friggere nello stesso olio usato per cibi impanati o infarinati.','Tieni burro, marmellata e salse in vasetti separati o usa un cucchiaio pulito.']},
+  lattosio:{t:'Senza lattosio',ok:['Latte e yogurt con la scritta "senza lattosio"','Formaggi molto stagionati (es. Parmigiano Reggiano, Grana Padano)','Bevande vegetali (soia, riso, avena, mandorla)','Olio extravergine al posto del burro'],no:['Latte, panna, burro, yogurt normali','Formaggi freschi (mozzarella, ricotta, stracchino)','Besciamella, gelati e dolci con latte o panna','Purè e salse con latte o burro'],k:['Controlla gli ingredienti di sughi pronti, dolci e salumi: il latte è spesso nascosto.']},
+  vegano:{t:'Vegano',ok:['Legumi, cereali, pasta secca senza uova','Verdura, frutta, frutta secca, semi','Tofu, tempeh, bevande vegetali','Olio extravergine, pane senza strutto'],no:['Carne, pesce, salumi','Uova (anche pasta all’uovo)','Latte, burro, formaggi, panna','Miele, gelatina, brodo di carne'],k:['Un brodo vegetale al posto del dado di carne rende vegani molti risotti e zuppe.']}
+};
+const A={latte:'latte (anche in tracce)',uova:'uova',guscio:'frutta a guscio (mandorle, nocciole, noci, pistacchi…)',arachidi:'arachidi',soia:'soia',sesamo:'sesamo',pesce:'pesce',crostacei:'crostacei',molluschi:'molluschi',sedano:'sedano',senape:'senape',lupini:'lupini',solfiti:'solfiti (vino, frutta secca trattata)'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const q=new URLSearchParams(location.search);
+const modes=(q.get('m')||'glutine').split(',').filter(m=>G[m]||A[m]);
+const name=(q.get('n')||'').slice(0,40);
+if(name)document.getElementById('title').textContent='Grazie per l’invito! Da '+name;
+let html='',kit=[];
+modes.filter(m=>G[m]).forEach(m=>{const g=G[m];kit=kit.concat(g.k);
+  html+=`<h2>${esc(g.t)}</h2><div class="cols"><div class="col ok"><h3>Va bene</h3><ul>${g.ok.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="col no"><h3>Da evitare</h3><ul>${g.no.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`});
+const al=modes.filter(m=>A[m]);
+if(al.length){html+=`<h2>Allergie</h2><div class="col no"><h3>Niente di questi ingredienti, nemmeno in tracce</h3><ul>${al.map(m=>`<li>${esc(A[m])}</li>`).join('')}</ul></div>`;kit.push('Con le allergie leggi la voce "può contenere tracce di…" sulle confezioni: se c’è l’allergene, meglio evitare.')}
+kit.push('Nel dubbio su un ingrediente, tieni da parte la confezione: la controlliamo insieme.');
+document.getElementById('sections').innerHTML=html;
+document.getElementById('kitchen').innerHTML=kit.map(x=>`<li>${esc(x)}</li>`).join('');
+}
+</script>
+</body>
+</html>
