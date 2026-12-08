@@ -24,7 +24,13 @@ jobs:
           python-version: '3.12'
 
       - name: Installa le librerie
-        run: pip install duckdb requests
+        run: pip install duckdb requests pdfplumber
+
+      # Per aggiornare il Registro: carica nella cartella data/ il nuovo PDF del Ministero
+      # (Sezione B, ordine alfabetico per prodotto) con il nome SG_ORD_PROD.pdf
+      - name: Leggi il Registro nazionale
+        run: |
+          if [ -f data/SG_ORD_PROD.pdf ]; then python scripts/parse_registro.py data/SG_ORD_PROD.pdf data/registro.csv; fi
 
       - name: Costruisci il catalogo
         run: python scripts/build_catalog.py --out out
@@ -33,7 +39,9 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-        run: python scripts/upload_catalog.py out/catalog.csv
+        run: |
+          python scripts/upload_catalog.py out/catalog.csv
+          if [ -f data/registro.csv ]; then python scripts/upload_registro.py data/registro.csv "$(cat data/registro_data.txt 2>/dev/null)" out/registro_ean.csv; fi
 
       - name: Pubblica il catalogo offline
         env:

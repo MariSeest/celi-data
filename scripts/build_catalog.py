@@ -9,7 +9,7 @@ Uso:
   pip install duckdb
   python scripts/build_catalog.py                       # scarica il Parquet da Hugging Face (~ alcuni GB)
   python scripts/build_catalog.py --parquet food.parquet
-  python scripts/build_catalog.py --registro registro.csv   # colonna "ean": prodotti del Registro nazionale
+  python scripts/build_catalog.py --registro data/registro.csv   # Registro nazionale (da scripts/parse_registro.py)
 
 Ricorda l'attribuzione nell'app: "Dati prodotti: Open Food Facts, licenza ODbL".
 """
@@ -75,20 +75,72 @@ def score(p, mode):
     if p['traces'] and R['traces'].search(p['traces']): s = min(s, 25)
     return max(0, min(s, 84))
 
+STOP = set('di del della dei delle al alla allo ai agli alle con e ed in per da senza glutine gluten free sg s g gr kg ml cl l x pz pezzi conf confezione the il lo la le i gli un una'.split())
+
+def norm_tokens(t):
+    import unicodedata
+    t = unicodedata.normalize('NFD', (t or '').lower())
+    t = ''.join(ch for ch in t if unicodedata.category(ch) != 'Mn')
+    t = re.sub(r"\d+([.,]\d+)?\s*(g|gr|kg|ml|cl|l|x|pz)?\b", ' ', t)
+    return {w for w in re.findall(r'[a-z]+', t) if w not in STOP and len(w) > 1}
+
+LEGAL = set('srl spa sas snc srls societa responsabilita limitata semplificata benefit cooperativa coop soc sp gmbh ltd sa sl bv ag kg co zoo di'.split())
+
+def registro_id(codice, nome):
+    import hashlib
+    return hashlib.sha1(f"{codice}|{nome}".encode()).hexdigest()[:16]
+
+class RegistroMatcher:
+    """Abbina per nome i prodotti di Open Food Facts a quelli del Registro (che non riporta gli EAN).
+    Un abbinamento vale solo se: la marca compare nel nome o nell'azienda del Registro, quasi tutte le parole
+    del nome OFF sono nel Registro e quasi tutte quelle del nome del Registro sono nel prodotto OFF."""
+    def __init__(self, path):
+        self.items = []
+        with open(path, newline='', encoding='utf-8') as f:
+            for r in csv.DictReader(f):
+                nome = norm_tokens(r['nome'])
+                tutto = nome | (norm_tokens(r['impresa']) - LEGAL)
+                self.items.append((nome, tutto, registro_id(r['codice'], r['nome'])))
+        self.index = {}
+        for i, (nome, _, _) in enumerate(self.items):
+            for w in nome:
+                self.index.setdefault(w, []).append(i)
+
+    def match(self, name, brand):
+        nt = norm_tokens(name)
+        bt = norm_tokens(brand) - LEGAL
+        if len(nt) < 2 or not bt:
+            return None
+        cand = set()
+        for w in nt:
+            ids = self.index.get(w, [])
+            if len(ids) <= 1500:
+                cand.update(ids)
+        best, best_s = None, 0
+        allt = nt | bt
+        for i in cand:
+            nome, tutto, rid = self.items[i]
+            if not (bt & tutto):
+                continue
+            c1 = len(nt & tutto) / len(nt)
+            c2 = len(nome & allt) / len(nome) if nome else 0
+            if c1 >= 0.8 and c2 >= 0.8 and c1 + c2 > best_s:
+                best, best_s = rid, c1 + c2
+        return best
+
 def split_ingredients(text):
     return [x.strip() for x in re.split(r',(?![^()]*\))', text or '') if x.strip()]
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--parquet', default=PARQUET_URL)
-    ap.add_argument('--registro', help='CSV con colonna "ean" dei prodotti del Registro nazionale')
+    ap.add_argument('--registro', default='data/registro.csv', help='CSV del Registro nazionale (nome, impresa, codice)')
     ap.add_argument('--out', default='out')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    registro = set()
-    if a.registro:
-        with open(a.registro, newline='', encoding='utf-8') as f:
-            registro = {r['ean'].strip() for r in csv.DictReader(f) if r.get('ean')}
+    reg = RegistroMatcher(a.registro) if a.registro and os.path.exists(a.registro) else None
+    if reg: print(len(reg.items), 'prodotti nel Registro nazionale')
+    reg_links = []
 
     con = duckdb.connect()
     con.execute("SET memory_limit='5GB'; SET threads=4;")
@@ -110,10 +162,17 @@ def main():
     for code, name, brands, ingr, traces, labels, cats, allergens, trace_tags in rows:
         labels = labels or []
         p = dict(ean=code, name=name or 'Senza nome', brand=brands or '', ingredients=split_ingredients(ingr), traces=traces or '',
-                 categories=cats or [], claim_sg='en:gluten-free' in labels, registro=code in registro,
+                 categories=cats or [], claim_sg='en:gluten-free' in labels, registro=False,
                  claim_lf=any(l in labels for l in ('en:lactose-free', 'en:no-lactose', 'it:senza-lattosio')),
                  naturally_lf='it:naturalmente-privo-di-lattosio' in labels,
                  claim_vegan='en:vegan' in labels, vegan_cert=bool(VEGAN_CERT & set(labels)))
+        if reg:
+            hit = reg.match(p['name'], p['brand'])
+            # Prudenza: segno "Registro" solo se il nome corrisponde bene E l'etichetta non contraddice
+            # (dicitura "senza glutine" presente, oppure nessun ingrediente con glutine)
+            if hit and (p['claim_sg'] or score(dict(p, registro=False, claim_sg=False), 'glutine') not in (0, 15, None)):
+                p['registro'] = True
+                reg_links.append((hit, p['ean']))
         g, l, v = score(p, 'glutine'), score(p, 'lattosio'), score(p, 'vegano')
         if code in seen:  # EAN ripetuto in Open Food Facts: tengo la scheda con più ingredienti
             if len(p['ingredients']) <= len(out_rows[seen[code]]['ingredients']):
@@ -149,6 +208,11 @@ def main():
 
     json.dump({'version': version, 'date': today.strftime('%d/%m/%Y'), 'count': len(out_rows), 'file': f'celi_offline_{version}.db'},
               open(os.path.join(a.out, 'latest.json'), 'w'))
+    if reg:
+        with open(os.path.join(a.out, 'registro_ean.csv'), 'w', newline='', encoding='utf-8') as f:
+            w = csv.writer(f); w.writerow(['registro_id', 'ean']); w.writerows(reg_links)
+        trovati = len({r for r, _ in reg_links})
+        print(f'Registro: {trovati} prodotti su {len(reg.items)} abbinati a un codice a barre ({len(reg_links)} codici); {len(reg.items) - trovati} da trovare')
     print(f'{len(out_rows)} prodotti. Importa out/catalog.csv in Supabase; pubblica out/celi_offline_{version}.db e out/latest.json come nuova Release del repository celi-data.')
 
 if __name__ == '__main__':
