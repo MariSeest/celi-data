@@ -2,7 +2,7 @@
 Carica data/registro.csv nella tabella `registro` di Supabase (sostituisce l'elenco precedente)
 e annota in `registro_variazioni` i prodotti aggiunti e quelli tolti rispetto all'elenco precedente.
 """
-import csv, hashlib, os, sys
+import csv, hashlib, os, re, sys
 import requests
 
 BASE = os.environ['SUPABASE_URL'].rstrip('/') + '/rest/v1/registro'
@@ -35,6 +35,10 @@ def main(path, aggiornato):
         for i in range(0, len(var), 1000):
             requests.post(url, headers=HEAD, json=var[i:i + 1000], timeout=120).raise_for_status()
         print('Variazioni:', sum(v['tipo'] == 'aggiunto' for v in var), 'aggiunti,', sum(v['tipo'] == 'rimosso' for v in var), 'rimossi')
+        try:
+            avvisa_nuovi([v for v in var if v['tipo'] == 'aggiunto'])
+        except Exception as e:   # le notifiche non devono bloccare il caricamento
+            print('Avvisi novità non inviati:', e)
     # toglie i prodotti usciti dal Registro (così perdono anche il badge) e aggiunge/aggiorna gli altri
     tolti = [k for k in old if k not in rows]
     if tolti:
@@ -47,6 +51,57 @@ def main(path, aggiornato):
         if r.status_code >= 300:
             print('Errore', r.status_code, r.text[:300]); sys.exit(1)
     print('Registro caricato:', len(items), 'prodotti')
+
+# Categorie per gli avvisi "nuovi prodotti nel Registro" (le stesse dell'app)
+CATEGORIE = {
+    'pane': r'\bpan(e|i|ini|ino)\b|pancarr|pan carr|baguette|bauletto',
+    'pasta': r'pasta|spaghett|penne|fusilli|maccheron|tagliatell|lasagn|gnocch|raviol|tortellin|rigaton|sedani|linguine|tortiglion|farfalle|orecchiett',
+    'pizza': r'pizz|focacc|piadin|schiacciat',
+    'dolci': r'biscott|tort[ae]|merendin|plumcake|croissant|cornett|brioche|crostat|wafer|cioccolat|muffin|panetton|pandoro|colomba|frollin|tortin|cake|dolc',
+    'farine': r'farin|\bmix\b|miscel|preparat',
+    'snack': r'cracker|grissin|taralli|snack|barrett|gallett|chips|salatin',
+    'colazione': r'cereal|muesli|granola|fiocchi|fette biscottate|flakes',
+    'pronti': r'pront|surgelat|burger|cotolett|bastoncin|nugget|crocchett|arancin|cordon',
+}
+NOMI_CAT = {'pane': 'pane', 'pasta': 'pasta', 'pizza': 'pizza e focacce', 'dolci': 'dolci e biscotti', 'farine': 'farine e preparati',
+            'snack': 'snack e cracker', 'colazione': 'colazione', 'pronti': 'piatti pronti'}
+
+def categorie_di(nome):
+    n = nome.lower()
+    return {k for k, rx in CATEGORIE.items() if re.search(rx, n)}
+
+def avvisa_nuovi(aggiunti):
+    """Notifica chi ha scelto delle categorie: "3 nuovi prodotti nel Registro: pane, pasta"."""
+    root = os.environ['SUPABASE_URL'].rstrip('/') + '/rest/v1/'
+    per_cat = {}
+    for x in aggiunti:
+        for k in categorie_di(x['nome']):
+            per_cat.setdefault(k, []).append(x['nome'])
+    if not per_cat:
+        return
+    r = requests.get(root + 'registro_alert_prefs?select=user_id,categorie&categorie=ov.{' + ','.join(per_cat) + '}', headers=HEAD, timeout=120)
+    r.raise_for_status()
+    prefs = r.json()
+    users = [p['user_id'] for p in prefs]
+    tokens = {}
+    for i in range(0, len(users), 200):
+        t = requests.get(root + 'push_tokens?select=user_id,token&user_id=in.(' + ','.join(users[i:i + 200]) + ')', headers=HEAD, timeout=120)
+        t.raise_for_status()
+        for row in t.json():
+            tokens.setdefault(row['user_id'], []).append(row['token'])
+    msgs = []
+    for p in prefs:
+        cats = [k for k in p['categorie'] if k in per_cat]
+        nomi = sorted({n for k in cats for n in per_cat[k]})
+        if not nomi:
+            continue
+        esempio = nomi[0][:60]
+        body = (f"{len(nomi)} nuovi prodotti ({', '.join(NOMI_CAT[k] for k in cats)}), tra cui {esempio}." if len(nomi) > 1 else f"{esempio} ({NOMI_CAT[cats[0]]}).")
+        for tk in tokens.get(p['user_id'], []):
+            msgs.append({'to': tk, 'title': 'Novità nel Registro senza glutine', 'body': body, 'data': {'url': '/registro'}})
+    for i in range(0, len(msgs), 100):
+        requests.post('https://exp.host/--/api/v2/push/send', json=msgs[i:i + 100], timeout=60)
+    print('Avvisi novità Registro inviati:', len(msgs))
 
 def avvisa_usciti(tolti, old, aggiornato):
     """Annota i codici a barre dei prodotti usciti dal Registro e avvisa con una notifica chi li aveva salvati."""
