@@ -74,5 +74,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           V=$(python -c "import json;print(json.load(open('out/latest.json'))['version'])")
-          gh release create "catalogo-$V" "out/celi_offline_$V.db" out/latest.json \
-            --title "Catalogo $V" --notes "Dati prodotti: Open Food Facts, licenza ODbL." --latest
+          # Se il workflow gira due volte nello stesso giorno, sostituisce i file della release di oggi
+          if gh release view "catalogo-$V" >/dev/null 2>&1; then
+            gh release upload "catalogo-$V" "out/celi_offline_$V.db" out/latest.json --clobber
+          else
+            gh release create "catalogo-$V" "out/celi_offline_$V.db" out/latest.json \
+              --title "Catalogo $V" --notes "Dati prodotti: Open Food Facts, licenza ODbL." --latest
+          fi
