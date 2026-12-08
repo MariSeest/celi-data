@@ -106,7 +106,7 @@ def main():
         where list_contains(countries_tags, 'en:italy') and code is not null
     """).fetchall()
 
-    out_rows = []
+    out_rows, seen = [], {}
     for code, name, brands, ingr, traces, labels, cats, allergens, trace_tags in rows:
         labels = labels or []
         p = dict(ean=code, name=name or 'Senza nome', brand=brands or '', ingredients=split_ingredients(ingr), traces=traces or '',
@@ -115,11 +115,18 @@ def main():
                  naturally_lf='it:naturalmente-privo-di-lattosio' in labels,
                  claim_vegan='en:vegan' in labels, vegan_cert=bool(VEGAN_CERT & set(labels)))
         g, l, v = score(p, 'glutine'), score(p, 'lattosio'), score(p, 'vegano')
+        if code in seen:  # EAN ripetuto in Open Food Facts: tengo la scheda con più ingredienti
+            if len(p['ingredients']) <= len(out_rows[seen[code]]['ingredients']):
+                continue
         p.update(score=g, level=level(g), lf_score=l, lf_level=level(l), veg_score=v, veg_level=level(v),
                  allergens=allergens or [], trace_tags=trace_tags or [], category=(cats or [None])[-1],
                  has_ingr=bool(p['ingredients']),
                  ingr_hash=hashlib.sha1('|'.join(p['ingredients']).encode()).hexdigest()[:16] if p['ingredients'] else None)
-        out_rows.append(p)
+        if code in seen:
+            out_rows[seen[code]] = p
+        else:
+            seen[code] = len(out_rows)
+            out_rows.append(p)
 
     with open(os.path.join(a.out, 'catalog.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f)

@@ -38,15 +38,16 @@ def send(batch):
     sys.exit(1)
 
 def main(path):
-    batch, total = [], 0
+    # Open Food Facts contiene alcuni codici EAN ripetuti: teniamo l'ultima versione di ciascuno
+    rows = {}
     with open(path, newline='', encoding='utf-8') as f:
         for r in csv.DictReader(f):
-            batch.append(row(r))
-            if len(batch) == 1000:
-                send(batch); total += len(batch); batch = []
-                if total % 20000 == 0: print(total, 'righe caricate')
-    if batch:
-        send(batch); total += len(batch)
+            rows[r['ean']] = row(r)
+    items, total = list(rows.values()), 0
+    print(len(items), 'prodotti unici da caricare')
+    for i in range(0, len(items), 1000):
+        send(items[i:i + 1000]); total += len(items[i:i + 1000])
+        if total % 20000 == 0: print(total, 'righe caricate')
     print('Fatto:', total, 'prodotti nel catalogo')
 
 if __name__ == '__main__':
