@@ -43,6 +43,13 @@ jobs:
           python scripts/upload_catalog.py out/catalog.csv
           if [ -f data/registro.csv ]; then python scripts/upload_registro.py data/registro.csv "$(cat data/registro_data.txt 2>/dev/null)" out/registro_ean.csv; fi
 
+      - name: Locali senza glutine (OpenStreetMap)
+        continue-on-error: true   # se Overpass è lento non blocca il resto
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python scripts/build_venues.py
+
       - name: Pubblica il catalogo offline
         env:
           GH_TOKEN: ${{ github.token }}
