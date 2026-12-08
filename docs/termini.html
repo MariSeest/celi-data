@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celì – Termini d'uso</title>
+<style>
+/* VOICE: formale, chiaro, da documento legale ben impaginato
+   IDEA: il foglietto informativo che accompagna l'app
+   PICTURE: tabella dei dati trattati, il cuore del documento
+   COLOUR/TYPE: bianco, barra rossa, testo nero; font di sistema
+   LAYOUT: colonna unica 760px, indice orizzontale */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--mut:light-dark(#5f5f5f,#a8a8a8);--line:light-dark(#e6e6e6,#2e2e2e);--card:light-dark(#f5f5f5,#1e1e1e);--red:#c8102e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff;padding:28px max(5vw,16px)}
+header .in,main,nav .in{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:clamp(28px,6vw,40px);line-height:1.1}
+header p{margin:6px 0 0;opacity:.9}
+nav{border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.scroll{display:flex;gap:18px;overflow-x:auto;padding:12px 0;white-space:nowrap}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.scroll a:hover{color:var(--red)}
+main{padding:8px max(5vw,16px) 64px}
+h2{font-size:21px;margin:36px 0 8px;line-height:1.25}
+p,li{max-width:70ch}
+a{color:var(--red)}
+.box{background:var(--card);border-radius:14px;padding:16px 18px;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:700}
+.blank{background:light-dark(#fff3b0,#4a4000);padding:0 4px;border-radius:4px}
+small{color:var(--mut)}
+html{scroll-padding-top:16px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="in">
+  <h1>Termini d'uso di Celì</h1>
+  <p>Ultimo aggiornamento: 8 dicembre 2026</p>
+</div></header>
+<nav><div class="in scroll">
+  <a href="#avvertenza">Avvertenza</a><a href="#servizio">Il servizio</a><a href="#dati">Dati dei prodotti</a><a href="#responsabilita">Responsabilità</a><a href="#contributi">Contributi</a><a href="#premium">Premium</a><a href="#varie">Altre condizioni</a>
+</div></nav>
+<main>
+<section id="avvertenza">
+  <h2>Avvertenza importante</h2>
+  <div class="box">
+    <p><strong>Celì fornisce informazioni indicative, non garanzie.</strong> Bollini, percentuali e indicazioni come "senza glutine", "adatto", "probabile" o "da evitare" non sono una certificazione e non sostituiscono la lettura dell'etichetta sulla confezione né il parere del medico.</p>
+    <p><strong>La decisione di consumare un prodotto resta tua.</strong> Controlla sempre l'etichetta e, in caso di dubbio, non consumarlo. Questo vale in particolare per chi ha celiachia o allergie alimentari.</p>
+  </div>
+</section>
+
+<section id="servizio">
+  <h2>1. Il servizio</h2>
+  <p>Celì è un'app, sviluppata da Maria Luisa Mele (persona fisica), che aiuta a valutare se un prodotto alimentare è adatto a chi segue una dieta senza glutine, senza lattosio, vegana o senza determinati allergeni. Usando l'app accetti questi termini e l'<a href="privacy.html">informativa privacy</a>.</p>
+</section>
+
+<section id="dati">
+  <h2>2. Da dove arrivano i dati</h2>
+  <p>Le valutazioni si basano su informazioni pubbliche e della community: il database Open Food Facts (licenza ODbL), i prodotti aggiunti dagli utenti e, dove indicato, fonti pubbliche come il Registro nazionale del Ministero della Salute. Questi dati possono essere incompleti, non aggiornati o errati, e le ricette dei prodotti possono cambiare senza preavviso. Il punteggio è calcolato in automatico con regole descritte nell'app e indica quanto i dati disponibili garantiscono il prodotto, non la quantità di glutine o di altre sostanze.</p>
+  <p>Anche la lettura delle foto (ingredienti, menù, scontrini), le ricette e la scansione del menù sono stime automatiche, che possono contenere errori. Le ricette trovate sul web non sono controllate da Celì.</p>
+  <p>Celì non è affiliata né certificata dall'Associazione Italiana Celiachia (AIC). Marchi come la Spiga Barrata appartengono ai rispettivi titolari e sono citati solo come informazione presente sulle etichette.</p>
+</section>
+
+<section id="responsabilita">
+  <h2>3. Responsabilità</h2>
+  <p>Nei limiti consentiti dalla legge, la titolare dell'app non è responsabile di danni derivanti dal consumo di prodotti valutati con Celì, da errori o omissioni nei dati, o dall'uso delle informazioni dell'app al posto della lettura dell'etichetta o del parere di un medico. Restano salvi i diritti che la legge riconosce al consumatore e che non possono essere esclusi, inclusa la responsabilità per dolo o colpa grave.</p>
+  <p>L'app è fornita "così com'è": può avere interruzioni o malfunzionamenti, e alcune funzioni possono essere modificate o sospese.</p>
+</section>
+
+<section id="contributi">
+  <h2>4. I tuoi contributi</h2>
+  <p>Quando aggiungi un prodotto, scrivi una recensione, una ricetta, una segnalazione o una proposta, ti impegni a inserire informazioni corrette e a non pubblicare contenuti offensivi, ingannevoli o che violano diritti altrui. Concedi a Celì il diritto gratuito di mostrarli nell'app e di condividere i dati dei prodotti con la stessa licenza aperta del database (ODbL). Possiamo rimuovere i contenuti che non rispettano queste regole.</p>
+</section>
+
+<section id="premium">
+  <h2>5. Celì Premium</h2>
+  <p>La valutazione dei prodotti è gratuita. Alcune funzioni aggiuntive sono disponibili con l'abbonamento Premium, acquistato tramite App Store o Google Play alle condizioni e ai prezzi mostrati nello store. L'abbonamento si rinnova automaticamente finché non lo disdici dalle impostazioni dello store; pagamenti, rinnovi e rimborsi sono gestiti da Apple o Google secondo le loro regole.</p>
+</section>
+
+<section id="varie">
+  <h2>6. Altre condizioni</h2>
+  <p>Possiamo aggiornare questi termini; per i cambiamenti importanti ti avviseremo nell'app. Questi termini sono regolati dalla legge italiana, fatti salvi i diritti inderogabili del consumatore, incluso il foro del luogo di residenza del consumatore.</p>
+  <p>Contatti: <a href="mailto:seest97@gmail.com">seest97@gmail.com</a></p>
+</section>
+</main>
+</body>
+</html>
