@@ -20,6 +20,12 @@ def arr(v):
 def num(v):
     return int(v) if v not in (None, '', 'None') else None
 
+def dec(v):
+    try:
+        return float(v) if v not in (None, '', 'None') else None
+    except ValueError:
+        return None
+
 def row(r):
     return {
         'ean': r['ean'], 'name': r['name'] or 'Senza nome', 'brand': r['brand'],
@@ -27,6 +33,7 @@ def row(r):
         'veg_score': num(r['veg_score']), 'veg_level': r['veg_level'], 'registro': r['registro'] == 'True',
         'category': r['category'] or None, 'allergens': arr(r['allergens']), 'traces': arr(r['traces']),
         'has_ingr': r['has_ingr'] == 'True', 'ingr_hash': r['ingr_hash'] or None,
+        'sugars': dec(r.get('sugars')), 'carbs': dec(r.get('carbs')), 'fiber': dec(r.get('fiber')), 'liquid': r.get('liquid') == 'True',
     }
 
 def send(batch):

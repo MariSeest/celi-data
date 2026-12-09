@@ -147,19 +147,35 @@ def main():
     if a.parquet.startswith('http'):
         con.execute("INSTALL httpfs; LOAD httpfs;")
     # Nel Parquet di Hugging Face alcuni campi sono liste di oggetti {lang, text}: prendo l'italiano se c'è.
+    # Valori nutrizionali (zuccheri, carboidrati, fibre per 100 g): se lo schema del file cambia, il catalogo si costruisce lo stesso senza
+    NUT = """,
+          list_extract(list_filter(nutriments, lambda x: x.name = 'sugars'), 1)."100g" as sugars,
+          list_extract(list_filter(nutriments, lambda x: x.name = 'carbohydrates'), 1)."100g" as carbs,
+          list_extract(list_filter(nutriments, lambda x: x.name = 'fiber'), 1)."100g" as fiber"""
+    try:
+        con.execute(f"select 1 {NUT} from read_parquet('{a.parquet}') limit 1").fetchall()
+    except Exception as e:
+        print('Valori nutrizionali non disponibili in questo file:', str(e)[:200])
+        NUT = ", null as sugars, null as carbs, null as fiber"
     rows = con.execute(f"""
         select code,
           coalesce(list_extract(list_filter(product_name, lambda x: x.lang = 'it'), 1).text, list_extract(product_name, 1).text) as name,
           brands,
           coalesce(list_extract(list_filter(ingredients_text, lambda x: x.lang = 'it'), 1).text, list_extract(ingredients_text, 1).text) as ingr,
           array_to_string(traces_tags, ', ') as traces,
-          labels_tags, categories_tags, allergens_tags, traces_tags
+          labels_tags, categories_tags, allergens_tags, traces_tags {NUT}
         from read_parquet('{a.parquet}')
         where list_contains(countries_tags, 'en:italy') and code is not null
     """).fetchall()
 
     out_rows, seen = [], {}
-    for code, name, brands, ingr, traces, labels, cats, allergens, trace_tags in rows:
+    def num(v):
+        try:
+            v = float(v)
+            return round(v, 2) if 0 <= v <= 100 else None   # valori assurdi (errori di inserimento) scartati
+        except (TypeError, ValueError):
+            return None
+    for code, name, brands, ingr, traces, labels, cats, allergens, trace_tags, sugars, carbs, fiber in rows:
         labels = labels or []
         p = dict(ean=code, name=name or 'Senza nome', brand=brands or '', ingredients=split_ingredients(ingr), traces=traces or '',
                  categories=cats or [], claim_sg='en:gluten-free' in labels, registro=False,
@@ -180,6 +196,7 @@ def main():
         p.update(score=g, level=level(g), lf_score=l, lf_level=level(l), veg_score=v, veg_level=level(v),
                  allergens=allergens or [], trace_tags=trace_tags or [], category=(cats or [None])[-1],
                  has_ingr=bool(p['ingredients']),
+                 sugars=num(sugars), carbs=num(carbs), fiber=num(fiber), liquid='en:beverages' in (cats or []),
                  ingr_hash=hashlib.sha1('|'.join(p['ingredients']).encode()).hexdigest()[:16] if p['ingredients'] else None)
         if code in seen:
             out_rows[seen[code]] = p
@@ -190,20 +207,21 @@ def main():
     with open(os.path.join(a.out, 'catalog.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f)
         w.writerow(['ean', 'name', 'brand', 'score', 'level', 'lf_score', 'lf_level', 'veg_score', 'veg_level', 'registro',
-                    'category', 'allergens', 'traces', 'has_ingr', 'ingr_hash'])
+                    'category', 'allergens', 'traces', 'has_ingr', 'ingr_hash', 'sugars', 'carbs', 'fiber', 'liquid'])
         for p in out_rows:
             w.writerow([p['ean'], p['name'][:120], p['brand'][:80], p['score'], p['level'], p['lf_score'], p['lf_level'], p['veg_score'], p['veg_level'], p['registro'],
-                        p['category'], '{' + ','.join(p['allergens']) + '}', '{' + ','.join(p['trace_tags']) + '}', p['has_ingr'], p['ingr_hash']])
+                        p['category'], '{' + ','.join(p['allergens']) + '}', '{' + ','.join(p['trace_tags']) + '}', p['has_ingr'], p['ingr_hash'],
+                        p['sugars'], p['carbs'], p['fiber'], p['liquid']])
 
     today = datetime.date.today()
     version = today.strftime('%Y%m%d')
     db_path = os.path.join(a.out, f'celi_offline_{version}.db')
     if os.path.exists(db_path): os.remove(db_path)
     db = sqlite3.connect(db_path)
-    db.execute('create table products (ean text primary key, name text, brand text, ingredients text, traces text, categories text, claim_sg int, registro int, claim_lf int, naturally_lf int, claim_vegan int, vegan_cert int, allergens text, traces_tags text)')
-    db.executemany('insert or replace into products values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+    db.execute('create table products (ean text primary key, name text, brand text, ingredients text, traces text, categories text, claim_sg int, registro int, claim_lf int, naturally_lf int, claim_vegan int, vegan_cert int, allergens text, traces_tags text, sugars real, carbs real, fiber real, liquid int)')
+    db.executemany('insert or replace into products values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
                    [(p['ean'], p['name'], p['brand'], json.dumps(p['ingredients'], ensure_ascii=False), p['traces'], json.dumps(p['categories']),
-                     int(p['claim_sg']), int(p['registro']), int(p['claim_lf']), int(p['naturally_lf']), int(p['claim_vegan']), int(p['vegan_cert']), json.dumps(p['allergens']), json.dumps(p['trace_tags'])) for p in out_rows])
+                     int(p['claim_sg']), int(p['registro']), int(p['claim_lf']), int(p['naturally_lf']), int(p['claim_vegan']), int(p['vegan_cert']), json.dumps(p['allergens']), json.dumps(p['trace_tags']), p['sugars'], p['carbs'], p['fiber'], int(p['liquid'])) for p in out_rows])
     db.commit(); db.execute('vacuum'); db.close()
 
     json.dump({'version': version, 'date': today.strftime('%d/%m/%Y'), 'count': len(out_rows), 'file': f'celi_offline_{version}.db'},
