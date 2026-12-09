@@ -71,6 +71,23 @@ section h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:12px}
 .tester{background:var(--card)}
 .tester .box{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;background:#fff;border-radius:24px;padding:32px;border:1px solid var(--line)}
 .note{font-size:14px;color:var(--mut)}
+.tester .box.onecol{grid-template-columns:minmax(0,1fr)}
+.tform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;align-items:start}
+.tform label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+.tform input[type=email],.tform input:not([type]){font:inherit;font-weight:400;padding:12px 14px;border:1.5px solid #cfcfcf;border-radius:12px;background:#fff;color:var(--ink)}
+.tform input:focus{outline:3px solid rgba(200,16,46,.25);border-color:var(--red)}
+.tform fieldset{border:0;margin:0;padding:0;display:flex;gap:18px;align-items:center}
+.tform legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
+.tform .radio{flex-direction:row;align-items:center;gap:8px;font-weight:500}
+.tform .check{grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:14px;color:var(--mut)}
+.tform .check input{margin-top:3px;width:18px;height:18px;flex-shrink:0;accent-color:var(--red)}
+.tform .btn{grid-column:1/-1;justify-self:start;cursor:pointer;font:inherit;font-weight:700}
+.tform .opt{font-weight:400;color:var(--mut)}
+.tform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.tmsg{grid-column:1/-1;margin:0;font-weight:600;min-height:1.4em}
+.tmsg.err{color:var(--red)}
+@media (max-width:700px){.tform{grid-template-columns:minmax(0,1fr)}}
+
 footer{background:#141414;color:#d8d8d8;padding:40px 0;font-size:14px}
 footer a{color:#fff}
 footer .cols{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -198,13 +215,25 @@ footer p{margin:6px 0}
 
 <section id="tester" class="tester">
   <div class="wrap">
-    <div class="box">
+    <div class="box onecol">
       <div>
         <h2>Cerco 40 tester</h2>
-        <p class="sub" style="margin-bottom:8px">Prova Celì prima dell'uscita, dimmi cosa migliorare e Premium sarà tuo <strong>gratis per sempre</strong>. Serve un telefono Android o un iPhone.</p>
-        <p class="note">Scrivimi il tuo nome e che telefono usi. Su Android ti inviterò con il tuo indirizzo Gmail. Puoi anche scrivermi <strong>TESTER</strong> in privato su <a href="https://www.instagram.com/celiapp.it/" target="_blank" rel="noopener">Instagram @celiapp.it</a>, oppure proporti nel topic "Diventa tester" del <a href="https://t.me/celiapp_it" target="_blank" rel="noopener">gruppo Telegram</a>.</p>
+        <p class="sub" style="margin-bottom:8px">Prova Celì prima dell'uscita, dimmi cosa migliorare e Premium sarà tuo <strong>gratis per sempre</strong>. Serve un telefono Android o un iPhone. Su Android ti chiedo di aprire l'app <strong>ogni giorno per 14 giorni</strong>.</p>
+        <p class="note">Compila il modulo: ti scrivo io quando il test parte. Preferisci i social? Scrivimi <strong>TESTER</strong> in privato su <a href="https://www.instagram.com/celiapp.it/" target="_blank" rel="noopener">Instagram @celiapp.it</a>, oppure proporti nel topic "Diventa tester" del <a href="https://t.me/celiapp_it" target="_blank" rel="noopener">gruppo Telegram</a>.</p>
       </div>
-      <a class="btn" href="mailto:supporto@celiapp.it?subject=Voglio%20fare%20il%20tester%20di%20Cel%C3%AC&body=Nome%3A%20%0ATelefono%20(Android%20o%20iPhone)%3A%20%0AEmail%20Google%20(solo%20Android)%3A%20">Candidati come tester</a>
+      <form id="tform" class="tform" novalidate>
+        <label>Nome<input name="name" required maxlength="60" autocomplete="given-name"></label>
+        <label>Email del tuo account Google o Apple<input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="nome@gmail.com"></label>
+        <fieldset><legend>Telefono</legend>
+          <label class="radio"><input type="radio" name="platform" value="android" required> Android</label>
+          <label class="radio"><input type="radio" name="platform" value="iphone"> iPhone</label>
+        </fieldset>
+        <label><span>Modello <span class="opt">(facoltativo)</span></span><input name="model" maxlength="60" placeholder="Es. Samsung A54, iPhone 13"></label>
+        <label class="hp" aria-hidden="true">Sito web<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" name="consent" required><span>Ho letto l'<a href="privacy.html#tester" target="_blank">informativa privacy</a>: userai questi dati solo per invitarmi al test.</span></label>
+        <button class="btn" type="submit">Candidati come tester</button>
+        <p id="tmsg" class="tmsg" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -238,5 +267,31 @@ footer p{margin:6px 0}
     </div>
   </div>
 </footer>
+<script>
+(function(){
+  var f=document.getElementById('tform'), m=document.getElementById('tmsg');
+  if(!f) return;
+  var FN='https://phwongvzznvsykgkfqym.supabase.co/functions/v1/tester-signup';
+  f.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var d=new FormData(f), p=d.get('platform');
+    var body={name:(d.get('name')||'').trim(), email:(d.get('email')||'').trim(), platform:p, model:(d.get('model')||'').trim(), website:d.get('website')||'', consent:!!d.get('consent')};
+    m.className='tmsg err';
+    if(!body.name){m.textContent='Scrivi il tuo nome.';return;}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)){m.textContent="Controlla l'indirizzo email.";return;}
+    if(!p){m.textContent='Scegli Android o iPhone.';return;}
+    if(!body.consent){m.textContent="Spunta la casella dell'informativa privacy.";return;}
+    var btn=f.querySelector('button'); btn.disabled=true; m.className='tmsg'; m.textContent='Invio in corso…';
+    try{
+      var r=await fetch(FN,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+      var j=await r.json().catch(function(){return {};});
+      if(r.ok){f.reset(); m.className='tmsg'; m.textContent=j.gia?'Sei già nella lista: ti scrivo quando il test parte! 💛':'Grazie! Sei nella lista: ti scrivo quando il test parte. 💛';}
+      else if(r.status===429){m.className='tmsg err'; m.textContent='Troppi invii: riprova tra un po\'.';}
+      else {m.className='tmsg err'; m.textContent='Qualcosa non ha funzionato. Scrivimi a supporto@celiapp.it.';}
+    }catch(_){m.className='tmsg err'; m.textContent='Connessione assente. Riprova o scrivimi a supporto@celiapp.it.';}
+    btn.disabled=false;
+  });
+})();
+</script>
 </body>
 </html>
