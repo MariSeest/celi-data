@@ -217,12 +217,57 @@ async function loadTab(t) {
       $('t-conf').onclick = async (e) => { const b = e.target.closest('button[data-e]'); if (!b) return; await rpc('admin_set_fact', { p_ean: b.dataset.e, p_field: b.dataset.f, p_value: b.dataset.val }); toast('Dato confermato'); loadTab('conf'); };
     }
     if (t === 'test') {
-      const csv = 'Nome;Email;Telefono;Modello;Invitato;Data\n' + q.tester.map((x) => [x.name, x.email, x.platform, x.model, x.invited ? 'sì' : 'no', dt(x.created_at)].map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\n');
+      const codes = await rpc('admin_tester_codes').catch(() => ({}));
+      const key = (m) => String(m || '').trim().toLowerCase();
+      const csv = 'Nome;Email;Telefono;Modello;Invitato;Codice;Usato;Data\n' + q.tester.map((x) => { const c = codes[key(x.email)]; return [x.name, x.email, x.platform, x.model, x.invited ? 'sì' : 'no', c?.code || '', c ? (c.used ? 'sì' : 'no') : '', dt(x.created_at)].map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';'); }).join('\n');
       const android = q.tester.filter((x) => x.platform === 'android' && !x.invited).map((x) => x.email).join(', ');
+      const senza = q.tester.filter((x) => !codes[key(x.email)]);
+      const msgFor = (x, code) => `Ciao ${x.name}! Grazie per testare Celì 💚\nIl tuo codice tester personale è: ${code}\n\nApri l'app → Premium → "Hai un codice?" e inseriscilo dopo aver fatto l'accesso con questa email: ${x.email}\nIl codice funziona solo con la tua email e una volta sola.`;
       $('t-test').innerHTML = `<div class="card"><h2>Tester (${q.tester.length})</h2>
-        <div class="row"><a download="tester-celi.csv" href="data:text/csv;charset=utf-8,${encodeURIComponent('﻿' + csv)}"><button>Scarica CSV (Excel)</button></a><button class="grey" id="copy-a">Copia email Android da invitare</button></div>
-        <table style="margin-top:10px"><tr><th>Nome</th><th>Email</th><th>Telefono</th><th>Invitato</th></tr>${q.tester.map((x) => `<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.platform)} ${esc(x.model)}</td><td>${x.invited ? '✓' : ''}</td></tr>`).join('')}</table></div>`;
+        <div class="row"><a download="tester-celi.csv" href="data:text/csv;charset=utf-8,${encodeURIComponent('﻿' + csv)}"><button>Scarica CSV (Excel)</button></a><button class="grey" id="copy-a">Copia email Android da invitare</button>
+        <button class="green" id="gen-all" ${senza.length ? '' : 'disabled'}>Genera codici mancanti (${senza.length})</button></div>
+        <p class="mut">Ogni codice è personale: funziona solo con l'email accanto e una volta sola. "Copia messaggio" prepara il testo da mandare in privato.</p>
+        <div class="card" style="margin:10px 0"><b>Invito via email</b><p class="mut">Ogni tester riceve una mail solo sua, con il link per scaricare l'app e il suo codice personale (creato se manca). I link restano salvati in questo browser.</p>
+          <div class="row"><input id="lk-a" placeholder="Link Android (opt-in del test chiuso di Google Play)" style="flex:1"></div>
+          <div class="row" style="margin-top:6px"><input id="lk-i" placeholder="Link iPhone (TestFlight o pagina istruzioni) – facoltativo" style="flex:1"></div>
+          <div class="row" style="margin-top:8px"><button class="green" id="inv-all">Invia invito a chi non è ancora invitato (${q.tester.filter((x) => !x.invited).length})</button></div></div>
+        <table style="margin-top:10px"><tr><th>Nome</th><th>Email</th><th>Telefono</th><th>Invitato</th><th>Codice tester</th></tr>${q.tester.map((x, i) => { const c = codes[key(x.email)]; return `<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.platform)} ${esc(x.model)}</td><td>${x.invited ? '✓' : ''}</td>
+          <td>${c ? `<code>${esc(c.code)}</code> ${c.used ? '<span class="pill">usato</span>' : ''}<div class="row" style="margin-top:4px"><button class="grey" data-cc="${i}">Copia codice</button><button data-cm="${i}">Copia messaggio</button></div>` : `<button class="green" data-g="${i}">Genera</button>`}<div class="row" style="margin-top:4px"><button class="grey" data-inv="${i}">${x.invited ? 'Rimanda invito' : 'Invia invito'}</button></div></td></tr>`; }).join('')}</table></div>
+        <div class="card"><h2>Aggiungi tester a mano</h2><p class="mut">Per chi hai invitato direttamente da Play Console o TestFlight senza il modulo del sito.</p>
+          <div class="row"><input id="nt-name" placeholder="Nome" style="flex:1"><input id="nt-email" type="email" placeholder="Email" style="flex:2">
+          <select id="nt-plat" style="width:auto"><option value="android">Android</option><option value="iphone">iPhone</option></select><button id="nt-add">Aggiungi</button></div></div>`;
       $('copy-a').onclick = () => { navigator.clipboard.writeText(android); toast('Email copiate'); };
+      try { $('lk-a').value = localStorage.getItem('celi_lk_a') || ''; $('lk-i').value = localStorage.getItem('celi_lk_i') || ''; } catch { /* niente */ }
+      const invita = async (lista) => {
+        const la = $('lk-a').value.trim(), li = $('lk-i').value.trim();
+        try { localStorage.setItem('celi_lk_a', la); localStorage.setItem('celi_lk_i', li); } catch { /* niente */ }
+        if (!la && !li) return toast('Inserisci almeno un link');
+        const { data: { session } } = await sb.auth.getSession();
+        const r = await fetch('https://phwongvzznvsykgkfqym.supabase.co/functions/v1/tester-invite', { method: 'POST', headers: { 'content-type': 'application/json', Authorization: `Bearer ${session.access_token}`, apikey: 'sb_publishable_-KjiriVA8D6c5Y8xE4VPWw_Pcy00qxR' }, body: JSON.stringify({ emails: lista.map((x) => x.email), link_android: la, link_iphone: li }) }).then((x) => x.json()).catch(() => ({ error: 'rete' }));
+        if (!r.results) return toast('Errore: ' + (r.error || 'invio non riuscito'));
+        const ko = r.results.filter((x) => !x.ok);
+        alert(`Inviti mandati: ${r.results.length - ko.length}` + (ko.length ? `\nNon inviati: ${ko.length}\n` + ko.map((x) => `${x.email}: ${x.err}`).join('\n') : ''));
+        loadTab('test');
+      };
+      $('t-test').onclick = async (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.inv) { const x = q.tester[b.dataset.inv]; if (!confirm(`Mandare l'invito con il codice personale a ${x.email}?`)) return; b.disabled = true; await invita([x]); }
+        if (b.id === 'inv-all') { const lista = q.tester.filter((x) => !x.invited); if (!lista.length || !confirm(`Mandare ${lista.length} inviti personali, ognuno con il proprio codice?`)) return; b.disabled = true; await invita(lista); }
+        if (b.dataset.g) { b.disabled = true; try { await rpc('admin_tester_code', { p_email: q.tester[b.dataset.g].email }); toast('Codice creato'); } catch { toast('Errore nella creazione'); } loadTab('test'); }
+        if (b.dataset.cc) { navigator.clipboard.writeText(codes[key(q.tester[b.dataset.cc].email)].code); toast('Codice copiato'); }
+        if (b.dataset.cm) { const x = q.tester[b.dataset.cm]; navigator.clipboard.writeText(msgFor(x, codes[key(x.email)].code)); toast('Messaggio copiato'); }
+        if (b.id === 'gen-all') {
+          if (!confirm(`Creare il codice personale per ${senza.length} tester?`)) return;
+          b.disabled = true; let n = 0;
+          for (const x of senza) { try { await rpc('admin_tester_code', { p_email: x.email }); n++; } catch { /* continua */ } }
+          toast(`${n} codici creati`); loadTab('test');
+        }
+        if (b.id === 'nt-add') {
+          const name = $('nt-name').value.trim(), email = $('nt-email').value.trim();
+          if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast('Scrivi nome ed email valida');
+          b.disabled = true; try { await rpc('admin_add_tester', { p_name: name, p_email: email, p_platform: $('nt-plat').value }); toast('Tester aggiunto'); } catch { toast('Errore'); } loadTab('test');
+        }
+      };
     }
   }
   if (t === 'man') {
