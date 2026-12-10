@@ -41,7 +41,22 @@ def to_row(e):
     city = t.get('addr:city', '')
     return {'name': name[:120], 'kind': KIND.get(k, k.replace('_', ' ').capitalize() or 'Locale'),
             'address': ', '.join(x for x in [addr, city] if x)[:160], 'lat': lat, 'lng': lng,
-            'source': 'OSM', 'gf': t['diet:gluten_free'], 'osm_id': f"{e['type']}/{e['id']}"}
+            'source': 'OSM', 'gf': t['diet:gluten_free'], 'osm_id': f"{e['type']}/{e['id']}",
+            # orari, cucina, consegna, telefono e sito (36, 37): solo se presenti su OpenStreetMap
+            'cuisine': (t.get('cuisine') or '')[:80] or None,
+            'opening_hours': (t.get('opening_hours') or '')[:250] or None,
+            'delivery': yesno(t.get('delivery')), 'takeaway': yesno(t.get('takeaway')),
+            'phone': (t.get('phone') or t.get('contact:phone') or '')[:40] or None,
+            'website': web(t.get('website') or t.get('contact:website'))}
+
+def yesno(v):
+    return True if v in ('yes', 'only') else False if v == 'no' else None
+
+def web(u):
+    u = (u or '').strip()
+    if not u: return None
+    if not u.startswith(('http://', 'https://')): u = 'https://' + u
+    return u[:200] if ' ' not in u else None
 
 def main():
     rows = [r for r in map(to_row, fetch()) if r]

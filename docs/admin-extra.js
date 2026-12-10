@@ -288,7 +288,7 @@ T.ann = async (el) => {
   const [{ data: ann }, { data: notes }, { data: cfg }] = await Promise.all([
     sb.from('announcements').select('*').order('starts_at', { ascending: false }).limit(30),
     sb.from('release_notes').select('*').order('created_at', { ascending: false }).limit(10),
-    sb.from('app_config').select('latest_version,min_version,update_message,update_soft').eq('id', 1).maybeSingle()]);
+    sb.from('app_config').select('latest_version,min_version,update_message,update_soft,affiliate_enabled,affiliate_amazon_tag').eq('id', 1).maybeSingle()]);
   const in30 = new Date(Date.now() + 30 * 864e5 - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
   el.innerHTML = `<div class="card"><h2>Nuovo annuncio (banner nell'app)</h2>
       <div class="row"><input id="an-t" maxlength="80" placeholder="Titolo" style="flex:1"><button class="grey" id="an-thx">Usa "Grazie ai tester"</button></div>
@@ -307,7 +307,11 @@ T.ann = async (el) => {
       <p class="mut">Chi ha una versione più vecchia dell'<b>ultima</b> vede il pop-up di aggiornamento. Se "solo consigliato" è spento, il pop-up non si può chiudere. Sotto la <b>minima</b> l'aggiornamento è sempre obbligatorio.</p>
       <div class="row"><label>Ultima versione <input id="up-l" value="${esc(cfg?.latest_version || '0.0.0')}" style="width:120px"></label><label>Minima <input id="up-m" value="${esc(cfg?.min_version || '0.0.0')}" style="width:120px"></label>
         <label class="row" style="gap:6px"><input type="checkbox" id="up-s" style="width:auto" ${cfg?.update_soft ? 'checked' : ''}> Solo consigliato</label></div>
-      <p><textarea id="up-msg" maxlength="300" placeholder="Messaggio nel pop-up (facoltativo)">${esc(cfg?.update_message || '')}</textarea></p><button id="up-save">Salva</button></div>`;
+      <p><textarea id="up-msg" maxlength="300" placeholder="Messaggio nel pop-up (facoltativo)">${esc(cfg?.update_message || '')}</textarea></p><button id="up-save">Salva</button></div>
+    <div class="card"><h2>Link di affiliazione</h2>
+      <p class="mut">Spenti di serie. Accendili solo quando avrai la partita IVA e un account Amazon Associates: nella scheda prodotto compare "Cercalo online" con la nota "link affiliato".</p>
+      <div class="row"><label class="row" style="gap:6px"><input type="checkbox" id="af-on" style="width:auto" ${cfg?.affiliate_enabled ? 'checked' : ''}> Link attivi</label>
+        <input id="af-tag" placeholder="Codice affiliato Amazon (es. celi-21)" value="${esc(cfg?.affiliate_amazon_tag || '')}" style="max-width:280px"><button id="af-save">Salva</button></div></div>`;
   $('an-thx').onclick = () => { $('an-t').value = GRAZIE.title; $('an-b').value = GRAZIE.body; $('an-a').value = 'tester'; };
   $('an-save').onclick = async () => {
     const title = $('an-t').value.trim(); if (title.length < 2) return toast('Scrivi un titolo');
@@ -322,6 +326,10 @@ T.ann = async (el) => {
   $('up-save').onclick = async () => {
     await rpc('admin_set_update', { p_latest: $('up-l').value.trim(), p_min: $('up-m').value.trim(), p_message: $('up-msg').value.trim() || null, p_soft: $('up-s').checked });
     toast('Aggiornamento salvato');
+  };
+  $('af-save').onclick = async () => {
+    if ($('af-on').checked && !confirm('Accendere i link di affiliazione per tutti gli utenti?')) return;
+    try { await rpc('admin_set_affiliate', { p_enabled: $('af-on').checked, p_tag: $('af-tag').value.trim() || null }); toast('Salvato'); } catch { /* messaggio già mostrato */ }
   };
   el.onclick = async (e) => {
     const b = e.target.closest('button'); if (!b) return;
