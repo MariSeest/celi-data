@@ -208,7 +208,15 @@ export function scoreProduct(p, mode = 'glutine') {
   } else if (mode === 'lattosio') {
     const milk = scoreAllergen(p, 'latte').level === 'E';
     const allergyNote = milk ? [{ text: 'Contiene comunque proteine del latte: non adatto a chi è allergico al latte', delta: null }] : [];
-    if (p.claimLF) return done(96, [{ text: 'Dicitura "senza lattosio" in etichetta', delta: 96 }, ...allergyNote]);
+    // Marchio di certificazione "senza lattosio" (es. LFree): controlli di laboratorio sul lattosio residuo
+    if ((p.labels || []).some((l) => /lfree|l-free|aili/i.test(l))) return done(98, [{ text: 'Marchio di certificazione senza lattosio in etichetta', delta: 98 }, ...allergyNote]);
+    if (p.claimLF) return done(96, [{ text: 'Dicitura "senza lattosio" in etichetta (sotto 0,1 g per 100 g)', delta: 96 }, ...allergyNote]);
+    // Formaggi DOP a lunga stagionatura: il lattosio sparisce con la stagionatura (lo dichiarano i Consorzi di tutela)
+    const nm = `${p.name || ''} ${(p.categories || []).join(' ')}`.toLowerCase();
+    const aged = /parmigiano[ -]reggiano|grana[ -]padano|pecorino[ -]romano/.test(nm);
+    const onlyCheese = (p.ingredients || []).every((x) => /latte|sale|caglio|lisozima|uovo|conservante|parmigiano|grana|pecorino|formaggio/i.test(x));
+    if (aged && onlyCheese && !/grattugiat.*mix|preparato|snack|crema|salsa/.test(nm))
+      return done(90, [{ text: 'Formaggio DOP stagionato (Parmigiano Reggiano, Grana Padano o Pecorino Romano): naturalmente privo di lattosio', delta: 90 }, ...allergyNote]);
     if (p.naturallyLF) return done(90, [{ text: 'Dicitura "naturalmente privo di lattosio"', delta: 90 }, ...allergyNote]);
     if (p.claimMilkFree && !milk) return done(94, [{ text: 'Dichiarato senza latte: quindi anche senza lattosio', delta: 94 }]);
     // Lattosio indicato in tabella nutrizionale: la soglia di legge del "senza lattosio" è 0,1 g per 100 g
