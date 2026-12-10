@@ -192,6 +192,7 @@ function scoreSugar(p) {
 export function scoreProduct(p, mode = 'glutine') {
   if (mode === 'zuccheri') return scoreSugar(p);
   if (CULTURAL[mode]) return scoreCultural(p, mode);
+  if (SPECIAL[mode]) return scoreSpecial(p, mode);
   if (ALLERGENS[mode]) return scoreAllergen(p, mode);
   const R = RULES[mode], reasons = [];
   if (!p.ingredients?.length) return { score: null, level: 'X', reasons: [{ text: 'Lista ingredienti assente', delta: null }] };
@@ -327,6 +328,103 @@ function scoreCultural(p, key) {
     if (meat && find(MILKWORDS)) return r(20, 'Carne e latte nello stesso prodotto');
     if (meat || amb) return r(40, `Serve la certificazione kosher (${meat || amb})`);
     return r(70, 'Niente maiale, crostacei o molluschi', [{ text: "Senza certificazione kosher: valutazione indicativa", delta: null }]);
+  }
+}
+
+// ---- Profili di salute: gravidanza (18), low FODMAP (20), bambini per fascia d'età (29) ----
+// Valutati sugli ingredienti dichiarati: indicazioni generali, che non sostituiscono il medico o il pediatra.
+export const SPECIAL = {
+  gravidanza: { label: 'Gravidanza' },
+  fodmap: { label: 'Low FODMAP' },
+  bimbi_6_12m: { label: 'Bimbo 6–12 mesi', child: true },
+  bimbi_1_3: { label: 'Bimbo 1–3 anni', child: true },
+  bimbi_4_10: { label: 'Bambino 4–10 anni', child: true },
+  bimbi_11_14: { label: 'Ragazzo 11–14 anni', child: true },
+};
+const gen = (ok, warn, bad) => ({ A: [ok, ''], B: [ok, ''], C: [ok, 'Nessun ingrediente a rischio tra quelli dichiarati: è una valutazione indicativa.'], D: [warn, 'Contiene qualcosa da limitare o da verificare.'], E: [bad, 'Da evitare.'], X: ['Dati mancanti', 'Ingredienti non disponibili: non possiamo valutarlo.'] });
+TEXTS.gravidanza = gen('Nessun rischio noto', 'Attenzione in gravidanza', 'Da evitare in gravidanza');
+TEXTS.fodmap = { ...gen('Probabilmente low FODMAP', 'Da verificare', 'Alto in FODMAP'), C: ['Probabilmente low FODMAP', 'Nessun ingrediente ricco di FODMAP tra quelli dichiarati. Contano anche le porzioni.'] };
+for (const k of ['bimbi_6_12m', 'bimbi_1_3', 'bimbi_4_10', 'bimbi_11_14']) TEXTS[k] = gen('Adatto', 'Con moderazione', 'Non adatto a questa età');
+for (const [k, v] of Object.entries(SPECIAL)) MODES[k] = v.label;
+
+const any = (t, words) => words.find((w) => new RegExp(`(^|[^a-zà-ÿ])${w}`, 'i').test(t));
+const AZO = ['e102', 'tartrazina', 'e104', 'giallo di chinolina', 'e110', 'giallo tramonto', 'e122', 'azorubina', 'carmoisina', 'e124', 'ponceau', 'e129', 'rosso allura'];
+const SWEET = ['aspartam', 'sucralos', 'acesulfam', 'saccarin', 'ciclammat', 'e95[0-5]', 'e96[1-2]'];
+const CAFFEINE = ['caffè', 'caffe', 'caffeina', 'guaran', 'tè nero', 'tè verde', 'the nero', 'the verde', 'matcha', 'cola(?![a-zà-ÿ])'];
+const ALCOL = ['alcol', 'alcool', 'vino', 'birra', 'liquore', 'rum', 'brandy', 'grappa', 'marsala', 'limoncello', 'vodka', 'whisky'].map((w) => (w === 'rum' ? 'rum(?![a-zà-ÿ])' : w));
+const FODMAP_HIGH = ['aglio', 'cipoll', 'scalogn', 'porro(?![a-zà-ÿ])', 'inulina', 'fibra di cicoria', 'frutto-oligosaccaridi', 'fruttooligosaccaridi', 'fos(?![a-zà-ÿ])', 'galatto-oligosaccaridi', 'sciroppo di glucosio-fruttosio', 'sciroppo di fruttosio', 'fruttosio', 'miele', "sciroppo d'agave", 'agave', 'mela(?![a-zà-ÿ])', 'mele(?![a-zà-ÿ])', 'pera(?![a-zà-ÿ])', 'pere(?![a-zà-ÿ])', 'mango', 'anguria', 'ciliegi', 'prugn', 'albicocc', 'fichi', 'ceci', 'lenticchi', 'fagiol', 'piselli', 'anacard', 'pistacchi', 'funghi', 'cavolfior', 'sorbitol', 'mannitol', 'xilitol', 'maltitol', 'isomalt', 'segale', 'orzo'];
+
+function scoreSpecial(p, key) {
+  if (!p.ingredients?.length) return { score: null, level: 'X', reasons: [{ text: 'Lista ingredienti assente', delta: null }] };
+  const t = clean(p.ingredients.join(', ').toLowerCase()).replace(/aceto di vino|aceto balsamico|vinaigrette|burro di cacao|latte di cocco/g, ' ');
+  const name = String(p.name || '').toLowerCase();
+  const r = (score, text, extra = []) => ({ score, level: levelOf(score), reasons: [{ text, delta: score >= 60 ? score : score - 100 }, ...extra] });
+  const energy = (p.categories || []).some((c) => /energy-drinks/.test(c)) || /energy drink|energetic/.test(name);
+  const alc = any(t, ALCOL) || (p.categories || []).some((c) => /alcoholic-beverages|wines|beers/.test(c));
+  const salt = Number(p.salt ?? NaN), sug = Number(p.sugars ?? NaN);
+
+  if (key === 'gravidanza') {
+    if (alc) return r(0, 'Contiene alcol: in gravidanza va evitato del tutto');
+    if (/latte crudo|formaggio a latte crudo/.test(t)) return r(5, 'Latte crudo: rischio Listeria', [{ text: 'Meglio formaggi a latte pastorizzato o cotti', delta: null }]);
+    const crudo = any(t, ['prosciutto crudo', 'salame', 'bresaola', 'speck', 'coppa', 'carne cruda', 'carpaccio', 'tartare', 'salmone affumicato', 'pesce crudo', 'sushi']);
+    if (crudo) return r(25, `Contiene "${crudo}": salumi crudi, carne e pesce crudi o affumicati sono sconsigliati (toxoplasma, Listeria) se non cotti`);
+    const merc = any(t, ['pesce spada', 'squalo', 'palombo', 'verdesca', 'tonno rosso']);
+    if (merc) return r(35, `Contiene "${merc}": pesci grandi con più mercurio, da limitare`);
+    const fegato = any(t, ['fegato', 'paté', 'pâté', 'patè']);
+    if (fegato) return r(35, `Contiene "${fegato}": molto ricco di vitamina A, da limitare`);
+    const caf = any(t, CAFFEINE) || energy;
+    if (caf) return r(55, 'Contiene caffeina: in gravidanza al massimo circa 200 mg al giorno in totale (EFSA)');
+    if (any(t, ['liquirizia', 'glicirrizina'])) return r(55, 'Contiene liquirizia: meglio limitarla in gravidanza');
+    return r(75, 'Nessun ingrediente sconsigliato in gravidanza', [{ text: 'Segui sempre le indicazioni del tuo medico o ostetrica', delta: null }]);
+  }
+
+  if (key === 'fodmap') {
+    if (/senza lattosio|delattosat/.test(t) === false && any(t, ['latte', 'lattosio', 'panna', 'ricotta', 'yogurt']) && !p.claimLF) return r(20, 'Contiene latte o lattosio (FODMAP)');
+    const f = any(t, FODMAP_HIGH);
+    if (f && !(f === 'orzo' && p.claimSG) && !((f === 'segale') && p.claimSG)) return r(10, `Contiene "${f}": ricco di FODMAP`, [{ text: 'Le soglie dipendono dalla porzione (riferimento: Monash University)', delta: null }]);
+    if (!p.claimSG && any(t, ['frumento', 'grano', 'farro', 'kamut'])) return r(30, 'Contiene frumento (fruttani): in piccole porzioni a volte tollerato');
+    if (any(t, ['aromi naturali', 'verdure', 'spezie'])) return r(55, 'Aromi o verdure non specificati: potrebbero contenere aglio o cipolla');
+    return r(72, 'Nessun ingrediente ricco di FODMAP');
+  }
+
+  // Bambini per fascia d'età (29)
+  const azo = any(t, AZO), sweet = any(t, SWEET), caf = any(t, CAFFEINE), honey = any(t, ['miele']);
+  const added = any(t, ['zucchero', 'sciroppo di glucosio', 'sciroppo di fruttosio', 'destrosio', 'saccarosio']);
+  const choke = any(t, ['noci intere', 'nocciole intere', 'arachidi intere', 'mandorle intere', 'caramelle dure', 'gomma da masticare', 'chewing gum', 'popcorn', 'pop corn']);
+  if (alc) return r(0, 'Contiene alcol');
+  if (key === 'bimbi_6_12m') {
+    if (honey) return r(0, 'Contiene miele: vietato sotto i 12 mesi (rischio botulismo infantile)');
+    if (caf || energy) return r(0, 'Contiene caffeina');
+    if (sweet) return r(10, `Contiene edulcoranti (${sweet}): non adatti sotto i 3 anni`);
+    if (choke) return r(15, `"${choke}": rischio di soffocamento`);
+    if (azo) return r(30, `Colorante "${azo}": in UE va segnalato perché può influire su attività e attenzione dei bambini`);
+    if (added) return r(35, `Zuccheri aggiunti (${added}): sotto l'anno sono sconsigliati`);
+    if (any(t, ['sale(?![a-zà-ÿ])']) || salt > 0.1) return r(40, 'Sale aggiunto: sotto l\'anno va evitato');
+    return r(75, 'Nessun ingrediente sconsigliato per questa età', [{ text: 'Chiedi sempre al pediatra per lo svezzamento', delta: null }]);
+  }
+  if (key === 'bimbi_1_3') {
+    if (caf || energy) return r(0, 'Contiene caffeina');
+    if (sweet) return r(15, `Contiene edulcoranti (${sweet}): non adatti sotto i 3 anni`);
+    if (choke) return r(20, `"${choke}": rischio di soffocamento sotto i 4 anni (taglia o evita)`);
+    if (azo) return r(30, `Colorante "${azo}": in UE va segnalato perché può influire su attività e attenzione dei bambini`);
+    if (salt > 1.5) return r(40, 'Molto sale: da limitare nei più piccoli');
+    if (sug > 22.5) return r(45, 'Molti zuccheri: da limitare');
+    if (added) return r(62, `Zuccheri aggiunti (${added}): con moderazione`);
+    return r(78, 'Nessun ingrediente sconsigliato per questa età');
+  }
+  if (key === 'bimbi_4_10') {
+    if (energy) return r(0, 'Bevanda energetica: non adatta ai bambini');
+    if (caf) return r(30, 'Contiene caffeina: meglio evitarla nei bambini');
+    if (azo) return r(35, `Colorante "${azo}": in UE va segnalato perché può influire su attività e attenzione dei bambini`);
+    if (sweet) return r(55, `Edulcoranti (${sweet}): con moderazione`);
+    if (sug > 22.5 || salt > 1.5) return r(50, sug > 22.5 ? 'Molti zuccheri: da limitare' : 'Molto sale: da limitare');
+    return r(80, 'Nessun ingrediente sconsigliato per questa età');
+  }
+  if (key === 'bimbi_11_14') {
+    if (energy) return r(20, 'Bevanda energetica: "non raccomandata ai bambini" per legge UE (molta caffeina)');
+    if (azo) return r(55, `Colorante "${azo}": può influire su attività e attenzione`);
+    if (sug > 22.5) return r(58, 'Molti zuccheri: da limitare');
+    return r(82, 'Nessun ingrediente sconsigliato per questa età');
   }
 }
 
