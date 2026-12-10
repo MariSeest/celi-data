@@ -180,7 +180,9 @@ const fmt = (n) => String(Math.round(Number(n) * 10) / 10).replace('.', ',');
 function scoreSugar(p) {
   const unit = p.liquid ? 'ml' : 'g';
   if (p.sugars == null) return { score: null, level: 'X', reasons: [{ text: 'Valori nutrizionali non disponibili', delta: null }] };
-  const reasons = [{ text: `Zuccheri: ${fmt(p.sugars)} g per 100 ${unit}`, delta: null }];
+  const reasons = p.sugarsEstimated
+    ? [{ text: 'Zuccheri: circa 0 g, stima', delta: null }, { text: 'Tè o infuso senza zuccheri aggiunti: l\'etichetta non riporta la tabella nutrizionale (per questi prodotti non è obbligatoria)', delta: null }]
+    : [{ text: `Zuccheri: ${fmt(p.sugars)} g per 100 ${unit}`, delta: null }];
   if (p.carbs != null) reasons.push({ text: `Carboidrati: ${fmt(p.carbs)} g per 100 ${unit}`, delta: null });
   if (p.fiber != null) reasons.push({ text: `Fibre: ${fmt(p.fiber)} g per 100 ${unit}`, delta: null });
   if (p.noAddedSugar) reasons.push({ text: 'Dicitura "senza zuccheri aggiunti": possono esserci zuccheri naturalmente presenti', delta: null });
