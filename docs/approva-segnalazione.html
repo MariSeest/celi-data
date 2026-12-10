@@ -36,7 +36,9 @@ if (!/^[0-9a-f-]{36}$/.test(t)) {
       const r = await fetch(FN, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t, ok }) });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || 'errore');
-      m.innerHTML = d.removed ? '<h1>Recensione rimossa ✓</h1>' : '<h1>Segnalazione ignorata</h1>';
+      m.innerHTML = d.removed
+        ? `<h1>Recensione rimossa ✓</h1><p>Commenti rimossi a questo utente: <b>${Number(d.strikes) || 0}</b>.${d.suggested_days ? ` Secondo la scala la sospensione è di <b>${d.suggested_days === 1 ? '1 giorno' : d.suggested_days + ' giorni'}</b>: puoi applicarla dal <a href="admin.html">pannello</a>.` : ''}</p>`
+        : '<h1>Segnalazione ignorata</h1>';
     } catch (err) {
       m.innerHTML = `<h1>Non è stato possibile</h1><p>${String(err.message).replace(/[<>&]/g, '')}</p>`;
     }

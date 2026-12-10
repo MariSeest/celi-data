@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Consenso del genitore – Celì</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#f2f2f2);--mut:light-dark(#5f5f5f,#a8a8a8);--line:light-dark(#ddd,#333);--card:light-dark(#f5f5f5,#1e1e1e)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{background:#c8102e;color:#fff;padding:16px 20px;font-weight:700;font-size:20px}
+main{max-width:560px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:26px;margin:0 0 12px;line-height:1.2}
+p,li{color:var(--mut)} b{color:var(--ink)}
+.box{background:var(--card);border-radius:14px;padding:14px 18px;margin:16px 0}
+input{font:inherit;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+label{display:block;margin:14px 0}
+button{font:inherit;font-weight:700;padding:14px 22px;border:0;border-radius:12px;color:#fff;cursor:pointer;min-height:48px;width:100%;margin-top:8px}
+button[disabled]{opacity:.6;cursor:default}
+a{color:#c8102e}
+</style>
+</head>
+<body>
+<header>Celì</header>
+<main id="m"><p>Carico…</p></main>
+<script>
+const FN = 'https://phwongvzznvsykgkfqym.supabase.co/functions/v1/parent-decide';
+const t = new URLSearchParams(location.search).get('t') || '';
+const m = document.getElementById('m');
+const call = async (body) => {
+  const r = await fetch(FN, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t, ...body }) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Errore, riprova più tardi');
+  return d;
+};
+const revocaHtml = `<div class="box"><b>Vuoi revocare il consenso?</b><p>L'account non potrà più pubblicare e le sue recensioni, ricette e il nickname verranno cancellati. Lo scanner resta utilizzabile.</p>
+  <button id="rev" style="background:#555">Revoca il consenso</button></div>`;
+const bindRevoca = () => {
+  const b = document.getElementById('rev'); if (!b) return;
+  b.onclick = async () => {
+    if (!confirm('Confermi la revoca? I contenuti pubblicati verranno cancellati.')) return;
+    b.disabled = true;
+    try { await call({ action: 'revoke' }); m.innerHTML = '<h1>Consenso revocato</h1><p>L\'account non può più pubblicare contenuti e quelli già pubblicati sono stati cancellati.</p>'; }
+    catch (e) { alert(e.message); b.disabled = false; }
+  };
+};
+(async () => {
+  if (!/^[0-9a-f-]{36}$/.test(t)) { m.innerHTML = '<h1>Link non valido</h1>'; return; }
+  let st;
+  try { st = (await call({ action: 'info' })).status; } catch (e) { m.innerHTML = `<h1>Link non valido o scaduto</h1><p>${String(e.message).replace(/[<>&]/g, '')}</p>`; return; }
+  if (st === 'confermato') { m.innerHTML = '<h1>Consenso già confermato ✓</h1><p>Grazie. Da questa pagina puoi revocarlo quando vuoi.</p>' + revocaHtml; return bindRevoca(); }
+  if (st !== 'in_attesa') { m.innerHTML = '<h1>Richiesta non più attiva</h1><p>La richiesta è stata revocata o è scaduta (dopo 15 giorni). Se serve, tuo figlio o tua figlia può farne una nuova dall\'app.</p>'; return; }
+  m.innerHTML = `<h1>Consenso per un minore di 14 anni</h1>
+    <p>Un account di Celì ha indicato di avere meno di 14 anni e il tuo indirizzo email. Per poter <b>scrivere recensioni, ricette e scegliere un nickname</b> serve il consenso di chi esercita la responsabilità genitoriale (art. 8 GDPR e art. 2-quinquies del Codice privacy).</p>
+    <div class="box"><ul style="margin:0;padding-left:20px">
+      <li>Lo scanner e le altre funzioni sono già utilizzabili anche senza consenso.</li>
+      <li>I contenuti pubblicati sono visibili agli altri utenti senza nome e cognome, e sono moderati.</li>
+      <li>Conserviamo l'anno di nascita, la tua conferma con il nome indicato qui sotto e un'impronta cifrata della tua email; il tuo indirizzo in chiaro viene cancellato subito dopo la conferma.</li>
+      <li>Puoi revocare il consenso in qualsiasi momento da questa stessa pagina.</li>
+    </ul></div>
+    <p>Dettagli nell'<a href="privacy.html#minori">informativa privacy</a> e nei <a href="termini.html#community">termini d'uso</a>.</p>
+    <label>Nome e cognome del genitore o tutore<input id="n" autocomplete="name" maxlength="80"></label>
+    <label style="display:flex;gap:10px;align-items:flex-start"><input id="c" type="checkbox" style="width:auto;margin-top:5px"><span>Dichiaro di esercitare la responsabilità genitoriale su questo minore e acconsento a quanto descritto sopra.</span></label>
+    <button id="ok" style="background:#0b7a4b">Conferma il consenso</button>
+    <button id="no" style="background:#d7263d">Non acconsento</button>`;
+  document.getElementById('ok').onclick = async (e) => {
+    const name = document.getElementById('n').value.trim();
+    if (name.length < 3) return alert('Inserisci nome e cognome');
+    if (!document.getElementById('c').checked) return alert('Spunta la dichiarazione per confermare');
+    e.target.disabled = true;
+    try { await call({ action: 'confirm', name }); m.innerHTML = '<h1>Grazie, consenso confermato ✓</h1><p>Tuo figlio o tua figlia ora può pubblicare nell\'app. Puoi revocare il consenso quando vuoi riaprendo il link della mail.</p>'; }
+    catch (err) { alert(err.message); e.target.disabled = false; }
+  };
+  document.getElementById('no').onclick = async (e) => {
+    e.target.disabled = true;
+    try { await call({ action: 'revoke' }); m.innerHTML = '<h1>Va bene</h1><p>Non abbiamo attivato la pubblicazione di contenuti per questo account. Lo scanner resta utilizzabile.</p>'; }
+    catch (err) { alert(err.message); e.target.disabled = false; }
+  };
+})();
+</script>
+</body>
+</html>
