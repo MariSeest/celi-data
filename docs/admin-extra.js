@@ -1,0 +1,562 @@
+// Celì · Pannello – schede aggiuntive (P1–P22). Usa gli strumenti del pannello esposti in window.celi.
+const { sb, rpc, quiet, toast, esc, dt, fnCall, $ } = window.celi;
+const T = (window.celiTabs = {});
+const go = (t) => document.querySelector(`#tabs button[data-t="${t}"]`)?.click();
+const num = (n) => Number(n || 0).toLocaleString('it-IT');
+const day = (s) => (s ? new Date(s).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' }) : '');
+const csvOf = (rows) => {
+  if (!rows?.length) return '';
+  const cols = Object.keys(rows[0]);
+  return [cols.join(';'), ...rows.map((r) => cols.map((c) => `"${String(typeof r[c] === 'object' && r[c] !== null ? JSON.stringify(r[c]) : r[c] ?? '').replace(/"/g, '""')}"`).join(';'))].join('\n');
+};
+const download = (name, text) => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }));
+  a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+const loading = (el) => { el.innerHTML = '<div class="card">Carico…</div>'; };
+const bars = (list, key, label) => {
+  const max = Math.max(1, ...list.map((x) => x[key]));
+  return `<div class="chart">${list.map((x) => `<div style="height:${Math.max(2, x[key] / max * 100)}%" data-t="${esc(label(x))}"></div>`).join('')}</div>`;
+};
+const romeToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date());
+
+// ---------------------------------------------------------------------------------------------
+// Panoramica: persone di oggi, giorno del test chiuso, promemoria in scadenza
+// ---------------------------------------------------------------------------------------------
+window.celi.homeExtra = async () => {
+  const [st, kv, todos] = await Promise.all([
+    quiet('admin_stats', { p_days: 14 }, null),
+    sb.from('admin_kv').select('key,value').in('key', ['test_chiuso_inizio']).then((r) => r.data || []),
+    sb.from('admin_todos').select('*').eq('done', false).order('due', { ascending: true, nullsFirst: false }).limit(5).then((r) => r.data || []),
+  ]);
+  const inizio = kv.find((x) => x.key === 'test_chiuso_inizio')?.value;
+  const giorno = inizio ? Math.floor((Date.parse(romeToday()) - Date.parse(inizio)) / 864e5) + 1 : null;
+  const scad = todos.filter((t) => t.due && t.due <= romeToday());
+  return `<div class="stats">
+      <div class="card stat" data-go="stats"><span class="e">👥</span><div class="n">${num(st?.oggi)}</div><div class="t">Persone oggi (ieri ${num(st?.ieri)})</div></div>
+      <div class="card stat" data-go="stats"><span class="e">📅</span><div class="n">${num(st?.attivi7)}</div><div class="t">Attivi negli ultimi 7 giorni</div></div>
+      <div class="card stat ${giorno && giorno < 14 ? '' : 'okk'}" data-go="check"><span class="e">⏱️</span><div class="n">${giorno ? `${Math.min(giorno, 14)}/14` : '—'}</div><div class="t">${giorno ? (giorno >= 14 ? 'Test chiuso: 14 giorni fatti!' : 'Giorni di test chiuso') : 'Imposta l\'inizio del test in Checklist'}</div></div>
+      <div class="card stat ${scad.length ? 'alert' : ''}" data-go="todo"><span class="e">📝</span><div class="n">${scad.length}</div><div class="t">Promemoria scaduti o di oggi</div></div>
+    </div>
+    ${st?.giorni?.length ? `<div class="card"><h2>Persone al giorno (ultimi 14 giorni)</h2>${bars(st.giorni, 'n', (x) => `${day(x.day)}: ${x.n} persone`)}</div>` : ''}
+    ${todos.length ? `<div class="card"><h2>Prossimi promemoria</h2>${todos.map((t) => `<div class="row" style="justify-content:space-between"><span>${esc(t.text)}</span><span class="${t.due && t.due <= romeToday() ? 'pill warn' : 'pill'}">${t.due ? day(t.due) : 'senza data'}</span></div>`).join('')}</div>` : ''}`;
+};
+
+// Contatori aggiuntivi nel menu (ogni minuto)
+async function moreCounts() {
+  const [pq, bugs, todos] = await Promise.all([quiet('admin_products_queue', undefined, null), quiet('admin_bugs', { p_status: 'aperte' }, []),
+    sb.from('admin_todos').select('due').eq('done', false).lte('due', romeToday()).then((r) => r.data || [])]);
+  const set = (k, n) => { const b = $('b-' + k); if (b) b.textContent = n || ''; };
+  set('prod', (pq?.prodotti?.length || 0) + (pq?.punteggi?.length || 0));
+  set('bug', bugs.filter((b) => b.status === 'Ricevuta, in verifica').length);
+  set('todo', todos.length);
+}
+setTimeout(moreCounts, 2500); setInterval(moreCounts, 60000);
+
+// ---------------------------------------------------------------------------------------------
+// P17 Ultimi contenuti pubblicati
+// ---------------------------------------------------------------------------------------------
+const KIND = { product_review: 'Recensione prodotto', venue_review: 'Recensione locale', recipe: 'Ricetta' };
+T.cont = async (el) => {
+  loading(el);
+  const list = await rpc('admin_recent_content', { p_limit: 80 });
+  el.innerHTML = `<div class="card"><h2>Ultimi contenuti pubblicati</h2><p class="mut">Tutto quello che è stato scritto di recente, anche se nessuno l'ha segnalato. "Nascondi" lo toglie subito dall'app.</p></div>
+    ${list.map((c, i) => `<div class="card"><div class="row" style="justify-content:space-between"><b>${KIND[c.kind]}${c.rating ? ' · ' + '★'.repeat(c.rating) : ''}</b><span class="mut">${dt(c.created_at)}</span></div>
+      <blockquote>${esc(c.text)}</blockquote>${c.hidden ? '<span class="pill warn">Nascosto</span> ' : ''}
+      <div class="row">${c.hidden ? `<button class="green" data-h="${i}" data-v="0">Ripristina</button>` : `<button class="red" data-h="${i}" data-v="1">Nascondi</button>`}
+      ${c.user_id ? `<button class="grey" data-u="${c.user_id}">Vedi autore</button>` : ''}</div></div>`).join('') || '<div class="card">Nessun contenuto</div>'}`;
+  el.onclick = async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.u) { window.celi.userId = b.dataset.u; return go('users'); }
+    const c = list[b.dataset.h]; if (!c) return;
+    await rpc('admin_hide_content', { p_kind: c.kind, p_id: c.id, p_hidden: b.dataset.v === '1' });
+    toast(b.dataset.v === '1' ? 'Nascosto' : 'Ripristinato'); T.cont(el);
+  };
+};
+
+// ---------------------------------------------------------------------------------------------
+// P5 Prodotti da verificare + punteggi segnalati (41) + P20 aggiunta dal pannello
+// ---------------------------------------------------------------------------------------------
+let scoreMod = null;
+const scorer = async () => (scoreMod ||= await import('./score.js'));
+const REASON = { contiene: 'Secondo l\'utente contiene l\'allergene', non_contiene: 'Secondo l\'utente NON lo contiene', ingredienti: 'Ingredienti sbagliati', altro: 'Altro' };
+
+function editor(p = {}) {
+  const ing = Array.isArray(p.ingredients) ? p.ingredients.join(', ') : (p.ingredients || '');
+  return `<div class="card" id="ed"><h2>${p.ean ? 'Scheda prodotto ' + esc(p.ean) : 'Nuovo prodotto'}</h2>
+    <div class="row"><input id="ed-ean" placeholder="Codice EAN" value="${esc(p.ean || '')}" inputmode="numeric" style="flex:1"><button class="grey" id="ed-off">Precompila da Open Food Facts</button></div>
+    <div class="row" style="margin-top:6px"><input id="ed-name" placeholder="Nome" value="${esc(p.name || '')}" style="flex:2"><input id="ed-brand" placeholder="Marca" value="${esc(p.brand || '')}" style="flex:1"></div>
+    <p><label>Ingredienti (separati da virgola)<textarea id="ed-ing">${esc(ing)}</textarea></label></p>
+    <p><label>Tracce ("può contenere…")<input id="ed-tr" value="${esc(p.traces || '')}"></label></p>
+    <div class="row">${[['claim_sg', 'Senza glutine in etichetta'], ['claim_lf', 'Senza lattosio'], ['naturally_lf', 'Naturalmente privo di lattosio'], ['claim_vegan', 'Vegano dichiarato']]
+      .map(([k, l]) => `<label class="row" style="gap:6px"><input type="checkbox" id="ed-${k}" style="width:auto" ${p[k] ? 'checked' : ''}> ${l}</label>`).join('')}</div>
+    <div id="ed-score" class="mut" style="margin:10px 0"></div>
+    <div class="row"><button class="grey" id="ed-calc">Calcola punteggi</button><button class="green" id="ed-save">Salva e pubblica</button>${p.ean && p.verified === false ? '<button class="red" id="ed-rej">Rifiuta</button>' : ''}</div></div>`;
+}
+async function edValues() {
+  const S = await scorer();
+  const p = {
+    ean: $('ed-ean').value.trim(), name: $('ed-name').value.trim(), brand: $('ed-brand').value.trim(),
+    ingredients: $('ed-ing').value.split(',').map((x) => x.trim()).filter(Boolean), traces: $('ed-tr').value.trim(),
+    claim_sg: $('ed-claim_sg').checked, claim_lf: $('ed-claim_lf').checked, naturally_lf: $('ed-naturally_lf').checked, claim_vegan: $('ed-claim_vegan').checked,
+  };
+  const input = { ...p, claimSG: p.claim_sg, claimLF: p.claim_lf, naturallyLF: p.naturally_lf, claimVegan: p.claim_vegan };
+  const g = S.scoreProduct(input, 'glutine'), l = S.scoreProduct(input, 'lattosio'), v = S.scoreProduct(input, 'vegano');
+  Object.assign(p, { score: g.score, level: g.level, lf_score: l.score, lf_level: l.level, veg_score: v.score, veg_level: v.level });
+  $('ed-score').innerHTML = `Glutine: <b>${g.score ?? '—'} (${g.level})</b> · Lattosio: <b>${l.score ?? '—'} (${l.level})</b> · Vegano: <b>${v.score ?? '—'} (${v.level})</b><br>${(g.reasons || []).map((r) => esc(r.text)).join(' · ')}`;
+  return p;
+}
+function bindEditor(el, after) {
+  el.querySelector('#ed-calc').onclick = () => edValues();
+  el.querySelector('#ed-off').onclick = async () => {
+    const ean = $('ed-ean').value.trim(); if (!/^\d{8,14}$/.test(ean)) return toast('Scrivi un EAN valido');
+    const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${ean}.json?fields=product_name_it,product_name,brands,ingredients_text_it,ingredients_text,traces,labels_tags`).then((x) => x.json()).catch(() => null);
+    if (!r?.product) return toast('Non trovato su Open Food Facts');
+    const P = r.product, labels = P.labels_tags || [];
+    $('ed-name').value = P.product_name_it || P.product_name || ''; $('ed-brand').value = (P.brands || '').split(',')[0];
+    $('ed-ing').value = (P.ingredients_text_it || P.ingredients_text || '').replace(/_/g, ''); $('ed-tr').value = (P.traces || '').replace(/en:|it:/g, '');
+    $('ed-claim_sg').checked = labels.includes('en:no-gluten'); $('ed-claim_lf').checked = labels.includes('en:no-lactose'); $('ed-claim_vegan').checked = labels.includes('en:vegan');
+    toast('Dati caricati: controllali'); edValues();
+  };
+  el.querySelector('#ed-save').onclick = async () => {
+    const p = await edValues();
+    if (!/^\d{8,14}$/.test(p.ean) || !p.name) return toast('Servono EAN e nome');
+    if (!p.ingredients.length && !confirm('Nessun ingrediente: il punteggio sarà "?". Salvare comunque?')) return;
+    await rpc('admin_product_save', { p }); toast('Prodotto pubblicato'); after();
+  };
+  const rej = el.querySelector('#ed-rej');
+  if (rej) rej.onclick = async () => { if (!confirm('Rifiutare e togliere questo prodotto?')) return; await rpc('admin_product_reject', { p_ean: $('ed-ean').value.trim() }); toast('Prodotto rifiutato'); after(); };
+}
+T.prod = async (el) => {
+  loading(el);
+  const q = await rpc('admin_products_queue');
+  const pre = window.celi.prodEan; window.celi.prodEan = null;
+  el.innerHTML = `<div class="card"><h2>Cerca o aggiungi un prodotto</h2><div class="row"><input id="pq" placeholder="Codice EAN" inputmode="numeric" style="flex:1" value="${esc(pre || '')}"><button id="pq-go">Apri scheda</button></div></div>
+    <div id="pq-ed"></div>
+    <div class="card"><h2>Punteggi segnalati (${q.punteggi.length})</h2>${q.punteggi.map((r) => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0">
+      <div><b>${esc(r.name || r.ean)}</b> ${r.brand ? '· ' + esc(r.brand) : ''} <span class="pill">${esc(r.level || '?')} ${r.score ?? ''}</span><div class="mut">${REASON[r.reason] || r.reason}${r.mode ? ' · profilo ' + esc(r.mode) : ''} · ${dt(r.created_at)}</div>${r.note ? `<blockquote>${esc(r.note)}</blockquote>` : ''}</div>
+      <div class="row"><button data-open="${esc(r.ean)}">Correggi</button><button class="grey" data-ign="${r.id}">Ignora</button></div></div>`).join('') || '<p class="mut">Nessuna segnalazione 🎉</p>'}</div>
+    <div class="card"><h2>Prodotti aggiunti dagli utenti da verificare (${q.prodotti.length})</h2>${q.prodotti.map((p) => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0">
+      <div><b>${esc(p.name)}</b> ${p.brand ? '· ' + esc(p.brand) : ''} <span class="pill">${esc(p.level || '?')} ${p.score ?? ''}</span><div class="mut">EAN ${esc(p.ean)} · ${esc(p.nick || 'utente')} · ${dt(p.created_at)}</div>
+      <div class="mut">${esc((p.ingredients || []).join(', ').slice(0, 220))}</div></div><button data-open="${esc(p.ean)}">Controlla</button></div>`).join('') || '<p class="mut">Nessun prodotto in attesa 🎉</p>'}</div>`;
+  const open = async (ean) => {
+    const r = await rpc('admin_product_get', { p_ean: ean });
+    const p = r?.product || (r?.catalog ? { ...r.catalog } : { ean });
+    $('pq-ed').innerHTML = editor({ ...p, ean }); bindEditor(el, () => T.prod(el));
+    if (p.ingredients?.length) edValues();
+    $('pq-ed').scrollIntoView({ behavior: 'smooth' });
+  };
+  $('pq-go').onclick = () => { const e = $('pq').value.trim(); if (/^\d{8,14}$/.test(e)) open(e); else toast('EAN non valido'); };
+  if (pre) open(pre);
+  el.onclick = async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.open) open(b.dataset.open);
+    if (b.dataset.ign) { await rpc('admin_score_report', { p_id: Number(b.dataset.ign), p_status: 'ignorata' }); T.prod(el); }
+  };
+};
+
+// ---------------------------------------------------------------------------------------------
+// P3 Bug segnalati
+// ---------------------------------------------------------------------------------------------
+const BUG_STATI = ['Ricevuta, in verifica', 'In lavorazione', 'Risolta', 'Non riproducibile'];
+T.bug = async (el, filtro = 'aperte') => {
+  loading(el);
+  const list = await rpc('admin_bugs', { p_status: filtro === 'tutte' ? null : filtro });
+  el.innerHTML = `<div class="card"><h2>Bug segnalati</h2><div class="row">${['aperte', 'chiuse', 'tutte'].map((f) => `<button class="${f === filtro ? '' : 'grey'}" data-f="${f}">${f[0].toUpperCase() + f.slice(1)}</button>`).join('')}</div>
+    <p class="mut">Quando salvi, l'utente riceve una notifica con lo stato e la tua risposta.</p></div>
+    ${list.map((b, i) => `<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(b.type)}</b><span class="mut">${dt(b.created_at)} · ${esc(b.platform || '')} ${esc(b.app_version || '')}</span></div>
+      <p class="mut">${esc(b.nick || b.email || 'utente')}${b.ean ? ' · EAN ' + esc(b.ean) : ''}</p>
+      <blockquote>${esc(b.description)}</blockquote>
+      ${b.diagnostics ? `<details><summary class="mut">Diagnostica e registro errori</summary><pre class="sqlout">${esc(b.diagnostics)}</pre></details>` : ''}
+      <div class="row" style="margin-top:8px"><select data-s="${i}" style="width:auto">${BUG_STATI.map((s) => `<option ${s === b.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+      <p><textarea data-r="${i}" placeholder="Risposta per l'utente (facoltativa)">${esc(b.reply || '')}</textarea></p>
+      <button data-save="${i}">Salva e avvisa</button></div>`).join('') || '<div class="card">Nessun bug 🎉</div>'}`;
+  el.onclick = async (e) => {
+    const btn = e.target.closest('button'); if (!btn) return;
+    if (btn.dataset.f) return T.bug(el, btn.dataset.f);
+    const i = btn.dataset.save; if (i == null) return;
+    const b = list[i], status = el.querySelector(`[data-s="${i}"]`).value, reply = el.querySelector(`[data-r="${i}"]`).value.trim();
+    btn.disabled = true;
+    const r = await rpc('admin_bug_update', { p_id: b.id, p_status: status, p_reply: reply });
+    if (r?.user_id) await fnCall('admin-push', { action: 'send', audience: 'utente', user_ids: [r.user_id], title: 'Celì: la tua segnalazione', body: `${status}${reply ? ' – ' + reply : ''}`.slice(0, 240) }).catch(() => {});
+    toast('Salvato e utente avvisato'); T.bug(el, filtro);
+  };
+};
+
+// ---------------------------------------------------------------------------------------------
+// P4 Richieste di funzionalità
+// ---------------------------------------------------------------------------------------------
+const REQ_STATI = ['Nuova', 'In valutazione', 'In sviluppo', 'Fatto', 'Scartata'];
+T.req = async (el) => {
+  loading(el);
+  const list = await rpc('admin_features');
+  el.innerHTML = `<div class="card"><h2>Richieste di funzionalità</h2><p class="mut">Ordinate per voti. Lo stato che scegli si vede anche nell'app.</p></div>
+    <div class="card"><table><tr><th>Voti</th><th>Idea</th><th>Stato</th></tr>${list.map((r, i) => `<tr><td><b>${r.votes}</b></td><td><b>${esc(r.title)}</b><div class="mut">${esc(r.description || '')}</div><div class="mut">${dt(r.created_at)}</div></td>
+      <td><select data-i="${i}" style="width:auto">${REQ_STATI.map((s) => `<option ${s === r.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('') || '<tr><td colspan="3">Nessuna richiesta</td></tr>'}</table></div>`;
+  el.onchange = async (e) => { const s = e.target.closest('select[data-i]'); if (!s) return; await rpc('admin_feature_status', { p_id: list[s.dataset.i].id, p_status: s.value }); toast('Stato aggiornato'); };
+};
+
+// ---------------------------------------------------------------------------------------------
+// P1 Cerca utente + P2 Utenti Premium
+// ---------------------------------------------------------------------------------------------
+async function userCard(id) {
+  const u = await rpc('admin_user', { p_id: id });
+  if (!u) return '<div class="card">Utente non trovato</div>';
+  const prem = u.special ? (u.special === 'tester' ? 'Tester a vita' : 'Premium a vita') : u.premium_until && new Date(u.premium_until) > new Date() ? `Premium fino al ${dt(u.premium_until)}` : 'Gratuito';
+  return `<div class="card" data-user="${u.id}"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(u.nick || u.email)}</h2>${u.admin ? '<span class="pill ok">admin</span>' : ''}</div>
+    <p class="mut">${esc(u.email)} · iscritto il ${dt(u.created_at)} · ultimo login ${dt(u.last_sign_in_at) || '—'}</p>
+    <div class="row"><span class="pill ${u.special || u.premium_until ? 'ok' : ''}">${prem}</span>${u.tester ? '<span class="pill">tester</span>' : ''}
+      <span class="pill">${esc(u.piattaforma || '?')} ${esc(u.versione || '')}</span><span class="pill">${u.accessi} giorni di accesso · ultimo ${u.ultimo_accesso ? day(u.ultimo_accesso) : '—'}</span></div>
+    <table style="margin-top:10px"><tr><th>Prodotti</th><th>Foto</th><th>Recensioni</th><th>Ricette</th><th>Commenti rimossi</th></tr>
+      <tr><td>${u.prodotti}</td><td>${u.foto}</td><td>${u.recensioni}</td><td>${u.ricette}</td><td>${u.rimossi}</td></tr></table>
+    ${u.sospensioni.length ? `<p class="mut">Sospensioni: ${u.sospensioni.map((s) => `${dt(s.until)} (${esc(s.reason || '')})${s.lifted_at ? ' revocata' : ''}`).join(' · ')}</p>` : ''}
+    ${u.codici.length ? `<p class="mut">Codici usati: ${u.codici.map((c) => esc(c.code)).join(', ')}</p>` : ''}
+    ${u.admin ? '' : `<div class="row" style="margin-top:10px"><input type="number" min="1" max="3650" value="30" id="ud-days" style="width:100px"><button class="green" data-act="days">Dai giorni di Premium</button>
+      <button class="grey" data-act="revoke">Togli Premium</button><button class="grey" data-act="suspend">Sospendi</button><button class="red" data-act="delete">Elimina account</button></div>`}</div>`;
+}
+T.users = async (el) => {
+  loading(el);
+  const prem = await rpc('admin_premium_list');
+  el.innerHTML = `<div class="card"><h2>Cerca utente</h2><div class="row"><input id="us-q" placeholder="Email o nickname (almeno 3 lettere)" style="flex:1"><button id="us-go">Cerca</button></div><div id="us-res"></div></div>
+    <div id="us-card"></div>
+    <div class="card"><h2>Utenti Premium (${prem.length})</h2><p class="mut">Gli abbonati con pagamento sono gestiti da RevenueCat e si vedono nella sua dashboard.</p>
+      <table><tr><th>Utente</th><th>Tipo</th><th>Fino al</th><th></th></tr>${prem.map((p) => `<tr><td>${esc(p.nick || p.email)}<div class="mut">${esc(p.email)}</div></td><td>${p.tipo}</td><td>${p.fino ? dt(p.fino) : 'per sempre'}</td>
+        <td><button class="grey" data-open="${p.id}">Apri</button></td></tr>`).join('') || '<tr><td colspan="4">Nessuno</td></tr>'}</table></div>`;
+  const show = async (id) => { $('us-card').innerHTML = await userCard(id); $('us-card').scrollIntoView({ behavior: 'smooth' }); };
+  const search = async () => {
+    const r = await rpc('admin_user_search', { p_q: $('us-q').value });
+    $('us-res').innerHTML = r.length ? `<table style="margin-top:8px">${r.map((u) => `<tr><td>${esc(u.nick || '—')}</td><td>${esc(u.email)}</td><td>${dt(u.created_at)}</td><td><button class="grey" data-open="${u.id}">Apri</button></td></tr>`).join('')}</table>` : '<p class="mut">Nessun risultato</p>';
+  };
+  $('us-go').onclick = search; $('us-q').onkeydown = (e) => { if (e.key === 'Enter') search(); };
+  if (window.celi.userId) { show(window.celi.userId); window.celi.userId = null; }
+  el.onclick = async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.open) return show(b.dataset.open);
+    const id = e.target.closest('[data-user]')?.dataset.user; if (!id || !b.dataset.act) return;
+    if (b.dataset.act === 'days') { const d = Number($('ud-days').value); await rpc('admin_grant_days', { p_user: id, p_days: d }); toast(`${d} giorni di Premium aggiunti`); }
+    if (b.dataset.act === 'revoke' && confirm('Togliere il Premium (a vita e a giorni) a questo utente?')) { await rpc('admin_revoke_premium', { p_user: id }); toast('Premium tolto'); }
+    if (b.dataset.act === 'suspend') { const d = Number(prompt('Per quanti giorni sospendere? (blocca tutta l\'app)', '1')); if (!d) return; await rpc('admin_suspend', { p_user: id, p_days: d, p_reason: prompt('Motivo (lo vede l\'utente)', 'Contenuti contrari alle regole della community') || 'Regole della community' }); toast('Utente sospeso'); }
+    if (b.dataset.act === 'delete') {
+      const email = el.querySelector('#us-card p.mut')?.textContent.split(' · ')[0];
+      if (prompt(`Eliminare DEFINITIVAMENTE l'account?\nScrivi l'email per confermare: ${email}`) !== email) return toast('Eliminazione annullata');
+      await rpc('admin_delete_user', { p_user: id }); toast('Account eliminato'); return T.users(el);
+    }
+    show(id);
+  };
+};
+
+// ---------------------------------------------------------------------------------------------
+// P6 Notifiche push
+// ---------------------------------------------------------------------------------------------
+const AUD = { tutti: 'Tutti', tester: 'Solo tester', premium: 'Solo Premium' };
+T.push = async (el) => {
+  loading(el);
+  const { data: storia } = await sb.from('scheduled_push').select('*').order('send_at', { ascending: false }).limit(30);
+  el.innerHTML = `<div class="card"><h2>Nuova notifica push</h2>
+      <div class="row"><input id="pu-t" maxlength="60" placeholder="Titolo (max 60)" style="flex:1"></div>
+      <p><textarea id="pu-b" maxlength="240" placeholder="Testo (max 240)"></textarea></p>
+      <div class="row"><select id="pu-a" style="width:auto">${Object.entries(AUD).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
+        <select id="pu-p" style="width:auto"><option value="">Android e iPhone</option><option value="android">Solo Android</option><option value="ios">Solo iPhone</option></select>
+        <label class="row" style="gap:6px"><input type="checkbox" id="pu-later" style="width:auto"> Programma</label><input type="datetime-local" id="pu-when" class="hide" style="width:auto"></div>
+      <div class="card" style="margin:12px 0;max-width:380px;background:var(--card2)"><div class="mut">Anteprima</div><div class="row" style="align-items:flex-start;gap:10px;margin-top:6px"><div class="logo" style="width:30px;height:30px;font-size:15px;border-radius:8px">C</div>
+        <div><b id="pv-t">Titolo</b><div id="pv-b" class="mut" style="color:var(--ink)">Testo della notifica</div></div></div></div>
+      <button class="green" id="pu-send">Invia</button></div>
+    <div class="card"><h2>Inviate e programmate</h2><table><tr><th>Quando</th><th>Notifica</th><th>A chi</th><th>Stato</th><th></th></tr>${(storia || []).map((p) => `<tr><td>${dt(p.send_at)}</td><td><b>${esc(p.title)}</b><div class="mut">${esc(p.body)}</div></td>
+      <td>${AUD[p.audience] || (p.audience === 'utente' ? 'Utenti scelti' : p.audience)}${p.platform ? ' · ' + p.platform : ''}</td><td>${p.sent_at ? `<span class="pill ok">inviata a ${p.sent_count ?? 0}</span>` : '<span class="pill">programmata</span>'}</td>
+      <td>${p.sent_at ? '' : `<button class="grey" data-del="${p.id}">Annulla</button>`}</td></tr>`).join('') || '<tr><td colspan="5">Nessuna</td></tr>'}</table></div>`;
+  const pv = () => { $('pv-t').textContent = $('pu-t').value || 'Titolo'; $('pv-b').textContent = $('pu-b').value || 'Testo della notifica'; };
+  $('pu-t').oninput = pv; $('pu-b').oninput = pv;
+  $('pu-later').onchange = () => $('pu-when').classList.toggle('hide', !$('pu-later').checked);
+  $('pu-send').onclick = async () => {
+    const title = $('pu-t').value.trim(), body = $('pu-b').value.trim(); if (!title || !body) return toast('Scrivi titolo e testo');
+    const send_at = $('pu-later').checked && $('pu-when').value ? new Date($('pu-when').value).toISOString() : null;
+    if (!confirm(`${send_at ? 'Programmare' : 'Inviare adesso'} la notifica a: ${AUD[$('pu-a').value]}${$('pu-p').value ? ' (' + $('pu-p').value + ')' : ''}?`)) return;
+    $('pu-send').disabled = true;
+    const r = await fnCall('admin-push', { action: 'send', title, body, audience: $('pu-a').value, platform: $('pu-p').value || null, send_at }).catch(() => ({}));
+    toast(r.scheduled ? 'Notifica programmata' : r.ok ? `Inviata a ${r.sent} telefoni su ${r.tokens}` : 'Errore: ' + (r.error || 'invio non riuscito')); T.push(el);
+  };
+  el.onclick = async (e) => { const b = e.target.closest('button[data-del]'); if (!b) return; await sb.from('scheduled_push').delete().eq('id', b.dataset.del); toast('Annullata'); T.push(el); };
+};
+
+// ---------------------------------------------------------------------------------------------
+// P7 Annunci (93), Novità della versione (95), aggiornamento consigliato/obbligatorio (92)
+// ---------------------------------------------------------------------------------------------
+const GRAZIE = { title: 'Grazie di cuore! 💚', body: 'Stai aiutando Celì a nascere: ogni scansione, segnalazione e bug che ci mandi rende l\'app più sicura per chi ha la celiachia o altre restrizioni. Il tuo Premium resta attivo come ringraziamento. Se qualcosa non va, vai in Altro → Info e diagnostica e mandami lo screenshot. — Lù' };
+T.ann = async (el) => {
+  loading(el);
+  const [{ data: ann }, { data: notes }, { data: cfg }] = await Promise.all([
+    sb.from('announcements').select('*').order('starts_at', { ascending: false }).limit(30),
+    sb.from('release_notes').select('*').order('created_at', { ascending: false }).limit(10),
+    sb.from('app_config').select('latest_version,min_version,update_message,update_soft').eq('id', 1).maybeSingle()]);
+  const in30 = new Date(Date.now() + 30 * 864e5 - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+  el.innerHTML = `<div class="card"><h2>Nuovo annuncio (banner nell'app)</h2>
+      <div class="row"><input id="an-t" maxlength="80" placeholder="Titolo" style="flex:1"><button class="grey" id="an-thx">Usa "Grazie ai tester"</button></div>
+      <p><textarea id="an-b" maxlength="600" placeholder="Testo"></textarea></p>
+      <div class="row"><select id="an-a" style="width:auto">${Object.entries(AUD).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
+        <label>Fino al <input type="datetime-local" id="an-end" value="${in30}" style="width:auto"></label><button class="green" id="an-save">Pubblica</button></div></div>
+    <div class="card"><h2>Annunci</h2>${(ann || []).map((a) => { const att = (!a.ends_at || new Date(a.ends_at) > new Date()) && new Date(a.starts_at) <= new Date();
+      return `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><div><b>${esc(a.title)}</b> <span class="pill">${AUD[a.audience]}</span> ${att ? '<span class="pill ok">attivo</span>' : '<span class="pill">scaduto</span>'}
+        <div class="mut">${esc(a.body || '')}</div><div class="mut">dal ${dt(a.starts_at)}${a.ends_at ? ' al ' + dt(a.ends_at) : ''}</div></div>
+        <div class="row">${att ? `<button class="grey" data-stop="${a.id}">Ferma</button>` : ''}<button class="red" data-del="${a.id}">Elimina</button></div></div>`; }).join('') || '<p class="mut">Nessun annuncio</p>'}</div>
+    <div class="card"><h2>Novità della versione</h2><p class="mut">Compaiono una volta sola, alla prima apertura dopo l'aggiornamento a quella versione.</p>
+      <div class="row"><input id="rn-v" placeholder="Versione, es. 0.2.0" style="width:180px"></div>
+      <p><textarea id="rn-i" placeholder="Una novità per riga"></textarea></p><button class="green" id="rn-save">Salva novità</button>
+      ${(notes || []).map((n) => `<div style="margin-top:10px"><b>${esc(n.version)}</b> <button class="grey" data-rn="${esc(n.version)}">Modifica</button><ul>${n.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+    <div class="card"><h2>Aggiornamento dell'app</h2>
+      <p class="mut">Chi ha una versione più vecchia dell'<b>ultima</b> vede il pop-up di aggiornamento. Se "solo consigliato" è spento, il pop-up non si può chiudere. Sotto la <b>minima</b> l'aggiornamento è sempre obbligatorio.</p>
+      <div class="row"><label>Ultima versione <input id="up-l" value="${esc(cfg?.latest_version || '0.0.0')}" style="width:120px"></label><label>Minima <input id="up-m" value="${esc(cfg?.min_version || '0.0.0')}" style="width:120px"></label>
+        <label class="row" style="gap:6px"><input type="checkbox" id="up-s" style="width:auto" ${cfg?.update_soft ? 'checked' : ''}> Solo consigliato</label></div>
+      <p><textarea id="up-msg" maxlength="300" placeholder="Messaggio nel pop-up (facoltativo)">${esc(cfg?.update_message || '')}</textarea></p><button id="up-save">Salva</button></div>`;
+  $('an-thx').onclick = () => { $('an-t').value = GRAZIE.title; $('an-b').value = GRAZIE.body; $('an-a').value = 'tester'; };
+  $('an-save').onclick = async () => {
+    const title = $('an-t').value.trim(); if (title.length < 2) return toast('Scrivi un titolo');
+    const { error } = await sb.from('announcements').insert({ title, body: $('an-b').value.trim() || null, audience: $('an-a').value, ends_at: $('an-end').value ? new Date($('an-end').value).toISOString() : null });
+    toast(error ? 'Errore: ' + error.message : 'Annuncio pubblicato'); T.ann(el);
+  };
+  $('rn-save').onclick = async () => {
+    const version = $('rn-v').value.trim(), items = $('rn-i').value.split('\n').map((x) => x.trim()).filter(Boolean);
+    if (!/^\d+\.\d+\.\d+$/.test(version) || !items.length) return toast('Scrivi versione (es. 0.2.0) e almeno una novità');
+    const { error } = await sb.from('release_notes').upsert({ version, items }); toast(error ? 'Errore: ' + error.message : 'Novità salvate'); T.ann(el);
+  };
+  $('up-save').onclick = async () => {
+    await rpc('admin_set_update', { p_latest: $('up-l').value.trim(), p_min: $('up-m').value.trim(), p_message: $('up-msg').value.trim() || null, p_soft: $('up-s').checked });
+    toast('Aggiornamento salvato');
+  };
+  el.onclick = async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.stop) { await sb.from('announcements').update({ ends_at: new Date().toISOString() }).eq('id', b.dataset.stop); T.ann(el); }
+    if (b.dataset.del && confirm('Eliminare l\'annuncio?')) { await sb.from('announcements').delete().eq('id', b.dataset.del); T.ann(el); }
+    if (b.dataset.rn) { const n = notes.find((x) => x.version === b.dataset.rn); $('rn-v').value = n.version; $('rn-i').value = n.items.join('\n'); $('rn-v').scrollIntoView({ behavior: 'smooth' }); }
+  };
+};
+
+// ---------------------------------------------------------------------------------------------
+// P8 Statistiche, P13 accessi giornalieri, P18 versioni, P20 "non trovati"
+// ---------------------------------------------------------------------------------------------
+T.stats = async (el, giorni = 30) => {
+  loading(el);
+  const s = await rpc('admin_stats', { p_days: giorni });
+  const G = s.giorni || [];
+  const tot = (k) => G.reduce((a, x) => a + (x[k] || 0), 0);
+  const andr = tot('android'), ios = tot('ios');
+  const box = (n, t, e) => `<div class="card stat"><span class="e">${e}</span><div class="n">${n}</div><div class="t">${t}</div></div>`;
+  el.innerHTML = `<div class="hero"><div><h2>Statistiche</h2><div class="mut">Ogni persona conta una volta al giorno. Dati anonimi.</div></div>
+      <div class="row">${[7, 30, 90].map((d) => `<button class="${d === giorni ? '' : 'grey'}" data-d="${d}">${d} giorni</button>`).join('')}</div></div>
+    <div class="stats">${box(num(s.oggi), 'Persone oggi', '👥')}${box(num(s.ieri), 'Persone ieri', '🕐')}${box(num(s.media7), 'Media al giorno (7 gg)', '📊')}
+      ${box(num(s.attivi7), 'Attivi in 7 giorni', '📅')}${box(num(s.attivi30), 'Attivi in 30 giorni', '🗓️')}${box(num(s.utenti), 'Account registrati', '👤')}${box(num(s.premium), 'Premium', '⭐')}</div>
+    <div class="card"><h2>Persone al giorno</h2>${bars(G, 'n', (x) => `${day(x.day)}: ${x.n} persone (${x.tester} tester)`)}</div>
+    <div class="card"><h2>Nuovi account al giorno</h2>${bars(G, 'nuovi', (x) => `${day(x.day)}: ${x.nuovi} nuovi`)}</div>
+    <div class="card"><h2>Scansioni al giorno</h2>${bars(G, 'scansioni', (x) => `${day(x.day)}: ${x.scansioni} scansioni`)}</div>
+    <div class="card"><h2>Telefoni (accessi nel periodo)</h2><div class="row" style="justify-content:space-between"><span>🤖 Android ${num(andr)}</span><span>🍏 iPhone ${num(ios)}</span></div>
+      <div class="bar"><i style="width:${andr + ios ? andr / (andr + ios) * 100 : 0}%"></i></div><p class="mut">Di cui accessi di tester: ${num(tot('tester'))} su ${num(tot('n'))}</p></div>
+    <div class="card"><h2>Versioni dell'app in uso (ultimi 7 giorni)</h2><table><tr><th>Versione</th><th>Persone</th></tr>${s.versioni.map((v) => `<tr><td>${esc(v.version || '?')}</td><td>${v.n}</td></tr>`).join('') || '<tr><td colspan="2">Nessun dato</td></tr>'}</table>
+      <p class="mut">Per rendere obbligatorio l'aggiornamento vai in <a href="#" data-go="ann">Annunci e novità</a>.</p></div>
+    <div class="card"><h2>Lingue (30 giorni)</h2>${s.lingue.map((l) => `<span class="pill">${esc(l.lang)}: ${l.n}</span>`).join(' ') || '<p class="mut">Nessun dato</p>'}</div>
+    <div class="card"><h2>Prodotti più scansionati</h2><table><tr><th>Prodotto</th><th>Scansioni</th></tr>${s.top.map((p) => `<tr><td>${esc(p.name || p.ean)} <span class="mut">${esc(p.brand || '')}</span></td><td>${p.n}</td></tr>`).join('') || '<tr><td colspan="2">Nessun dato</td></tr>'}</table></div>
+    <div class="card"><h2>Non trovati più cercati</h2><p class="mut">Prodotti scansionati ma assenti dal catalogo: aggiungili con un tocco (i dati arrivano da Open Food Facts, tu controlli e pubblichi).</p>
+      <table><tr><th>EAN</th><th>Scansioni</th><th></th></tr>${s.non_trovati.map((p) => `<tr><td>${esc(p.ean)}</td><td>${p.n}</td><td><button data-add="${esc(p.ean)}">Aggiungi</button></td></tr>`).join('') || '<tr><td colspan="3">Nessuno 🎉</td></tr>'}</table></div>`;
+  el.onclick = (e) => {
+    const b = e.target.closest('button, a[data-go]'); if (!b) return;
+    if (b.dataset.d) return T.stats(el, Number(b.dataset.d));
+    if (b.dataset.add) { window.celi.prodEan = b.dataset.add; return go('prod'); }
+    if (b.dataset.go) { e.preventDefault(); go(b.dataset.go); }
+  };
+};
+
+// ---------------------------------------------------------------------------------------------
+// P10 Esportazioni
+// ---------------------------------------------------------------------------------------------
+T.exp = async (el) => {
+  el.innerHTML = `<div class="card"><h2>Esportazioni (CSV per Excel)</h2><p class="mut">Ogni esportazione viene registrata nel registro delle azioni. Tieni questi file al sicuro: contengono email.</p>
+    <div class="row links">${[['utenti', '👤 Utenti'], ['tester', '🧪 Tester e codici'], ['codici', '🎟️ Codici'], ['prodotti', '🥫 Prodotti aggiunti'], ['accessi', '📈 Accessi giornalieri']]
+      .map(([k, l]) => `<button class="grey" data-x="${k}">${l}</button>`).join('')}</div></div>`;
+  el.onclick = async (e) => {
+    const b = e.target.closest('button[data-x]'); if (!b) return;
+    let rows;
+    if (b.dataset.x === 'tester') {
+      const [q, codes] = await Promise.all([rpc('admin_queues'), rpc('admin_tester_codes')]);
+      rows = q.tester.map((t) => ({ nome: t.name, email: t.email, telefono: t.platform, modello: t.model, invitato: t.invited, codice: codes[t.email.toLowerCase()]?.code || '', usato: codes[t.email.toLowerCase()]?.used || false, data: t.created_at }));
+    } else rows = await rpc('admin_export', { p_what: b.dataset.x });
+    if (!rows?.length) return toast('Niente da esportare');
+    download(`celi-${b.dataset.x}-${romeToday()}.csv`, csvOf(rows)); toast(`${rows.length} righe esportate`);
+  };
+};
+
+// ---------------------------------------------------------------------------------------------
+// P12 Stato dei servizi (+ limiti)
+// ---------------------------------------------------------------------------------------------
+T.srv = async (el) => {
+  loading(el);
+  const [s, lim] = await Promise.all([fnCall('admin-status', {}).catch(() => null), quiet('admin_limits', undefined, null)]);
+  const sem = (ok, warn) => (ok ? '🟢' : warn ? '🟠' : '🔴');
+  const MB = (b) => (b / 1048576).toFixed(0);
+  const catDate = s?.catalogo?.date ? new Date(s.catalogo.date) : null;
+  const catOld = catDate && Date.now() - catDate.getTime() > 9 * 864e5;
+  el.innerHTML = `<div class="card"><h2>Stato dei servizi</h2>${!s ? '<p>🔴 Non riesco a contattare la funzione admin-status: è pubblicata?</p>' : `
+    <table><tr><th></th><th>Servizio</th><th>Dettagli</th></tr>
+    <tr><td>${sem(s.db.ok && s.db.ms < 1500, s.db.ok)}</td><td>Database Supabase</td><td>risponde in ${s.db.ms} ms</td></tr>
+    <tr><td>${s.mail_oggi == null ? '⚪' : sem(s.mail_oggi < 80, s.mail_oggi < 100)}</td><td>Mail (Resend)</td><td>${s.mail_oggi == null ? 'conteggio non disponibile' : `${s.mail_oggi} inviate oggi su 100 gratuite`}</td></tr>
+    <tr><td>${s.catalogo ? sem(!catOld, true) : '🔴'}</td><td>Catalogo offline</td><td>${s.catalogo ? `versione ${esc(s.catalogo.version)} del ${dt(s.catalogo.date)} · ${num(s.catalogo.count)} prodotti` : 'non trovato su GitHub'}</td></tr>
+    <tr><td>${s.registro ? '🟢' : '🟠'}</td><td>Registro senza glutine</td><td>${s.registro ? 'aggiornato al ' + esc(s.registro) : 'data non disponibile'}</td></tr>
+    ${lim ? `<tr><td>${sem(lim.db_bytes < 300 * 1048576, lim.db_bytes < 400 * 1048576)}</td><td>Spazio database</td><td>${MB(lim.db_bytes)} MB su 500</td></tr>
+    <tr><td>${sem(lim.storage_bytes < 600 * 1048576, lim.storage_bytes < 800 * 1048576)}</td><td>Spazio foto</td><td>${MB(lim.storage_bytes)} MB su 1024</td></tr>` : ''}
+    </table>`}</div>
+    ${s?.cron?.length ? `<div class="card"><h2>Attività pianificate</h2><table><tr><th></th><th>Nome</th><th>Quando</th><th>Ultima esecuzione</th></tr>${s.cron.map((c) => `<tr><td>${c.status === 'succeeded' ? '🟢' : c.status ? '🔴' : '⚪'}</td>
+      <td>${esc(c.jobname)}</td><td><code>${esc(c.schedule)}</code></td><td>${c.last_run ? dt(c.last_run) : 'mai'}${c.status && c.status !== 'succeeded' ? `<div class="mut">${esc(c.message || c.status)}</div>` : ''}</td></tr>`).join('')}</table></div>` : ''}
+    <div class="card"><h2>Da controllare fuori dal pannello</h2><div class="row links">
+      <a target="_blank" rel="noopener" href="https://supabase.com/dashboard/project/phwongvzznvsykgkfqym/functions">⚡ Funzioni Supabase</a>
+      <a target="_blank" rel="noopener" href="https://supabase.com/dashboard/org/_/usage">📊 Traffico e chiamate</a>
+      <a target="_blank" rel="noopener" href="https://github.com/MariSeest/celi-data/actions">⚙️ Catalogo settimanale</a>
+      <a target="_blank" rel="noopener" href="https://github.com/MariSeest/celi-app/actions/workflows/backup-db.yml">💾 Backup</a></div></div>`;
+};
+
+// ---------------------------------------------------------------------------------------------
+// P22 Console SQL
+// ---------------------------------------------------------------------------------------------
+const isDestructive = (q) => {
+  const c = q.replace(/'(?:[^']|'')*'/g, ' ').replace(/"(?:[^"]|"")*"/g, ' x ').replace(/--[^\n]*/g, ' ').replace(/\/\*[\s\S]*?\*\//g, ' ').toLowerCase();
+  return /\b(drop|truncate|delete|execute|do)\b/.test(c) || c.split(';').some((st) => /\bupdate\b/.test(st) && !/\bwhere\b/.test(st));
+};
+function resultTables(r) {
+  return r.results.map((x, i) => {
+    const cols = x.rows.length ? Object.keys(x.rows[0]) : [];
+    return `<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(x.command || 'Risultato')} ${r.results.length > 1 ? i + 1 : ''}</b><span class="mut">${num(x.count)} righe${x.truncated ? ' (mostrate 1000)' : ''}</span>
+      ${x.rows.length ? `<button class="grey" data-csv="${i}">Scarica CSV</button>` : ''}</div>
+      ${cols.length ? `<table style="margin-top:8px"><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>${x.rows.map((row) => `<tr>${cols.map((c) => `<td>${esc(typeof row[c] === 'object' && row[c] !== null ? JSON.stringify(row[c]) : row[c])}</td>`).join('')}</tr>`).join('')}</table>` : '<p class="mut">Eseguito.</p>'}</div>`;
+  }).join('');
+}
+T.sql = async (el) => {
+  loading(el);
+  const [st, { data: saved }] = await Promise.all([rpc('admin_passphrase_status'), sb.from('admin_queries').select('*').order('name')]);
+  el.innerHTML = `<div class="card"><h2>Console SQL</h2>
+      <p class="mut"><b>Lettura</b>: le query non possono modificare niente (massimo 15 secondi). <b>Scrittura</b>: chiede di nuovo il codice a 6 cifre. <b>DROP, DELETE, TRUNCATE, UPDATE senza WHERE, DO/EXECUTE</b>: chiedono anche la password di sicurezza.</p>
+      ${st.set ? (st.locked_until ? `<p class="pill warn">🔒 Comandi distruttivi bloccati fino alle ${dt(st.locked_until)}</p>` : '<span class="pill ok">🔐 Password di sicurezza impostata</span> <button class="grey" id="pp-change">Cambia</button>') : '<p class="pill warn">⚠️ Imposta la password di sicurezza per poter usare i comandi distruttivi</p>'}
+      <div id="pp-box" class="${st.set ? 'hide' : ''}" style="margin-top:10px">
+        ${st.set ? '<input type="password" id="pp-old" placeholder="Password attuale" autocomplete="off" style="margin-bottom:6px">' : ''}
+        <input type="password" id="pp-new" placeholder="Nuova password (almeno 18 caratteri)" autocomplete="new-password" style="margin-bottom:6px">
+        <input type="password" id="pp-new2" placeholder="Ripeti la nuova password" autocomplete="new-password" style="margin-bottom:6px">
+        <p class="mut">Usa una frase lunga che ricordi, salvala nel password manager e non scriverla mai in chat o email.</p><button id="pp-save">Salva password di sicurezza</button></div></div>
+    <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Query</h2>
+        <div class="row"><select id="sq-saved" style="width:auto"><option value="">Le mie query…</option>${(saved || []).map((q) => `<option value="${q.id}">${esc(q.name)}</option>`).join('')}</select>
+        <label class="grey" style="cursor:pointer"><input type="file" id="sq-file" accept=".sql,.txt" class="hide"><span class="pill">📂 Carica file .sql</span></label></div></div>
+      <p><textarea id="sq" class="code" spellcheck="false" placeholder="select * from app_opens order by day desc limit 20;"></textarea></p>
+      <div class="row"><label class="row" style="gap:6px"><input type="checkbox" id="sq-w" style="width:auto"> <b>Modalità scrittura</b></label>
+        <span id="sq-totp-box" class="hide row"><input id="sq-totp" inputmode="numeric" maxlength="6" placeholder="Codice a 6 cifre" style="width:150px"></span>
+        <span id="sq-pp-box" class="hide row"><input type="password" id="sq-pp" placeholder="Password di sicurezza" autocomplete="off" style="width:240px"></span>
+        <button id="sq-run">Esegui</button><button class="grey" id="sq-save">Salva query</button><button class="grey hide" id="sq-del">Elimina query salvata</button></div>
+      <p class="mut" id="sq-info"></p></div>
+    <div id="sq-out"></div>`;
+  let last = null, factorId = null;
+  const upd = () => {
+    const w = $('sq-w').checked, d = isDestructive($('sq').value);
+    $('sq-totp-box').classList.toggle('hide', !w); $('sq-pp-box').classList.toggle('hide', !(w && d));
+    $('sq').classList.toggle('danger', w);
+    $('sq-info').textContent = d ? '⚠️ Comando distruttivo: serve la modalità scrittura e la password di sicurezza.' : w ? 'Modalità scrittura: la query può modificare il database.' : '';
+  };
+  $('sq').oninput = upd; $('sq-w').onchange = upd;
+  $('sq-file').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; if (f.size > 200000) return toast('File troppo grande'); $('sq').value = await f.text(); upd(); toast('File caricato: controllalo prima di eseguire'); };
+  $('sq-saved').onchange = () => { const q = (saved || []).find((x) => String(x.id) === $('sq-saved').value); if (q) $('sq').value = q.sql; $('sq-del').classList.toggle('hide', !q); upd(); };
+  $('sq-save').onclick = async () => { const name = prompt('Nome della query'); if (!name) return; await sb.from('admin_queries').insert({ name, sql: $('sq').value }); toast('Query salvata'); T.sql(el); };
+  $('sq-del').onclick = async () => { if (!confirm('Eliminare la query salvata?')) return; await sb.from('admin_queries').delete().eq('id', $('sq-saved').value); T.sql(el); };
+  if ($('pp-change')) $('pp-change').onclick = () => $('pp-box').classList.toggle('hide');
+  $('pp-save').onclick = async () => {
+    const n = $('pp-new').value; if (n.length < 18) return toast('Almeno 18 caratteri'); if (n !== $('pp-new2').value) return toast('Le due password non coincidono');
+    try { await rpc('admin_set_passphrase', { p_old: $('pp-old')?.value || null, p_new: n }); toast('Password di sicurezza salvata'); T.sql(el); } catch { /* messaggio già mostrato */ }
+  };
+  $('sq-run').onclick = async () => {
+    const query = $('sq').value.trim(); if (!query) return;
+    const write = $('sq-w').checked, d = isDestructive(query);
+    if (d && !write) return toast('Attiva la modalità scrittura');
+    if (write) {
+      const code = $('sq-totp').value.trim();
+      if (!/^\d{6}$/.test(code)) return toast('Inserisci il codice a 6 cifre');
+      if (!factorId) { const { data: f } = await sb.auth.mfa.listFactors(); factorId = (f?.totp || []).find((x) => x.status === 'verified')?.id; }
+      const { error } = await sb.auth.mfa.challengeAndVerify({ factorId, code });
+      if (error) return toast('Codice a 6 cifre non valido');
+      if (d && !$('sq-pp').value) return toast('Inserisci la password di sicurezza');
+      if (!confirm(`Stai per MODIFICARE il database${d ? ' con un comando DISTRUTTIVO' : ''}. Confermi?`)) return;
+    }
+    $('sq-run').disabled = true; $('sq-out').innerHTML = '<div class="card">Eseguo…</div>';
+    const r = await fnCall('sql-console', { query, write, passphrase: write && d ? $('sq-pp').value : undefined }).catch(() => ({ error: 'rete', message: 'Funzione non raggiungibile' }));
+    $('sq-run').disabled = false; $('sq-pp').value = ''; $('sq-totp').value = '';
+    if (!r.ok) { $('sq-out').innerHTML = `<div class="card danger"><b>Errore</b><pre class="sqlout">${esc(r.message || r.error)}</pre></div>`; return; }
+    last = r; $('sq-out').innerHTML = `<p class="mut">Eseguita in ${r.ms} ms</p>` + resultTables(r);
+  };
+  el.onclick = (e) => { const b = e.target.closest('button[data-csv]'); if (b && last) download(`celi-query-${romeToday()}.csv`, csvOf(last.results[b.dataset.csv].rows)); };
+};
+
+// ---------------------------------------------------------------------------------------------
+// P9 Registro delle azioni
+// ---------------------------------------------------------------------------------------------
+T.log = async (el) => {
+  loading(el);
+  const list = await rpc('admin_log_list', { p_limit: 400 });
+  el.innerHTML = `<div class="card"><h2>Registro delle azioni</h2><input id="lg-f" placeholder="Filtra (es. sql, codice, premium)"></div>
+    <div class="card"><table id="lg-t"><tr><th>Quando</th><th>Azione</th><th>Dettagli</th></tr>${list.map((l) => `<tr><td>${dt(l.created_at)}</td><td><span class="pill ${/rifiutata|distruttiva|eliminato/.test(l.action) ? 'warn' : ''}">${esc(l.action)}</span></td>
+      <td class="mut">${esc(JSON.stringify(l.details || {})).slice(0, 300)}</td></tr>`).join('') || '<tr><td colspan="3">Vuoto</td></tr>'}</table></div>`;
+  $('lg-f').oninput = () => { const f = $('lg-f').value.toLowerCase(); $('lg-t').querySelectorAll('tr').forEach((tr, i) => { if (i) tr.classList.toggle('hide', !tr.textContent.toLowerCase().includes(f)); }); };
+};
+
+// ---------------------------------------------------------------------------------------------
+// P11 Promemoria personali
+// ---------------------------------------------------------------------------------------------
+T.todo = async (el) => {
+  loading(el);
+  const { data: list } = await sb.from('admin_todos').select('*').order('done').order('due', { ascending: true, nullsFirst: false });
+  const oggi = romeToday();
+  el.innerHTML = `<div class="card"><h2>Promemoria</h2><div class="row"><input id="td-t" placeholder="Es. Rinnovare la firma di Martina" style="flex:1"><input type="date" id="td-d" style="width:auto"><button id="td-add">Aggiungi</button></div></div>
+    <div class="card">${(list || []).map((t) => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0">
+      <label class="row" style="gap:8px;flex:1"><input type="checkbox" data-done="${t.id}" style="width:auto" ${t.done ? 'checked' : ''}><span style="${t.done ? 'text-decoration:line-through;opacity:.6' : ''}">${esc(t.text)}</span></label>
+      ${t.due ? `<span class="pill ${!t.done && t.due <= oggi ? 'warn' : ''}">${day(t.due)}</span>` : ''}<button class="grey" data-del="${t.id}">✕</button></div>`).join('') || '<p class="mut">Nessun promemoria</p>'}</div>`;
+  const add = async () => { const text = $('td-t').value.trim(); if (!text) return; await sb.from('admin_todos').insert({ text, due: $('td-d').value || null }); T.todo(el); moreCounts(); };
+  $('td-add').onclick = add; $('td-t').onkeydown = (e) => { if (e.key === 'Enter') add(); };
+  el.onchange = async (e) => { const c = e.target.closest('[data-done]'); if (!c) return; await sb.from('admin_todos').update({ done: c.checked }).eq('id', c.dataset.done); T.todo(el); moreCounts(); };
+  el.onclick = async (e) => { const b = e.target.closest('button[data-del]'); if (!b) return; await sb.from('admin_todos').delete().eq('id', b.dataset.del); T.todo(el); moreCounts(); };
+};
+
+// ---------------------------------------------------------------------------------------------
+// P21 Checklist di pubblicazione
+// ---------------------------------------------------------------------------------------------
+const CHECK = [
+  ['Test chiuso', [
+    ['t12', 'Almeno 12 tester iscritti al test chiuso', 'https://play.google.com/console'],
+    ['t14', '14 giorni consecutivi di test chiuso completati', null],
+    ['tfb', 'Feedback dei tester raccolti e bug principali risolti', null]]],
+  ['Scheda Google Play', [
+    ['sch', 'Descrizione breve e completa, icona, grafica in primo piano', 'https://play.google.com/console'],
+    ['scr', 'Screenshot del telefono (almeno 2) e del tablet se previsto', null],
+    ['cat', 'Categoria, email di contatto e sito web', null]]],
+  ['Norme e contenuti', [
+    ['pri', 'Informativa privacy pubblicata su celiapp.it', 'https://celiapp.it/privacy.html'],
+    ['del', 'Pagina di eliminazione dell\'account', 'https://celiapp.it/elimina-account.html'],
+    ['ds', 'Sicurezza dei dati (Data Safety) compilata', null],
+    ['rat', 'Classificazione dei contenuti', null],
+    ['aud', 'Pubblico di destinazione (13+) e dichiarazione salute', null],
+    ['ads', 'Dichiarazione annunci (nessun annuncio) e ID pubblicità', null]]],
+  ['Tecnica', [
+    ['aab', 'AAB di produzione con versione aggiornata', 'https://github.com/MariSeest/celi-app/actions'],
+    ['bak', 'Backup automatico del database attivo', 'https://github.com/MariSeest/celi-app/actions/workflows/backup-db.yml'],
+    ['crn', 'Attività pianificate verdi in "Stato dei servizi"', null]]],
+  ['Apple (quando apri l\'account)', [
+    ['apd', 'Account Apple Developer attivo', 'https://developer.apple.com/programs/'],
+    ['asc', 'App creata su App Store Connect e TestFlight', 'https://appstoreconnect.apple.com/'],
+    ['apr', 'Privacy "nutrition label" compilata', null]]],
+];
+T.check = async (el) => {
+  loading(el);
+  const { data: kv } = await sb.from('admin_kv').select('key,value').in('key', ['checklist', 'test_chiuso_inizio']);
+  const done = kv?.find((x) => x.key === 'checklist')?.value || {};
+  const inizio = kv?.find((x) => x.key === 'test_chiuso_inizio')?.value || '';
+  const all = CHECK.flatMap(([, it]) => it), n = all.filter(([k]) => done[k]).length;
+  const giorno = inizio ? Math.floor((Date.parse(romeToday()) - Date.parse(inizio)) / 864e5) + 1 : null;
+  el.innerHTML = `<div class="card"><h2>Checklist di pubblicazione</h2><div class="row" style="justify-content:space-between"><span>${n} su ${all.length} completate</span><span class="mut">${Math.round(n / all.length * 100)}%</span></div>
+      <div class="bar"><i style="width:${n / all.length * 100}%"></i></div>
+      <div class="row" style="margin-top:12px"><label>Inizio del test chiuso <input type="date" id="ck-start" value="${esc(inizio)}" style="width:auto"></label>
+      ${giorno ? `<span class="pill ${giorno >= 14 ? 'ok' : ''}">Giorno ${Math.min(giorno, 14)} di 14${giorno >= 14 ? ' ✓' : ` · fine il ${day(new Date(Date.parse(inizio) + 13 * 864e5))}`}</span>` : ''}</div></div>
+    ${CHECK.map(([g, it]) => `<div class="card"><h2>${g}</h2>${it.map(([k, l, u]) => `<label class="row" style="gap:8px;padding:6px 0"><input type="checkbox" data-k="${k}" style="width:auto" ${done[k] ? 'checked' : ''}>
+      <span style="flex:1;${done[k] ? 'text-decoration:line-through;opacity:.6' : ''}">${l}</span>${u ? `<a href="${u}" target="_blank" rel="noopener" class="pill">apri</a>` : ''}</label>`).join('')}</div>`).join('')}`;
+  const save = (key, value) => sb.from('admin_kv').upsert({ key, value, updated_at: new Date().toISOString() });
+  $('ck-start').onchange = async () => { await save('test_chiuso_inizio', $('ck-start').value || null); T.check(el); };
+  el.onchange = async (e) => { const c = e.target.closest('[data-k]'); if (!c) return; done[c.dataset.k] = c.checked; await save('checklist', done); T.check(el); };
+};

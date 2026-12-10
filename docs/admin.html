@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Celì – Pannello</title>
+<link rel="manifest" href="admin.webmanifest">
+<meta name="theme-color" content="#c8102e">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--red:#c8102e;--red2:#ff4d6d;--green:#0b8a55;--blue:#2f6fed;--amber:#c77700;--radius:18px}
 :root,[data-theme=light]{--bg:#f4f5f8;--bg2:#fff4f6;--card:rgba(255,255,255,.78);--card2:#ffffff;--ink:#16181d;--mut:#5d6370;--line:rgba(20,24,33,.09);--shadow:0 10px 30px -12px rgba(20,24,33,.18);--blob1:rgba(200,16,46,.16);--blob2:rgba(11,138,85,.13);--blob3:rgba(47,111,237,.13);--chip:#eef0f4;--code:#f1f2f6;color-scheme:light}
@@ -35,13 +39,19 @@ button.red{background:var(--red);box-shadow:0 4px 12px -6px var(--red)}button.gr
 button:disabled{opacity:.5;cursor:default;transform:none}
 button.icon{width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:18px;background:var(--chip);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-nav.tabs{position:sticky;top:84px;display:flex;flex-direction:column;gap:4px;padding:10px;background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-@media (max-width:820px){nav.tabs{position:static;flex-direction:row;flex-wrap:wrap}}
-nav.tabs button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;color:var(--ink);box-shadow:none;font-weight:600;padding:10px 12px}
+nav.tabs{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column;gap:4px;padding:10px;background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+@media (max-width:820px){nav.tabs{position:static;flex-direction:row;flex-wrap:wrap;max-height:none}}
+nav.tabs button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;color:var(--ink);box-shadow:none;font-weight:600;padding:8px 12px;font-size:14.5px}
 @media (max-width:820px){nav.tabs button{width:auto;padding:8px 12px;background:var(--chip)}}
 nav.tabs button:hover{background:var(--chip);filter:none}
 nav.tabs button.on{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;box-shadow:0 6px 16px -8px var(--red)}
 nav.tabs .ic{width:22px;text-align:center}
+nav.tabs .grp{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);padding:12px 12px 4px}
+@media (max-width:820px){nav.tabs .grp{width:100%;padding:6px 4px 0}}
+.chart{display:flex;align-items:flex-end;gap:3px;height:140px;padding-top:10px}.chart>div{flex:1;min-width:4px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--red2),var(--red));position:relative}.chart>div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--card2);border:1px solid var(--line);padding:3px 8px;border-radius:8px;font-size:12px;z-index:2}
+pre.sqlout{white-space:pre-wrap;font-size:13px}
+textarea.code{font-family:ui-monospace,Consolas,monospace;min-height:160px;font-size:13px}
+.danger{border:2px solid var(--red)!important}
 nav.tabs .lbl{flex:1}
 .badge{min-width:22px;height:22px;padding:0 7px;border-radius:99px;font-size:12px;font-weight:800;display:inline-grid;place-items:center;background:var(--red);color:#fff}
 nav.tabs button.on .badge{background:#fff;color:var(--red)}
@@ -104,7 +114,7 @@ code{word-break:break-all;background:var(--code);padding:2px 7px;border-radius:7
   <!-- 3. Pannello -->
   <section id="s-panel" class="hide">
     <div class="layout">
-    <nav class="tabs" id="tabs"><button data-t="home" class="on"><span class="ic">🏠</span><span class="lbl">Panoramica</span><span class="badge" id="b-home"></span></button><button data-t="rep"><span class="ic">🚩</span><span class="lbl">Segnalazioni</span><span class="badge" id="b-rep"></span></button><button data-t="sus"><span class="ic">⏸️</span><span class="lbl">Sospensioni</span><span class="badge" id="b-sus"></span></button><button data-t="foto"><span class="ic">📷</span><span class="lbl">Foto prodotti</span><span class="badge" id="b-foto"></span></button><button data-t="loc"><span class="ic">📍</span><span class="lbl">Locali proposti</span><span class="badge" id="b-loc"></span></button><button data-t="conf"><span class="ic">⚖️</span><span class="lbl">Dati in conflitto</span><span class="badge" id="b-conf"></span></button><button data-t="test"><span class="ic">🧪</span><span class="lbl">Tester</span><span class="badge" id="b-test"></span></button><button data-t="cod"><span class="ic">🎟️</span><span class="lbl">Codici</span><span class="badge" id="b-cod"></span></button><button data-t="man"><span class="ic">🛠️</span><span class="lbl">Manutenzione</span><span class="badge" id="b-man"></span></button><button data-t="words"><span class="ic">🚫</span><span class="lbl">Parole vietate</span><span class="badge" id="b-words"></span></button></nav>
+    <nav class="tabs" id="tabs"><button data-t="home" class="on"><span class="ic">🏠</span><span class="lbl">Panoramica</span><span class="badge" id="b-home"></span></button><div class="grp">Moderazione</div><button data-t="rep"><span class="ic">🚩</span><span class="lbl">Segnalazioni</span><span class="badge" id="b-rep"></span></button><button data-t="cont"><span class="ic">💬</span><span class="lbl">Ultimi contenuti</span><span class="badge" id="b-cont"></span></button><button data-t="foto"><span class="ic">📷</span><span class="lbl">Foto prodotti</span><span class="badge" id="b-foto"></span></button><button data-t="loc"><span class="ic">📍</span><span class="lbl">Locali proposti</span><span class="badge" id="b-loc"></span></button><button data-t="prod"><span class="ic">🥫</span><span class="lbl">Prodotti e punteggi</span><span class="badge" id="b-prod"></span></button><button data-t="conf"><span class="ic">⚖️</span><span class="lbl">Dati in conflitto</span><span class="badge" id="b-conf"></span></button><button data-t="bug"><span class="ic">🐞</span><span class="lbl">Bug segnalati</span><span class="badge" id="b-bug"></span></button><button data-t="req"><span class="ic">💡</span><span class="lbl">Richieste</span><span class="badge" id="b-req"></span></button><button data-t="sus"><span class="ic">⏸️</span><span class="lbl">Sospensioni</span><span class="badge" id="b-sus"></span></button><button data-t="words"><span class="ic">🚫</span><span class="lbl">Parole vietate</span><span class="badge" id="b-words"></span></button><div class="grp">Persone</div><button data-t="users"><span class="ic">👤</span><span class="lbl">Utenti e Premium</span><span class="badge" id="b-users"></span></button><button data-t="test"><span class="ic">🧪</span><span class="lbl">Tester</span><span class="badge" id="b-test"></span></button><button data-t="cod"><span class="ic">🎟️</span><span class="lbl">Codici</span><span class="badge" id="b-cod"></span></button><div class="grp">Comunicazione</div><button data-t="push"><span class="ic">🔔</span><span class="lbl">Notifiche push</span><span class="badge" id="b-push"></span></button><button data-t="ann"><span class="ic">📣</span><span class="lbl">Annunci e novità</span><span class="badge" id="b-ann"></span></button><div class="grp">Dati</div><button data-t="stats"><span class="ic">📈</span><span class="lbl">Statistiche</span><span class="badge" id="b-stats"></span></button><button data-t="exp"><span class="ic">📤</span><span class="lbl">Esportazioni</span><span class="badge" id="b-exp"></span></button><div class="grp">Sistema</div><button data-t="srv"><span class="ic">🩺</span><span class="lbl">Stato dei servizi</span><span class="badge" id="b-srv"></span></button><button data-t="sql"><span class="ic">🧾</span><span class="lbl">Console SQL</span><span class="badge" id="b-sql"></span></button><button data-t="log"><span class="ic">📜</span><span class="lbl">Registro azioni</span><span class="badge" id="b-log"></span></button><button data-t="man"><span class="ic">🛠️</span><span class="lbl">Manutenzione</span><span class="badge" id="b-man"></span></button><div class="grp">Organizzazione</div><button data-t="todo"><span class="ic">📝</span><span class="lbl">Promemoria</span><span class="badge" id="b-todo"></span></button><button data-t="check"><span class="ic">✅</span><span class="lbl">Checklist</span><span class="badge" id="b-check"></span></button></nav>
     <div id="content">
     <div id="t-home"></div>
     <div id="t-rep" class="hide"></div>
@@ -114,6 +124,21 @@ code{word-break:break-all;background:var(--code);padding:2px 7px;border-radius:7
     <div id="t-conf" class="hide"></div>
     <div id="t-test" class="hide"></div>
     <div id="t-cod" class="hide"></div>
+    <div id="t-cont" class="hide"></div>
+    <div id="t-prod" class="hide"></div>
+    <div id="t-bug" class="hide"></div>
+    <div id="t-req" class="hide"></div>
+    <div id="t-users" class="hide"></div>
+    <div id="t-push" class="hide"></div>
+    <div id="t-ann" class="hide"></div>
+    <div id="t-stats" class="hide"></div>
+    <div id="t-exp" class="hide"></div>
+    <div id="t-srv" class="hide"></div>
+    <div id="t-sql" class="hide"></div>
+    <div id="t-log" class="hide"></div>
+    <div id="t-todo" class="hide"></div>
+    <div id="t-check" class="hide"></div>
+
     <div id="t-man" class="hide">
       <div class="card">
         <h2>Schermata di manutenzione</h2>
@@ -171,7 +196,16 @@ async function counts() {
 async function home() {
   $('t-home').innerHTML = '<div class="card">Carico la panoramica…</div>';
   const c = await counts();
-  const { data: cfg } = await sb.from('app_config').select('maintenance,min_version').eq('id', 1).maybeSingle();
+  const [{ data: cfg }, lim] = await Promise.all([sb.from('app_config').select('maintenance,min_version').eq('id', 1).maybeSingle(), quiet('admin_limits', undefined, null)]);
+  const MB = (b) => b / 1048576;
+  const lbar = (label, val, max, unit, dec = 0) => { const pct = Math.min(100, val / max * 100); const col = pct >= 80 ? 'var(--red)' : pct >= 60 ? 'var(--amber)' : 'var(--green)';
+    return `<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><span>${label}</span><span class="mut"><b style="color:var(--ink)">${val.toLocaleString('it-IT', { maximumFractionDigits: dec })}</b> / ${max.toLocaleString('it-IT')} ${unit} · ${Math.round(pct)}%</span></div><div class="bar"><i style="width:${pct}%;background:${col}"></i></div></div>`; };
+  const limiti = lim ? `<div class="card"><h2>Limiti gratuiti Supabase</h2>
+      ${lbar('🗄️ Database', MB(lim.db_bytes), 500, 'MB', 1)}${lbar('🖼️ File (foto)', MB(lim.storage_bytes), 1024, 'MB', 1)}${lbar('👤 Utenti attivi questo mese', lim.mau, 50000, '')}
+      <p class="mut">Utenti registrati in totale: ${lim.users} · File salvati: ${lim.storage_files} · Tabelle più grandi: ${(lim.tables || []).map((t) => `${esc(t.name)} ${MB(t.bytes).toFixed(1)} MB`).join(', ')}</p>
+      <p class="mut">Traffico (5 GB) e chiamate alle funzioni (500.000) si vedono solo su Supabase: <a target="_blank" rel="noopener" href="https://supabase.com/dashboard/org/_/usage">apri l'utilizzo</a>. Verde sotto il 60%, arancione fino all'80%, rosso oltre.</p></div>`
+    : '<div class="card"><h2>Limiti gratuiti Supabase</h2><p class="mut">Esegui limiti.sql per vedere qui database, file e utenti attivi.</p></div>';
+  const extra = window.celi.homeExtra ? await window.celi.homeExtra().catch(() => '') : '';
   const daFare = c.rep + c.foto + c.loc + c.conf;
   const inv = c.testTot - c.test;
   const box = (t, e, n, label, alert) => `<div class="card stat ${alert ? (n ? 'alert' : 'okk') : ''}" data-go="${t}"><span class="e">${e}</span><div class="n">${n}</div><div class="t">${label}</div></div>`;
@@ -183,13 +217,15 @@ async function home() {
       ${box('loc', '📍', c.loc, 'Locali da approvare', true)}${box('conf', '⚖️', c.conf, 'Dati in conflitto', true)}
       ${box('test', '🧪', `${inv}/${c.testTot}`, 'Tester invitati', false)}${box('cod', '🎟️', c.cod, 'Codici da usare', false)}
     </div>
+    ${extra}
     <div class="card"><h2>Tester</h2><div class="row" style="justify-content:space-between"><span>${inv} invitati su ${c.testTot}</span><span class="mut">${c.testTot ? Math.round(inv / c.testTot * 100) : 0}%</span></div>
       <div class="bar"><i style="width:${c.testTot ? inv / c.testTot * 100 : 0}%"></i></div></div>
+    ${limiti}
     <div class="card"><h2>Stato dell'app</h2><div class="row">
       ${cfg?.maintenance ? '<span class="pill warn">🛠️ Manutenzione attiva</span>' : '<span class="pill ok">✓ App online</span>'}
       <span class="pill">Versione minima: ${esc(cfg?.min_version || '—')}</span></div></div>
     <div class="card"><h2>Collegamenti rapidi</h2><div class="row links">
-      <a target="_blank" rel="noopener" href="https://supabase.com/dashboard/project/phwongvzznvsykgkfqym/usage">📊 Limiti Supabase</a>
+      <a target="_blank" rel="noopener" href="https://supabase.com/dashboard/org/_/usage">📊 Utilizzo Supabase</a>
       <a target="_blank" rel="noopener" href="https://supabase.com/dashboard/project/phwongvzznvsykgkfqym/sql/new">🧾 SQL Editor</a>
       <a target="_blank" rel="noopener" href="https://play.google.com/console">▶️ Play Console</a>
       <a target="_blank" rel="noopener" href="https://github.com/MariSeest/celi-app/actions">⚙️ Build GitHub</a>
@@ -197,6 +233,8 @@ async function home() {
       <a target="_blank" rel="noopener" href="https://www.salute.gov.it/portale/temi/p2_6.jsp?lingua=italiano&id=3667&area=Alimenti%20particolari%20e%20integratori&menu=registri">📋 Registro senza glutine</a></div></div>`;
   $('t-home').onclick = (e) => { if (e.target.closest('#h-ref')) return home(); const g = e.target.closest('[data-go]'); if (g) document.querySelector(`#tabs button[data-t="${g.dataset.go}"]`).click(); };
 }
+window.celi = { sb, rpc, quiet, toast, esc, dt, fnCall, $, loadTab: (t) => loadTab(t), counts: () => counts() };
+import('./admin-extra.js').catch((e) => console.error('admin-extra', e));
 let factorId = null;
 
 async function route() {
@@ -239,12 +277,13 @@ $('out').onclick = async () => { await sb.auth.signOut(); location.reload(); };
 $('tabs').onclick = (e) => {
   const t = e.target.closest('button')?.dataset.t; if (!t) return;
   document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === t)); window.scrollTo({ top: 0, behavior: 'smooth' });
-  ['home', 'rep', 'sus', 'foto', 'loc', 'conf', 'test', 'cod', 'man', 'words'].forEach((x) => $('t-' + x).classList.toggle('hide', x !== t));
+  document.querySelectorAll('#content > div[id^="t-"]').forEach((d) => d.classList.toggle('hide', d.id !== 't-' + t));
   loadTab(t);
 };
 
 async function loadTab(t) {
   if (t === 'home') return home();
+  if (window.celiTabs?.[t]) return window.celiTabs[t]($('t-' + t));
   if (['rep', 'foto', 'loc', 'conf'].includes(t)) setTimeout(counts, 800);
   if (t === 'rep') {
     const list = await rpc('admin_reports');
@@ -312,8 +351,10 @@ async function loadTab(t) {
       $('t-conf').onclick = async (e) => { const b = e.target.closest('button[data-e]'); if (!b) return; await rpc('admin_set_fact', { p_ean: b.dataset.e, p_field: b.dataset.f, p_value: b.dataset.val }); toast('Dato confermato'); loadTab('conf'); };
     }
     if (t === 'test') {
-      const codes = await rpc('admin_tester_codes').catch(() => ({}));
       const key = (m) => String(m || '').trim().toLowerCase();
+      const [codes, stato] = await Promise.all([rpc('admin_tester_codes').catch(() => ({})), quiet('admin_testers_today', undefined, {})]);
+      const REM = 'Ciao {nome}! 👋 Oggi non hai ancora aperto Celì: bastano 30 secondi, scansiona un prodotto qualsiasi. Ci aiuti a superare i test di Google, grazie! 💚';
+      const assenti = q.tester.filter((x) => { const st = stato[key(x.email)]; return st?.user_id && !st.today && !st.reminded && st.push; });
       const csv = 'Nome;Email;Telefono;Modello;Invitato;Codice;Usato;Data\n' + q.tester.map((x) => { const c = codes[key(x.email)]; return [x.name, x.email, x.platform, x.model, x.invited ? 'sì' : 'no', c?.code || '', c ? (c.used ? 'sì' : 'no') : '', dt(x.created_at)].map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';'); }).join('\n');
       const android = q.tester.filter((x) => x.platform === 'android' && !x.invited).map((x) => x.email).join(', ');
       const senza = q.tester.filter((x) => !codes[key(x.email)]);
@@ -322,11 +363,17 @@ async function loadTab(t) {
         <div class="row"><a download="tester-celi.csv" href="data:text/csv;charset=utf-8,${encodeURIComponent('﻿' + csv)}"><button>Scarica CSV (Excel)</button></a><button class="grey" id="copy-a">Copia email Android da invitare</button>
         <button class="green" id="gen-all" ${senza.length ? '' : 'disabled'}>Genera codici mancanti (${senza.length})</button></div>
         <p class="mut">Ogni codice è personale: funziona solo con l'email accanto e una volta sola. "Copia messaggio" prepara il testo da mandare in privato.</p>
+        <div class="card" style="margin:10px 0"><b>Promemoria di oggi</b> <span class="pill">${q.tester.filter((x) => stato[key(x.email)]?.today).length} su ${q.tester.length} hanno aperto Celì oggi</span>
+          <p class="mut">Il promemoria è una notifica push solo per quel tester, massimo una al giorno. {nome} diventa il nome del tester.</p>
+          <textarea id="rem-txt" maxlength="240">${esc(REM)}</textarea>
+          <div class="row" style="margin-top:8px"><button class="green" id="rem-all" ${assenti.length ? '' : 'disabled'}>Ricorda a tutti quelli che non hanno aperto oggi (${assenti.length})</button></div></div>
         <div class="card" style="margin:10px 0"><b>Invito via email</b><p class="mut">Ogni tester riceve una mail solo sua, con il link per scaricare l'app e il suo codice personale (creato se manca). I link restano salvati in questo browser.</p>
           <div class="row"><input id="lk-a" placeholder="Link Android (opt-in del test chiuso di Google Play)" style="flex:1"></div>
           <div class="row" style="margin-top:6px"><input id="lk-i" placeholder="Link iPhone (TestFlight o pagina istruzioni) – facoltativo" style="flex:1"></div>
           <div class="row" style="margin-top:8px"><button class="green" id="inv-all">Invia invito a chi non è ancora invitato (${q.tester.filter((x) => !x.invited).length})</button></div></div>
-        <table style="margin-top:10px"><tr><th>Nome</th><th>Email</th><th>Telefono</th><th>Invitato</th><th>Codice tester</th></tr>${q.tester.map((x, i) => { const c = codes[key(x.email)]; return `<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.platform)} ${esc(x.model)}</td><td>${x.invited ? '✓' : ''}</td>
+        <table style="margin-top:10px"><tr><th>Nome</th><th>Email</th><th>Telefono</th><th>Invitato</th><th>Oggi</th><th>Codice tester</th></tr>${q.tester.map((x, i) => { const c = codes[key(x.email)]; return `<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.platform)} ${esc(x.model)}</td><td>${x.invited ? '✓' : ''}</td>
+          <td>${(() => { const st = stato[key(x.email)]; if (!st?.user_id) return '<span class="mut">nessun account</span>';
+            return `${st.today ? '✅' : '⏳'} <span class="mut">${st.streak || 0} gg di fila · ${st.days} in tutto</span>${st.today ? '' : st.reminded ? '<div class="mut">ricordato oggi</div>' : st.push ? `<div class="row" style="margin-top:4px"><button class="grey" data-rem="${i}">Ricorda</button></div>` : `<div class="row" style="margin-top:4px"><button class="grey" data-remc="${i}">Copia messaggio</button></div><div class="mut">notifiche non attive</div>`}`; })()}</td>
           <td>${c ? `<code>${esc(c.code)}</code> ${c.used ? '<span class="pill">usato</span>' : ''}<div class="row" style="margin-top:4px"><button class="grey" data-cc="${i}">Copia codice</button><button data-cm="${i}">Copia messaggio</button></div>` : `<button class="green" data-g="${i}">Genera</button>`}<div class="row" style="margin-top:4px"><button class="grey" data-inv="${i}">${x.invited ? 'Rimanda invito' : 'Invia invito'}</button></div></td></tr>`; }).join('')}</table></div>
         <div class="card"><h2>Aggiungi tester a mano</h2><p class="mut">Per chi hai invitato direttamente da Play Console o TestFlight senza il modulo del sito.</p>
           <div class="row"><input id="nt-name" placeholder="Nome" style="flex:1"><input id="nt-email" type="email" placeholder="Email" style="flex:2">
@@ -344,8 +391,19 @@ async function loadTab(t) {
         alert(`Inviti mandati: ${r.results.length - ko.length}` + (ko.length ? `\nNon inviati: ${ko.length}\n` + ko.map((x) => `${x.email}: ${x.err}`).join('\n') : ''));
         loadTab('test');
       };
+      const ricorda = async (lista) => {
+        const r = await fnCall('admin-push', { action: 'remind', emails: lista.map((x) => x.email), body: $('rem-txt').value.trim() }).catch(() => ({}));
+        if (!r.results) return toast('Errore: ' + (r.error || 'invio non riuscito'));
+        const ko = r.results.filter((x) => !x.ok);
+        toast(`Promemoria inviati: ${r.results.length - ko.length}${ko.length ? ` · non inviati: ${ko.length}` : ''}`);
+        if (ko.length) alert(ko.map((x) => `${x.email}: ${x.err}`).join('\n'));
+        loadTab('test');
+      };
       $('t-test').onclick = async (e) => {
         const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.rem) { b.disabled = true; await ricorda([q.tester[b.dataset.rem]]); return; }
+        if (b.dataset.remc) { const x = q.tester[b.dataset.remc]; navigator.clipboard.writeText($('rem-txt').value.replaceAll('{nome}', x.name)); toast('Messaggio copiato: mandalo su WhatsApp o Telegram'); return; }
+        if (b.id === 'rem-all') { if (!confirm(`Mandare il promemoria a ${assenti.length} tester?`)) return; b.disabled = true; await ricorda(assenti); return; }
         if (b.dataset.inv) { const x = q.tester[b.dataset.inv]; if (!confirm(`Mandare l'invito con il codice personale a ${x.email}?`)) return; b.disabled = true; await invita([x]); }
         if (b.id === 'inv-all') { const lista = q.tester.filter((x) => !x.invited); if (!lista.length || !confirm(`Mandare ${lista.length} inviti personali, ognuno con il proprio codice?`)) return; b.disabled = true; await invita(lista); }
         if (b.dataset.g) { b.disabled = true; try { await rpc('admin_tester_code', { p_email: q.tester[b.dataset.g].email }); toast('Codice creato'); } catch { toast('Errore nella creazione'); } loadTab('test'); }
@@ -417,6 +475,7 @@ $('m-save').onclick = async () => {
   toast('Salvato');
 };
 $('w-add').onclick = async () => { const w = $('w-new').value.trim(); if (!w) return; await rpc('admin_add_word', { p_word: w }); $('w-new').value = ''; toast('Parola aggiunta'); };
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('admin-sw.js').catch(() => {});
 route();
 </script>
 </body>
