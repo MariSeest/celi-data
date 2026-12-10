@@ -568,3 +568,36 @@ T.check = async (el) => {
   $('ck-start').onchange = async () => { await save('test_chiuso_inizio', $('ck-start').value || null); T.check(el); };
   el.onchange = async (e) => { const c = e.target.closest('[data-k]'); if (!c) return; done[c.dataset.k] = c.checked; await save('checklist', done); T.check(el); };
 };
+
+// ---------------------------------------------------------------------------------------------
+// Email con l'indirizzo di Celì (le risposte arrivano alla tua Gmail)
+// ---------------------------------------------------------------------------------------------
+const FIRMA = '\n\nUn cordiale saluto,\nMaria Luisa Mele\nCelì – celiapp.it\nInstagram: @celiapp.it';
+T.mail = async (el) => {
+  loading(el);
+  const [info, { data: storia }] = await Promise.all([fnCall('admin-mail', { action: 'info' }).catch(() => ({})), sb.from('admin_mails').select('*').order('created_at', { ascending: false }).limit(30)]);
+  el.innerHTML = `<div class="card"><h2>Scrivi una mail</h2>
+      <p class="mut">Parte da <b>${esc(info.from || 'indirizzo di Celì')}</b>. Le risposte arrivano a <b>${esc(info.reply_to || '—')}</b> (puoi cambiarlo qui sotto). Massimo 10 destinatari; con Resend gratuito hai 100 mail al giorno in tutto.</p>
+      <p><input id="ml-to" placeholder="A: email, separate da virgola"></p>
+      <p><input id="ml-cc" placeholder="Cc (facoltativo)"></p>
+      <p><input id="ml-rt" placeholder="Rispondi a" value="${esc(info.reply_to || '')}"></p>
+      <p><input id="ml-sub" maxlength="200" placeholder="Oggetto"></p>
+      <p><textarea id="ml-txt" style="min-height:240px" placeholder="Testo della mail (i link diventano cliccabili)"></textarea></p>
+      <div class="row"><button class="grey" id="ml-sign">Aggiungi la firma</button><button class="green" id="ml-send">Invia</button></div></div>
+    <div class="card"><h2>Inviate</h2><table><tr><th>Quando</th><th>A</th><th>Oggetto</th><th></th></tr>${(storia || []).map((m, i) => `<tr><td>${dt(m.created_at)}</td><td>${esc(m.to_list)}${m.cc_list ? `<div class="mut">cc ${esc(m.cc_list)}</div>` : ''}</td><td>${esc(m.subject)}</td>
+      <td><button class="grey" data-re="${i}">Riusa</button></td></tr>`).join('') || '<tr><td colspan="4">Nessuna mail inviata</td></tr>'}</table></div>`;
+  $('ml-sign').onclick = () => { if (!$('ml-txt').value.includes('Maria Luisa Mele')) $('ml-txt').value += FIRMA; };
+  $('ml-send').onclick = async () => {
+    const to = $('ml-to').value.trim(), subject = $('ml-sub').value.trim(), text = $('ml-txt').value.trim();
+    if (!to || !subject || !text) return toast('Servono destinatario, oggetto e testo');
+    if (!confirm(`Inviare la mail "${subject}" a: ${to}${$('ml-cc').value ? ' (cc ' + $('ml-cc').value + ')' : ''}?`)) return;
+    $('ml-send').disabled = true;
+    const r = await fnCall('admin-mail', { to, cc: $('ml-cc').value.trim(), reply_to: $('ml-rt').value.trim(), subject, text }).catch(() => ({ error: 'rete' }));
+    if (r.ok) { toast('Mail inviata ✓'); T.mail(el); } else { toast(r.error || 'Invio non riuscito'); $('ml-send').disabled = false; }
+  };
+  el.onclick = (e) => {
+    const b = e.target.closest('button[data-re]'); if (!b) return;
+    const m = storia[b.dataset.re]; $('ml-to').value = m.to_list; $('ml-cc').value = m.cc_list || ''; $('ml-sub').value = m.subject; $('ml-txt').value = m.body || '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+};
