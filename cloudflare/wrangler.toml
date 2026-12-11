@@ -1,0 +1,29 @@
+# Guardiano di celiapp.it – Cloudflare Workers, piano gratuito.
+# Gli ID qui sotto non sono segreti: identificano il database e l'archivio sul tuo account Cloudflare.
+name = "celi-guardiano"
+main = "src/index.js"
+compatibility_date = "2025-10-01"
+workers_dev = false
+routes = [
+  { pattern = "celiapp.it/*", zone_name = "celiapp.it" },
+  { pattern = "www.celiapp.it/*", zone_name = "celiapp.it" },
+]
+
+[[kv_namespaces]]
+binding = "BLOCCHI"
+id = "INSERISCI_ID_KV"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "celi-sicurezza"
+database_id = "INSERISCI_ID_D1"
+
+# Orari in UTC: pulizia notturna alle 3:17, riepilogo su Telegram alle 6:30 (7:30 in Italia, 8:30 con l'ora legale)
+[triggers]
+crons = ["17 3 * * *", "30 6 * * *"]
+
+# Conteggio preciso delle raffiche: 40 richieste in 10 secondi dallo stesso IP
+[[ratelimits]]
+name = "RL"
+namespace_id = "1001"
+simple = { limit = 40, period = 10 }

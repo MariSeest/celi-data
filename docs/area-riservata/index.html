@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<!-- celi:sicurezza -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://celiapp.it https://phwongvzznvsykgkfqym.supabase.co; font-src 'self'; connect-src 'self' https://phwongvzznvsykgkfqym.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- /celi:sicurezza -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bravo, hai trovato l'honeypot – Celì</title>
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/css/sito.css?v=3">
+<style>
+.miele{min-height:calc(100vh - 64px);display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#fff7df 0%,#fff 60%);padding:40px 20px}
+.miele main{max-width:620px;text-align:center}
+.miele h1{font-size:clamp(34px,6vw,54px);margin:10px 0 14px}
+.miele p{font-size:19px;color:var(--mut);margin:0 0 14px}
+.miele .ironia{font-size:21px;color:var(--ink);font-weight:600}
+.miele svg{filter:drop-shadow(0 18px 30px rgba(232,154,0,.25))}
+@media (prefers-reduced-motion:no-preference){.miele svg{animation:dondola 3.5s ease-in-out infinite;transform-origin:50% 90%}}
+@keyframes dondola{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/"><img src="/img/icon.png" alt="" width="36" height="36">Celì</a><nav aria-label="Menu principale"><a class="btn" href="/">Torna al sito</a></nav></div></header>
+<div class="miele"><main>
+<svg viewBox="0 0 240 240" width="220" height="220" role="img" aria-label="Un vasetto di miele con il mestolo">
+<defs><linearGradient id="vm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf4d"/><stop offset="1" stop-color="#e89a00"/></linearGradient>
+<linearGradient id="vv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c8762a"/><stop offset=".5" stop-color="#e3a052"/><stop offset="1" stop-color="#b8661f"/></linearGradient></defs>
+<ellipse cx="120" cy="214" rx="78" ry="10" fill="#000" opacity=".08"/>
+<path d="M52 92c0-10 8-16 18-16h100c10 0 18 6 18 16 18 18 26 40 26 64 0 34-28 58-94 58S26 190 26 156c0-24 8-46 26-64z" fill="url(#vv)"/>
+<path d="M36 140c22 10 52 14 84 14s62-4 84-14c2 6 2 10 2 16 0 30-26 50-86 50S34 186 34 156c0-6 0-10 2-16z" fill="url(#vm)"/>
+<rect x="58" y="62" width="124" height="24" rx="12" fill="#8a4a12"/>
+<path d="M60 86c4 14 10 22 16 22s8-8 10-14c2 10 6 18 12 18s8-10 10-16c4 12 8 20 14 20s9-9 11-16c3 8 7 13 12 13 6 0 10-12 13-27z" fill="#ffc533"/>
+<rect x="150" y="18" width="10" height="70" rx="5" transform="rotate(18 155 53)" fill="#a8641f"/>
+<g transform="rotate(18 155 53)"><rect x="140" y="80" width="30" height="22" rx="6" fill="#a8641f"/><path d="M140 86h30M140 94h30" stroke="#7a4512" stroke-width="3"/></g>
+<path d="M120 112c-14 0-24 9-24 20s10 20 24 20 24-9 24-20-10-20-24-20z" fill="#fff6dd" opacity=".9"/>
+<text x="120" y="138" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="15" fill="#8a4a12">MIELE</text>
+<circle cx="196" cy="54" r="7" fill="#ffd23f"/><path d="M190 52h12M190 57h12" stroke="#2a2a2a" stroke-width="2.5"/><ellipse cx="193" cy="46" rx="5" ry="4" fill="#dff3ff" opacity=".9"/><ellipse cx="200" cy="46" rx="5" ry="4" fill="#dff3ff" opacity=".9"/>
+</svg>
+<h1>Bravo, hai trovato l'honeypot! 🍯</h1>
+<p class="ironia">Qui non c'è nessuna area riservata: solo un vasetto di miele, che almeno è naturalmente senza glutine.</p>
+<p>Questa pagina esiste apposta per chi bussa alle porte che non dovrebbe. Se sei arrivato qui per curiosità, nessun problema: torna pure al sito. Se stavi cercando punti deboli, sappi che l'unica cosa che troverai è dolcezza. E un registro.</p>
+<p style="font-size:15px">Le visite a questa pagina possono essere registrate per proteggere il sito, come spiegato nell'<a href="/privacy.html#sicurezza-sito">informativa privacy</a>. Hai trovato un problema vero? Segnalalo come spiegato in <a href="/sicurezza-privacy/#vulnerabilita">sicurezza e privacy</a>.</p>
+<p><a class="btn" href="/">Torna su celiapp.it</a></p>
+</main></div>
+</body>
+</html>

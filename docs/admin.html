@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- celi:sicurezza -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wEtLJP3OyZQX0VbAqcqhJ37T8ntKuyriZx+23K+Wk5U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://celiapp.it https://phwongvzznvsykgkfqym.supabase.co; font-src 'self'; connect-src 'self' https://phwongvzznvsykgkfqym.supabase.co wss://phwongvzznvsykgkfqym.supabase.co https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kFOb5Qma9IRkq7DZA+eEWXfccu6LWdYhagOkR3Uj4bc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://celiapp.it https://phwongvzznvsykgkfqym.supabase.co; font-src 'self'; connect-src 'self' https://phwongvzznvsykgkfqym.supabase.co wss://phwongvzznvsykgkfqym.supabase.co https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <script src="/js/no-frame.js"></script>
 <!-- /celi:sicurezza -->
@@ -119,7 +119,7 @@ code{word-break:break-all;background:var(--code);padding:2px 7px;border-radius:7
   <!-- 3. Pannello -->
   <section id="s-panel" class="hide">
     <div class="layout">
-    <nav class="tabs" id="tabs"><button data-t="home" class="on"><span class="ic">🏠</span><span class="lbl">Panoramica</span><span class="badge" id="b-home"></span></button><div class="grp">Moderazione</div><button data-t="rep"><span class="ic">🚩</span><span class="lbl">Segnalazioni</span><span class="badge" id="b-rep"></span></button><button data-t="cont"><span class="ic">💬</span><span class="lbl">Ultimi contenuti</span><span class="badge" id="b-cont"></span></button><button data-t="foto"><span class="ic">📷</span><span class="lbl">Foto prodotti</span><span class="badge" id="b-foto"></span></button><button data-t="loc"><span class="ic">📍</span><span class="lbl">Locali proposti</span><span class="badge" id="b-loc"></span></button><button data-t="prod"><span class="ic">🥫</span><span class="lbl">Prodotti e punteggi</span><span class="badge" id="b-prod"></span></button><button data-t="conf"><span class="ic">⚖️</span><span class="lbl">Dati in conflitto</span><span class="badge" id="b-conf"></span></button><button data-t="bug"><span class="ic">🐞</span><span class="lbl">Bug segnalati</span><span class="badge" id="b-bug"></span></button><button data-t="req"><span class="ic">💡</span><span class="lbl">Richieste</span><span class="badge" id="b-req"></span></button><button data-t="sus"><span class="ic">⏸️</span><span class="lbl">Sospensioni</span><span class="badge" id="b-sus"></span></button><button data-t="words"><span class="ic">🚫</span><span class="lbl">Parole vietate</span><span class="badge" id="b-words"></span></button><div class="grp">Persone</div><button data-t="users"><span class="ic">👤</span><span class="lbl">Utenti e Premium</span><span class="badge" id="b-users"></span></button><button data-t="test"><span class="ic">🧪</span><span class="lbl">Tester</span><span class="badge" id="b-test"></span></button><button data-t="cod"><span class="ic">🎟️</span><span class="lbl">Codici</span><span class="badge" id="b-cod"></span></button><div class="grp">Comunicazione</div><button data-t="push"><span class="ic">🔔</span><span class="lbl">Notifiche push</span><span class="badge" id="b-push"></span></button><button data-t="ann"><span class="ic">📣</span><span class="lbl">Annunci e novità</span><span class="badge" id="b-ann"></span></button><button data-t="mail"><span class="ic">✉️</span><span class="lbl">Email</span><span class="badge" id="b-mail"></span></button><div class="grp">Dati</div><button data-t="stats"><span class="ic">📈</span><span class="lbl">Statistiche</span><span class="badge" id="b-stats"></span></button><button data-t="exp"><span class="ic">📤</span><span class="lbl">Esportazioni</span><span class="badge" id="b-exp"></span></button><div class="grp">Sistema</div><button data-t="srv"><span class="ic">🩺</span><span class="lbl">Stato dei servizi</span><span class="badge" id="b-srv"></span></button><button data-t="sql"><span class="ic">🧾</span><span class="lbl">Console SQL</span><span class="badge" id="b-sql"></span></button><button data-t="log"><span class="ic">📜</span><span class="lbl">Registro azioni</span><span class="badge" id="b-log"></span></button><button data-t="man"><span class="ic">🛠️</span><span class="lbl">Manutenzione</span><span class="badge" id="b-man"></span></button><div class="grp">Organizzazione</div><button data-t="todo"><span class="ic">📝</span><span class="lbl">Promemoria</span><span class="badge" id="b-todo"></span></button><button data-t="check"><span class="ic">✅</span><span class="lbl">Checklist</span><span class="badge" id="b-check"></span></button></nav>
+    <nav class="tabs" id="tabs"><button data-t="home" class="on"><span class="ic">🏠</span><span class="lbl">Panoramica</span><span class="badge" id="b-home"></span></button><div class="grp">Moderazione</div><button data-t="rep"><span class="ic">🚩</span><span class="lbl">Segnalazioni</span><span class="badge" id="b-rep"></span></button><button data-t="cont"><span class="ic">💬</span><span class="lbl">Ultimi contenuti</span><span class="badge" id="b-cont"></span></button><button data-t="foto"><span class="ic">📷</span><span class="lbl">Foto prodotti</span><span class="badge" id="b-foto"></span></button><button data-t="loc"><span class="ic">📍</span><span class="lbl">Locali proposti</span><span class="badge" id="b-loc"></span></button><button data-t="prod"><span class="ic">🥫</span><span class="lbl">Prodotti e punteggi</span><span class="badge" id="b-prod"></span></button><button data-t="conf"><span class="ic">⚖️</span><span class="lbl">Dati in conflitto</span><span class="badge" id="b-conf"></span></button><button data-t="bug"><span class="ic">🐞</span><span class="lbl">Bug segnalati</span><span class="badge" id="b-bug"></span></button><button data-t="req"><span class="ic">💡</span><span class="lbl">Richieste</span><span class="badge" id="b-req"></span></button><button data-t="sus"><span class="ic">⏸️</span><span class="lbl">Sospensioni</span><span class="badge" id="b-sus"></span></button><button data-t="words"><span class="ic">🚫</span><span class="lbl">Parole vietate</span><span class="badge" id="b-words"></span></button><div class="grp">Persone</div><button data-t="users"><span class="ic">👤</span><span class="lbl">Utenti e Premium</span><span class="badge" id="b-users"></span></button><button data-t="test"><span class="ic">🧪</span><span class="lbl">Tester</span><span class="badge" id="b-test"></span></button><button data-t="cod"><span class="ic">🎟️</span><span class="lbl">Codici</span><span class="badge" id="b-cod"></span></button><div class="grp">Comunicazione</div><button data-t="push"><span class="ic">🔔</span><span class="lbl">Notifiche push</span><span class="badge" id="b-push"></span></button><button data-t="ann"><span class="ic">📣</span><span class="lbl">Annunci e novità</span><span class="badge" id="b-ann"></span></button><button data-t="mail"><span class="ic">✉️</span><span class="lbl">Email</span><span class="badge" id="b-mail"></span></button><div class="grp">Dati</div><button data-t="stats"><span class="ic">📈</span><span class="lbl">Statistiche</span><span class="badge" id="b-stats"></span></button><button data-t="exp"><span class="ic">📤</span><span class="lbl">Esportazioni</span><span class="badge" id="b-exp"></span></button><div class="grp">Conformità</div><button data-t="doc"><span class="ic">📄</span><span class="lbl">Documenti</span><span class="badge" id="b-doc"></span></button><button data-t="isms"><span class="ic">📋</span><span class="lbl">ISO 27001 e NIS2</span><span class="badge" id="b-isms"></span></button><div class="grp">Sistema</div><button data-t="sec"><span class="ic">🛡️</span><span class="lbl">Sicurezza sito</span><span class="badge" id="b-sec"></span></button><button data-t="srv"><span class="ic">🩺</span><span class="lbl">Stato dei servizi</span><span class="badge" id="b-srv"></span></button><button data-t="sql"><span class="ic">🧾</span><span class="lbl">Console SQL</span><span class="badge" id="b-sql"></span></button><button data-t="log"><span class="ic">📜</span><span class="lbl">Registro azioni</span><span class="badge" id="b-log"></span></button><button data-t="man"><span class="ic">🛠️</span><span class="lbl">Manutenzione</span><span class="badge" id="b-man"></span></button><div class="grp">Organizzazione</div><button data-t="todo"><span class="ic">📝</span><span class="lbl">Promemoria</span><span class="badge" id="b-todo"></span></button><button data-t="check"><span class="ic">✅</span><span class="lbl">Checklist</span><span class="badge" id="b-check"></span></button></nav>
     <div id="content">
     <div id="t-home"></div>
     <div id="t-rep" class="hide"></div>
@@ -137,6 +137,9 @@ code{word-break:break-all;background:var(--code);padding:2px 7px;border-radius:7
     <div id="t-push" class="hide"></div>
     <div id="t-ann" class="hide"></div>
     <div id="t-mail" class="hide"></div>
+    <div id="t-sec" class="hide"></div>
+    <div id="t-doc" class="hide"></div>
+    <div id="t-isms" class="hide"></div>
     <div id="t-stats" class="hide"></div>
     <div id="t-exp" class="hide"></div>
     <div id="t-srv" class="hide"></div>
@@ -242,13 +245,20 @@ async function home() {
 window.celi = { sb, rpc, quiet, toast, esc, dt, fnCall, $, loadTab: (t) => loadTab(t), counts: () => counts() };
 import('./admin-extra.js').catch((e) => console.error('admin-extra', e));
 let factorId = null;
+// Avvisi di accesso al guardiano (Telegram). Se il guardiano non è attivo la richiesta fallisce in silenzio.
+const secEv = async (tipo, extra = {}) => {
+  try {
+    const { data } = await sb.auth.getSession();
+    await fetch('/__celi/sicurezza/evento', { method: 'POST', headers: { 'content-type': 'application/json', ...(data.session ? { authorization: 'Bearer ' + data.session.access_token } : {}) }, body: JSON.stringify({ tipo, ...extra }) });
+  } catch { /* guardiano non attivo */ }
+};
 
 async function route() {
   const { data: { session } } = await sb.auth.getSession();
   $('out').classList.toggle('hide', !session);
   if (!session || session.user.is_anonymous) return show('s-email');
   const { data: aal } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
-  if (aal.currentLevel === 'aal2') { show('s-panel'); hello(); loadTab('home'); clearInterval(window._cnt); window._cnt = setInterval(counts, 60000); return; }
+  if (aal.currentLevel === 'aal2') { try { if (sessionStorage.getItem('celi_acc') !== session.access_token.slice(-16)) { sessionStorage.setItem('celi_acc', session.access_token.slice(-16)); secEv('accesso_ok'); } } catch { /* niente */ } show('s-panel'); hello(); loadTab('home'); clearInterval(window._cnt); window._cnt = setInterval(counts, 60000); return; }
   const { data: f } = await sb.auth.mfa.listFactors();
   const verified = (f?.totp || []).find((x) => x.status === 'verified');
   if (verified) { factorId = verified.id; $('enroll').classList.add('hide'); }
@@ -266,17 +276,18 @@ $('send').onclick = async () => {
   $('send').disabled = true;
   const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
   $('send').disabled = false;
+  secEv('codice_email', { email });
   if (error) return toast('Non riesco a inviare il codice: ' + error.message);
   $('otpbox').classList.remove('hide'); $('otp').focus(); toast('Codice inviato');
 };
 $('verify').onclick = async () => {
   const { error } = await sb.auth.verifyOtp({ email: $('email').value.trim(), token: $('otp').value.trim(), type: 'email' });
-  if (error) return toast('Codice non valido');
+  if (error) { secEv('codice_email_errato', { email: $('email').value.trim() }); return toast('Codice non valido'); }
   route();
 };
 $('totpok').onclick = async () => {
   const { error } = await sb.auth.mfa.challengeAndVerify({ factorId, code: $('totp').value.trim() });
-  if (error) return toast('Codice non valido');
+  if (error) { secEv('2fa_errato'); return toast('Codice non valido'); }
   $('totp').value = ''; route();
 };
 $('out').onclick = async () => { await sb.auth.signOut(); location.reload(); };

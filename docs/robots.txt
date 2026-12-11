@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+# esca per chi ignora le regole: è l'honeypot
+Disallow: /area-riservata/
 Sitemap: https://celiapp.it/sitemap.xml

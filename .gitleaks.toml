@@ -1,0 +1,8 @@
+# Configurazione di gitleaks: regole standard + eccezione per la chiave PUBBLICA di Supabase,
+# che è fatta per stare nel sito e nell'app (le chiavi segrete vengono comunque trovate).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Chiave pubblica (publishable/anon) di Supabase"
+regexes = ['''sb_publishable_[A-Za-z0-9_-]+''']

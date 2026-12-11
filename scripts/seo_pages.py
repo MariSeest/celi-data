@@ -99,14 +99,18 @@ def main():
     else:
         open(li_path, 'w', encoding='utf-8').write(page('Locali senza glutine in Italia, città per città – Celì', 'Elenco delle città con locali con opzioni senza glutine.', '<h1>Locali senza glutine in Italia</h1>' + lista, 'locali/'))
     # ---- Sitemap e robots ----
-    base = ['', 'scanner-alimentare/', 'indice-affidabilita/', 'celiachia/', 'intolleranza-lattosio/', 'allergie-alimentari/',
-            'alimentazione-vegana/', 'conteggio-carboidrati/', 'famiglia/', 'richiami-alimentari/', 'sicurezza-privacy/',
-            'faq/', 'chi-sono/', 'locali/', 'blog/', 'blog/scanner-alimentare-affidabile/', 'blog/puo-contenere-tracce/',
-            'blog/app-alimentari-privacy/', 'collaborazioni/', 'privacy.html', 'termini.html']
-    sm = ''.join(f'<url><loc>{SITE}/{u}</loc><lastmod>{oggi}</lastmod></url>' for u in base + urls)
+    # tutte le pagine statiche del sito (cartelle con index.html), tranne quelle che non vanno su Google
+    escluse = {'prodotti', 'area-riservata'}
+    base = ['']
+    for radice, dirs, files in os.walk(OUT):
+        rel = os.path.relpath(radice, OUT).replace(os.sep, '/')
+        if rel == '.' or rel.split('/')[0] in escluse or rel.startswith('.') or 'index.html' not in files: continue
+        base.append(rel + '/')
+    base = [''] + sorted(set(base) - {''}) + ['privacy.html', 'termini.html']
+    sm = ''.join(f'<url><loc>{SITE}/{u}</loc><lastmod>{oggi}</lastmod></url>' for u in dict.fromkeys(base + urls))
     open(f'{OUT}/sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
     # Le pagine operative hanno <meta name="robots" content="noindex">: non le elenco qui, per non pubblicizzarne gli indirizzi
-    open(f'{OUT}/robots.txt', 'w').write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    open(f'{OUT}/robots.txt', 'w').write(f"User-agent: *\nAllow: /\n# esca per chi ignora le regole: è l'honeypot\nDisallow: /area-riservata/\nSitemap: {SITE}/sitemap.xml\n")
     print(len(prods), 'pagine prodotto,', len(index), 'pagine città')
 
 if __name__ == '__main__':

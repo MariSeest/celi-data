@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- celi:sicurezza -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-R8k5Ra2oDdb4wlO7bKcOyiUEXm74AgNTq2W2f482rNc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://celiapp.it https://phwongvzznvsykgkfqym.supabase.co; font-src 'self'; connect-src 'self' https://phwongvzznvsykgkfqym.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JGBnNy562k7HBfj7lKa5r0r/Vno89/icHnqYTKyql3U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://celiapp.it https://phwongvzznvsykgkfqym.supabase.co; font-src 'self'; connect-src 'self' https://phwongvzznvsykgkfqym.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- /celi:sicurezza -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -243,6 +243,7 @@
         <label><span>Modello <span class="opt">(facoltativo)</span></span><input name="model" maxlength="60" placeholder="Es. Samsung A54, iPhone 13"></label>
         <label class="hp" aria-hidden="true">Sito web<input name="website" tabindex="-1" autocomplete="off"></label>
         <label class="check"><input type="checkbox" name="consent" required><span>Ho letto l'<a href="/privacy.html#tester" target="_blank" rel="noopener noreferrer">informativa privacy</a>: userai questi dati solo per invitarmi al test.</span></label>
+        <!-- celi:turnstile --><!-- /celi:turnstile -->
         <button class="btn" type="submit">Candidati come tester</button>
         <p id="tmsg" class="tmsg" role="status" aria-live="polite"></p>
       </form>
@@ -282,6 +283,7 @@
     <div style="margin-top:22px;max-width:900px">
       <p>Informazioni indicative basate sulle etichette e sui dati disponibili: non sono una garanzia né una certificazione, e non sostituiscono il parere del medico o del dietista. Controlla sempre la confezione. Celì non è affiliata né certificata dall'Associazione Italiana Celiachia.</p>
       <p>Dati prodotti: Open Food Facts (ODbL) · Locali: © contributori OpenStreetMap (ODbL) · Registro nazionale e richiami: Ministero della Salute.</p>
+      <p>🛡️ Il sito è sottoposto a controlli periodici delle vulnerabilità di sicurezza informatica e il suo codice viene aggiornato regolarmente. Hai trovato un problema di sicurezza? <a href="/sicurezza-privacy/#vulnerabilita">Segnalalo</a> · <a href="/.well-known/security.txt">security.txt</a></p>
       <p>© 2026 Maria Luisa Mele. Nome, logo, grafica, testi e codice protetti dal diritto d'autore.</p>
     </div>
   </div>
@@ -295,7 +297,7 @@
   f.addEventListener('submit', async function(e){
     e.preventDefault();
     var d=new FormData(f), p=d.get('platform');
-    var body={name:(d.get('name')||'').trim(), email:(d.get('email')||'').trim(), platform:p, model:(d.get('model')||'').trim(), website:d.get('website')||'', consent:!!d.get('consent')};
+    var body={name:(d.get('name')||'').trim(), email:(d.get('email')||'').trim(), platform:p, model:(d.get('model')||'').trim(), website:d.get('website')||'', consent:!!d.get('consent'), turnstile:d.get('cf-turnstile-response')||''};
     m.className='tmsg err';
     if(!body.name){m.textContent='Scrivi il tuo nome.';return;}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)){m.textContent="Controlla l'indirizzo email.";return;}
@@ -307,6 +309,7 @@
       var j=await r.json().catch(function(){return {};});
       if(r.ok){f.reset(); m.className='tmsg'; m.textContent=j.gia?'Sei già nella lista: ti scrivo quando il test parte! 💛':'Grazie! Sei nella lista: ti scrivo quando il test parte. 💛';}
       else if(r.status===429){m.className='tmsg err'; m.textContent='Troppi invii: riprova tra un po\'.';}
+      else if(r.status===403){m.className='tmsg err'; m.textContent='Verifica antibot non riuscita: riprova.'; if(window.turnstile) turnstile.reset();}
       else {m.className='tmsg err'; m.textContent='Qualcosa non ha funzionato. Scrivimi a supporto@celiapp.it.';}
     }catch(_){m.className='tmsg err'; m.textContent='Connessione assente. Riprova o scrivimi a supporto@celiapp.it.';}
     btn.disabled=false;

@@ -14,7 +14,8 @@ E = html.escape
 LINKEDIN = 'https://www.linkedin.com/company/cel%C3%ACapp-it'          # es. 'https://www.linkedin.com/company/celiapp-it/' : compare nel menu e nel piè di pagina quando è compilato
 LINKEDIN_PERSONALE = 'https://www.linkedin.com/in/luisa-mele-852062195/'
 SITO_FONDATRICE = ''
-CAFFE = ''             # es. 'https://buymeacoffee.com/celiapp' : compare in homepage, piè di pagina e "Chi sono" quando è compilato   # es. 'https://luisamele.it' : compare nella pagina "Chi sono" quando è online
+CAFFE = ''
+TURNSTILE_SITEKEY = ''   # chiave pubblica del widget Cloudflare Turnstile (Cloudflare → Turnstile → Add widget): attiva l'antibot del modulo tester             # es. 'https://buymeacoffee.com/celiapp' : compare in homepage, piè di pagina e "Chi sono" quando è compilato   # es. 'https://luisamele.it' : compare nella pagina "Chi sono" quando è online
 
 ESIGENZE = [
     ('celiachia', '🌾', 'Celiachia', 'Glutine, Registro nazionale e buoni SSN.'),
@@ -92,6 +93,7 @@ def footer():
     <div style="margin-top:22px;max-width:900px">
       <p>Informazioni indicative basate sulle etichette e sui dati disponibili: non sono una garanzia né una certificazione, e non sostituiscono il parere del medico o del dietista. Controlla sempre la confezione. Celì non è affiliata né certificata dall'Associazione Italiana Celiachia.</p>
       <p>Dati prodotti: Open Food Facts (ODbL) · Locali: © contributori OpenStreetMap (ODbL) · Registro nazionale e richiami: Ministero della Salute.</p>
+      <p>🛡️ Il sito è sottoposto a controlli periodici delle vulnerabilità di sicurezza informatica e il suo codice viene aggiornato regolarmente. Hai trovato un problema di sicurezza? <a href="/sicurezza-privacy/#vulnerabilita">Segnalalo</a> · <a href="/.well-known/security.txt">security.txt</a></p>
       <p>© 2026 Maria Luisa Mele. Nome, logo, grafica, testi e codice protetti dal diritto d'autore.</p>
     </div>
   </div>
@@ -573,7 +575,7 @@ PAGES['indice-affidabilita']['body'] += S('Tre esempi pratici', _ES.replace('{E}
 INFO = [
     ('📱', 'Resta sul telefono', 'Intolleranze e profilo, profili della famiglia, buoni SSN, diario, pasti del conta carboidrati, foto di ingredienti, menù e scontrini (lette sul dispositivo).'),
     ('☁️', 'Arriva ai server di Celì', 'Identificativo anonimo, codici a barre cercati, prodotti salvati, liste condivise, prodotti e recensioni che pubblichi, email solo se la colleghi. Database in Unione Europea.'),
-    ('🤝', 'Passa a fornitori esterni', "Notifiche push (Expo), abbonamenti (RevenueCat, Apple, Google), email (Resend), codici a barre non trovati (Open Food Facts). Elenco completo nell'informativa."),
+    ('🤝', 'Passa a fornitori esterni', "Notifiche push (Expo), abbonamenti (RevenueCat, Apple, Google), email (Resend), codici a barre non trovati (Open Food Facts), protezione del sito dagli attacchi (Cloudflare). Elenco completo nell'informativa."),
     ('🗑️', 'Si cancella', 'Da Altro → Privacy e dati → Elimina i miei dati: account e dati collegati vengono eliminati. Restano, senza legame con te, i contenuti pubblici come i prodotti aggiunti.'),
     ('📶', 'Serve la connessione', 'Per cercare un prodotto nuovo, i locali, le notifiche e la lista condivisa. Offline funzionano le schede già aperte, la lettura delle foto, le schede viaggio e, con Premium, il catalogo scaricato.'),
 ]
@@ -674,6 +676,10 @@ def _fmt(d):
 
 
 PAGES['richiami-alimentari']['body'] += fonti('richiami')
+PAGES['sicurezza-privacy']['body'] = PAGES['sicurezza-privacy']['body'].replace('<section><h2>Fonti</h2>', '''<section id="sgsi"><h2>Un sistema di gestione della sicurezza</h2>
+<p>La sicurezza di Celì è organizzata secondo i requisiti della norma <strong>ISO/IEC 27001:2022</strong>: politica di sicurezza, valutazione dei rischi, dichiarazione di applicabilità dei controlli, gestione degli incidenti, continuità operativa, controllo dei fornitori, audit e riesame annuali. Celì <strong>non è ancora certificata</strong>: la certificazione richiede la verifica di un ente accreditato.</p>
+<p>Celì non rientra oggi nel decreto NIS (D.Lgs. 138/2024, recepimento della direttiva NIS2), ma ne applica volontariamente le misure di gestione del rischio e prepara la procedura di notifica degli incidenti. I controlli tecnici più importanti girano in automatico ogni settimana.</p></section>
+<section><h2>Fonti</h2>''', 1)
 PAGES['sicurezza-privacy']['body'] = PAGES['sicurezza-privacy']['body'].replace('<section><h2>Fonti</h2>', '''<section id="vulnerabilita"><h2>Hai trovato una vulnerabilità?</h2>
 <p>Se scopri un problema di sicurezza nell'app, nel sito o nei servizi di Celì, scrivimi a <a href="mailto:supporto@celiapp.it?subject=Segnalazione%20di%20sicurezza">supporto@celiapp.it</a> con oggetto "Segnalazione di sicurezza". Ti rispondo entro 7 giorni.</p>
 <ul>
@@ -727,6 +733,97 @@ PAGES['collaborazioni'] = dict(
     S('Contatti', f"""<p>Scrivi a <a href="mailto:supporto@celiapp.it">supporto@celiapp.it</a> indicando chi sei e che tipo di collaborazione hai in mente: rispondo personalmente. Mi trovi anche su <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> e nel <a href="https://t.me/celiapp_it" target="_blank" rel="noopener">gruppo Telegram</a>.</p>"""),
 )
 
+# ---- Articoli aggiunti l'11/12/2026 ----
+ARTICOLI += [
+    dict(slug='leggere-etichette-alimentari', data='2026-12-11',
+         title='Come leggere le etichette alimentari al supermercato',
+         desc="Cosa deve esserci per legge su ogni confezione, in che ordine leggere le informazioni e quali dettagli fanno davvero la differenza.",
+         lead="Un'etichetta contiene più informazioni di quanto sembri. Sapere dove guardare fa risparmiare tempo e qualche brutta sorpresa.",
+         body=S('Cosa deve esserci per legge', """<p>Il Regolamento (UE) n. 1169/2011 elenca le informazioni obbligatorie sui prodotti confezionati. Le principali sono:</p><ul>
+<li><strong>Denominazione</strong> dell'alimento: dice cosa è davvero, al di là del nome di fantasia.</li>
+<li><strong>Elenco degli ingredienti</strong>, in ordine di peso decrescente: il primo è quello presente in quantità maggiore.</li>
+<li><strong>Allergeni</strong> evidenziati nell'elenco degli ingredienti, per esempio in grassetto.</li>
+<li><strong>Quantità di alcuni ingredienti</strong>, in percentuale, quando sono nel nome o nelle immagini (per esempio "biscotti al cioccolato").</li>
+<li><strong>Quantità netta</strong>, <strong>data di scadenza o termine minimo di conservazione</strong>, condizioni di conservazione e d'uso.</li>
+<li><strong>Nome e indirizzo</strong> del responsabile e, quando richiesto, il paese di origine.</li>
+<li><strong>Dichiarazione nutrizionale</strong> per 100 g o 100 ml: energia, grassi, grassi saturi, carboidrati, zuccheri, proteine, sale.</li></ul>""") +
+         S('In che ordine leggere', """<ol>
+<li><strong>Gli allergeni e le diciture che ti riguardano</strong> ("senza glutine", "senza lattosio", "può contenere tracce di").</li>
+<li><strong>I primi tre ingredienti</strong>: raccontano di cosa è fatto davvero il prodotto.</li>
+<li><strong>La tabella nutrizionale per 100 g</strong>: è l'unico modo per confrontare prodotti diversi, perché le porzioni cambiano da marca a marca.</li>
+<li><strong>La data</strong>: "da consumarsi entro" è una scadenza da rispettare; "da consumarsi preferibilmente entro" indica fino a quando il prodotto mantiene le sue qualità, ma spesso resta consumabile anche dopo, se ben conservato.</li></ol>""") +
+         S('Gli errori più comuni', """<ul>
+<li><strong>Fidarsi del fronte della confezione</strong>: immagini e slogan non sono l'elenco degli ingredienti.</li>
+<li><strong>Confrontare le porzioni invece dei 100 g</strong>.</li>
+<li><strong>Dare per scontato che la ricetta non cambi</strong>: anche un prodotto comprato da anni va ricontrollato ogni tanto.</li></ul>
+<p>Celì legge per te ingredienti, allergeni e tabella nutrizionale e ti dice <a href="/indice-affidabilita/">quanto puoi fidarti</a> del risultato. Per l'ultima parola, vale sempre l'etichetta che hai in mano.</p>""") + fonti('r1169', 'r1924')),
+    dict(slug='riconoscere-lattosio-ingredienti', data='2026-12-11',
+         title='Come riconoscere il lattosio nella lista degli ingredienti',
+         desc="I nomi con cui il lattosio compare in etichetta, il significato di \"senza lattosio\" e \"naturalmente privo\" e le differenze con l'allergia al latte.",
+         lead="Il lattosio non si trova solo nei latticini. Ecco come scovarlo nella lista degli ingredienti e come leggere le diciture.",
+         body=S('Dove si nasconde', """<p>Il lattosio è lo zucchero del latte, quindi è presente in tutti gli ingredienti che derivano dal latte. In etichetta il latte è un allergene e va sempre evidenziato, ma può comparire con molti nomi:</p><ul>
+<li>latte, latte in polvere, latte scremato, latticello;</li>
+<li>siero di latte e siero in polvere;</li>
+<li>panna, burro, yogurt, formaggi freschi;</li>
+<li>lattosio stesso, aggiunto per esempio in salumi, dolci, sughi pronti e prodotti da forno.</li></ul>
+<p>Attenzione a non confondere: <strong>lattato</strong> (per esempio lattato di calcio) e <strong>acido lattico</strong> nonostante il nome non contengono lattosio.</p>""") +
+         S('Le diciture in etichetta', """<ul>
+<li><strong>"Senza lattosio"</strong>: in Italia, secondo le indicazioni del Ministero della Salute, indica un prodotto con meno di 0,1 g di lattosio per 100 g o 100 ml.</li>
+<li><strong>"Naturalmente privo di lattosio"</strong>: un prodotto che per sua natura ne contiene pochissimo, come i formaggi a lunga stagionatura (Parmigiano Reggiano, Grana Padano).</li>
+<li><strong>"Può contenere tracce di latte"</strong>: per l'intolleranza le quantità da contaminazione sono di solito minime; per l'allergia al latte vanno prese sul serio.</li></ul>""") +
+         S('Intolleranza e allergia', """<p>Chi è intollerante reagisce allo zucchero del latte, in base alla quantità. Chi è allergico reagisce alle proteine del latte, anche in tracce: per questo un prodotto "senza lattosio" può non essere adatto a un allergico. In Celì sono due profili diversi, con regole diverse, come spiegato nella pagina sull'<a href="/intolleranza-lattosio/">intolleranza al lattosio</a>.</p>
+<div class="callout"><p>Questo articolo spiega come leggere le etichette e non sostituisce il parere del medico o del dietista.</p></div>""") + fonti('r1169', 'min')),
+    dict(slug='capire-se-prodotto-vegano', data='2026-12-11',
+         title='Come capire se un prodotto è vegano',
+         desc="Ingredienti di origine animale poco evidenti, additivi da controllare, dichiarazioni e certificazioni: come leggere un'etichetta da vegani.",
+         lead="Non basta che un prodotto non contenga carne o latte. Alcuni ingredienti di origine animale hanno nomi che non lo lasciano intuire.",
+         body=S('Cosa dice la legge', """<p>Nell'Unione Europea non esiste ancora una definizione di legge di "vegano" per l'etichettatura degli alimenti: il Regolamento (UE) n. 1169/2011 prevede che la Commissione possa adottarla, ma finora non l'ha fatto. Le diciture "vegano" o "100% vegetale" sono quindi dichiarazioni volontarie del produttore, che non devono essere ingannevoli. Alcuni marchi privati di certificazione applicano regole proprie e controlli.</p>""") +
+         S('Ingredienti di origine animale poco evidenti', """<ul>
+<li><strong>Gelatina</strong> (caramelle gommose, dolci, alcuni yogurt).</li>
+<li><strong>Carminio o cocciniglia</strong>, E120, un colorante rosso ottenuto da insetti.</li>
+<li><strong>Lanolina</strong>, da cui spesso si ricava la <strong>vitamina D3</strong>.</li>
+<li><strong>Caseina, siero, lattosio</strong>: derivati del latte.</li>
+<li><strong>Albumina, lisozima</strong>: derivati dell'uovo.</li>
+<li><strong>Gommalacca</strong>, E904, usata per lucidare confetti e frutta.</li></ul>""") +
+         S('Gli ingredienti ambigui', """<p>Alcuni ingredienti possono avere origine vegetale o animale, e l'etichetta spesso non lo dice: <strong>mono- e digliceridi degli acidi grassi</strong> (E471), <strong>aromi</strong>, alcuni <strong>emulsionanti</strong>. Senza una dichiarazione del produttore non si può sapere: in questi casi Celì segnala il prodotto come "probabile", non come vegano, e lo spiega nella pagina sull'<a href="/alimentazione-vegana/">alimentazione vegana</a>.</p>
+<p>Le tracce di latte o uova dovute alla contaminazione non rendono un prodotto non vegano per ingredienti, ma possono contare per chi ha anche un'allergia.</p>""") + fonti('r1169')),
+    dict(slug='zuccheri-carboidrati-differenza', data='2026-12-11',
+         title='Zuccheri e carboidrati: qual è la differenza?',
+         desc="Cosa indicano le due righe della tabella nutrizionale, perché \"di cui zuccheri\" è dentro i carboidrati e cosa significano le diciture sugli zuccheri.",
+         lead="Nella tabella nutrizionale \"carboidrati\" e \"di cui zuccheri\" stanno uno sotto l'altro per un motivo preciso. Ecco come leggerli.",
+         body=S('Le definizioni di legge', """<p>Il Regolamento (UE) n. 1169/2011 definisce in modo preciso le voci della tabella nutrizionale:</p><ul>
+<li><strong>Carboidrati</strong>: tutti i carboidrati metabolizzati dall'organismo, compresi i polioli. Comprendono amidi e zuccheri.</li>
+<li><strong>Zuccheri</strong> ("di cui zuccheri"): tutti i monosaccaridi e disaccaridi presenti, esclusi i polioli. Sono una parte dei carboidrati.</li></ul>
+<p>Gli zuccheri in tabella comprendono sia quelli aggiunti sia quelli naturalmente presenti, come il lattosio del latte o il fruttosio della frutta.</p>""") +
+         S('Le diciture sugli zuccheri', """<p>Il Regolamento (CE) n. 1924/2006 stabilisce quando si possono usare alcune frasi:</p><ul>
+<li><strong>"Senza zuccheri"</strong>: al massimo 0,5 g per 100 g o 100 ml.</li>
+<li><strong>"A basso contenuto di zuccheri"</strong>: al massimo 5 g per 100 g, o 2,5 g per 100 ml nelle bevande.</li>
+<li><strong>"Senza zuccheri aggiunti"</strong>: nessuno zucchero o alimento usato per il suo potere dolcificante è stato aggiunto; se ci sono zuccheri naturalmente presenti, l'etichetta deve segnalarlo.</li></ul>""") +
+         S('Come usarli', """<p>Per confrontare due prodotti guarda sempre i valori per 100 g. Se conti i carboidrati del pasto, il dato che ti serve è la riga dei carboidrati, non solo quella degli zuccheri. Celì mostra entrambi e con il <a href="/conteggio-carboidrati/">conta carboidrati</a> somma i valori dei prodotti che metti nel piatto.</p>
+<div class="callout"><p>Le decisioni sulla terapia, come le dosi di insulina, spettano a te e al diabetologo: Celì riporta i valori dell'etichetta e non calcola dosi.</p></div>""") + fonti('r1169', 'r1924')),
+    dict(slug='spesa-famiglia-esigenze-diverse', data='2026-12-11',
+         title='Come organizzare la spesa per una famiglia con esigenze alimentari diverse',
+         desc="Profili, lista condivisa, dispensa separata e qualche regola di casa: come fare una sola spesa quando in famiglia le esigenze sono tante.",
+         lead="Un celiaco, un intollerante al lattosio, un bambino piccolo e chi mangia di tutto: con un po' di metodo la spesa resta una sola.",
+         body=S('Parti dalle esigenze, non dai prodotti', """<p>Prima di scrivere la lista, metti nero su bianco cosa deve evitare ognuno: allergeni, glutine, lattosio, scelte vegane, attenzioni per i bambini. Quando un prodotto va bene per tutti, sceglilo come "base comune" e compra le alternative solo dove servono: meno doppioni, meno sprechi.</p>""") +
+         S('Una lista condivisa', """<ul>
+<li>Usa <strong>una sola lista</strong> che tutta la famiglia può aggiornare, così chi va al supermercato sa cosa manca.</li>
+<li>Segna accanto ai prodotti <strong>per chi sono</strong>, quando non vanno bene per tutti.</li>
+<li>Annota la <strong>marca esatta</strong> dei prodotti che avete già verificato: le alternative "simili" possono avere ingredienti diversi.</li></ul>""") +
+         S('In dispensa e in cucina', """<ul>
+<li>Riserva uno <strong>scaffale o un contenitore</strong> ai prodotti senza glutine o per allergici, per evitare scambi e contaminazioni.</li>
+<li>Tieni d'occhio le <strong>scadenze</strong>: i prodotti speciali costano di più e buttarli fa male due volte.</li>
+<li>Usa <strong>utensili e taglieri separati</strong> o ben lavati quando prepari piatti per chi ha la celiachia o un'allergia.</li></ul>""") +
+         S('Come aiuta Celì', """<p>In Celì crei un profilo per ogni componente della famiglia e ogni prodotto viene controllato per tutti in una volta. La lista della spesa condivisa, la dispensa con le scadenze e le ricette controllate per i vostri profili sono spiegate nella pagina <a href="/famiglia/">Famiglia</a>.</p>""")),
+]
+BLOG_PER_PAGINA.update({
+    'scanner-alimentare': ['scanner-alimentare-affidabile', 'leggere-etichette-alimentari'],
+    'intolleranza-lattosio': ['riconoscere-lattosio-ingredienti', 'puo-contenere-tracce'],
+    'alimentazione-vegana': ['capire-se-prodotto-vegano'],
+    'conteggio-carboidrati': ['zuccheri-carboidrati-differenza'],
+    'famiglia': ['spesa-famiglia-esigenze-diverse'],
+})
+
 for _a in ARTICOLI:
     PAGES['blog/' + _a['slug']] = dict(
         title=_a['title'] + ' – Celì', desc=_a['desc'], h1=_a['title'], lead=_a['lead'], crumb=_a['title'], parent=('blog', 'Blog'),
@@ -743,6 +840,59 @@ PAGES['blog'] = dict(
     lead='Etichette, allergeni, spesa di famiglia e privacy, spiegati con fonti verificabili.',
     body=''.join(f'<section><h2><a href="/blog/{a["slug"]}/" style="color:inherit;text-decoration:none">{E(a["title"])}</a></h2><p>{E(a["desc"])}</p><p class="meta">{_fmt(a["data"])} · Maria Luisa Mele</p><a class="more" href="/blog/{a["slug"]}/">Leggi</a></section>' for a in ARTICOLI),
 )
+
+# ---------------------------------------------------------------------------
+# Honeypot: /area-riservata/ (esca in robots.txt) e, con il guardiano attivo, i percorsi cercati dagli scanner
+MIELE_SVG = """<svg viewBox="0 0 240 240" width="220" height="220" role="img" aria-label="Un vasetto di miele con il mestolo">
+<defs><linearGradient id="vm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf4d"/><stop offset="1" stop-color="#e89a00"/></linearGradient>
+<linearGradient id="vv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c8762a"/><stop offset=".5" stop-color="#e3a052"/><stop offset="1" stop-color="#b8661f"/></linearGradient></defs>
+<ellipse cx="120" cy="214" rx="78" ry="10" fill="#000" opacity=".08"/>
+<path d="M52 92c0-10 8-16 18-16h100c10 0 18 6 18 16 18 18 26 40 26 64 0 34-28 58-94 58S26 190 26 156c0-24 8-46 26-64z" fill="url(#vv)"/>
+<path d="M36 140c22 10 52 14 84 14s62-4 84-14c2 6 2 10 2 16 0 30-26 50-86 50S34 186 34 156c0-6 0-10 2-16z" fill="url(#vm)"/>
+<rect x="58" y="62" width="124" height="24" rx="12" fill="#8a4a12"/>
+<path d="M60 86c4 14 10 22 16 22s8-8 10-14c2 10 6 18 12 18s8-10 10-16c4 12 8 20 14 20s9-9 11-16c3 8 7 13 12 13 6 0 10-12 13-27z" fill="#ffc533"/>
+<rect x="150" y="18" width="10" height="70" rx="5" transform="rotate(18 155 53)" fill="#a8641f"/>
+<g transform="rotate(18 155 53)"><rect x="140" y="80" width="30" height="22" rx="6" fill="#a8641f"/><path d="M140 86h30M140 94h30" stroke="#7a4512" stroke-width="3"/></g>
+<path d="M120 112c-14 0-24 9-24 20s10 20 24 20 24-9 24-20-10-20-24-20z" fill="#fff6dd" opacity=".9"/>
+<text x="120" y="138" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="15" fill="#8a4a12">MIELE</text>
+<circle cx="196" cy="54" r="7" fill="#ffd23f"/><path d="M190 52h12M190 57h12" stroke="#2a2a2a" stroke-width="2.5"/><ellipse cx="193" cy="46" rx="5" ry="4" fill="#dff3ff" opacity=".9"/><ellipse cx="200" cy="46" rx="5" ry="4" fill="#dff3ff" opacity=".9"/>
+</svg>"""
+
+
+def honeypot_page():
+    return f'''<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bravo, hai trovato l'honeypot – Celì</title>
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/css/sito.css?v=3">
+<style>
+.miele{{min-height:calc(100vh - 64px);display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#fff7df 0%,#fff 60%);padding:40px 20px}}
+.miele main{{max-width:620px;text-align:center}}
+.miele h1{{font-size:clamp(34px,6vw,54px);margin:10px 0 14px}}
+.miele p{{font-size:19px;color:var(--mut);margin:0 0 14px}}
+.miele .ironia{{font-size:21px;color:var(--ink);font-weight:600}}
+.miele svg{{filter:drop-shadow(0 18px 30px rgba(232,154,0,.25))}}
+@media (prefers-reduced-motion:no-preference){{.miele svg{{animation:dondola 3.5s ease-in-out infinite;transform-origin:50% 90%}}}}
+@keyframes dondola{{0%,100%{{transform:rotate(-3deg)}}50%{{transform:rotate(3deg)}}}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/"><img src="/img/icon.png" alt="" width="36" height="36">Celì</a><nav aria-label="Menu principale"><a class="btn" href="/">Torna al sito</a></nav></div></header>
+<div class="miele"><main>
+{MIELE_SVG}
+<h1>Bravo, hai trovato l'honeypot! 🍯</h1>
+<p class="ironia">Qui non c'è nessuna area riservata: solo un vasetto di miele, che almeno è naturalmente senza glutine.</p>
+<p>Questa pagina esiste apposta per chi bussa alle porte che non dovrebbe. Se sei arrivato qui per curiosità, nessun problema: torna pure al sito. Se stavi cercando punti deboli, sappi che l'unica cosa che troverai è dolcezza. E un registro.</p>
+<p style="font-size:15px">Le visite a questa pagina possono essere registrate per proteggere il sito, come spiegato nell'<a href="/privacy.html#sicurezza-sito">informativa privacy</a>. Hai trovato un problema vero? Segnalalo come spiegato in <a href="/sicurezza-privacy/#vulnerabilita">sicurezza e privacy</a>.</p>
+<p><a class="btn" href="/">Torna su celiapp.it</a></p>
+</main></div>
+</body>
+</html>
+'''
 
 def build():
     sito = f'<p>Il mio sito personale: <a href="{SITO_FONDATRICE}" target="_blank" rel="noopener">{SITO_FONDATRICE.replace("https://", "")}</a>.</p>' if SITO_FONDATRICE else ''
@@ -765,6 +915,9 @@ def build():
                  + '</div>\n    <p style="margin-top:18px"><a class="more" href="/blog/">Tutti gli articoli</a></p>\n  </div>\n</section>\n<!-- /celi:blog -->')
     t = re.sub(r'<!-- celi:blog -->.*?<!-- /celi:blog -->', lambda m: blog_home, t, flags=re.S)
     t = re.sub(r'<!-- celi:caffe -->.*?<!-- /celi:caffe -->', lambda m: caffe_section(), t, flags=re.S)
+    ts = (f'<!-- celi:turnstile --><div class="cf-turnstile" data-sitekey="{E(TURNSTILE_SITEKEY)}" data-language="it" data-theme="light" style="grid-column:1/-1"></div>'
+          f'<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><!-- /celi:turnstile -->') if TURNSTILE_SITEKEY else '<!-- celi:turnstile --><!-- /celi:turnstile -->'
+    t = re.sub(r'<!-- celi:turnstile -->.*?<!-- /celi:turnstile -->', lambda m: ts, t, flags=re.S)
     open(hp, 'w', encoding='utf-8').write(t)
     # security.txt (RFC 9116): scade dopo un anno, rigenerato a ogni esecuzione
     os.makedirs(f'{OUT}/.well-known', exist_ok=True)
@@ -772,6 +925,8 @@ def build():
     open(f'{OUT}/.well-known/security.txt', 'w', encoding='utf-8').write(
         f'Contact: mailto:supporto@celiapp.it\nExpires: {scad}T00:00:00.000Z\nPreferred-Languages: it, en\n'
         f'Canonical: {SITE}/.well-known/security.txt\nPolicy: {SITE}/sicurezza-privacy/#vulnerabilita\n')
+    os.makedirs(f'{OUT}/area-riservata', exist_ok=True)
+    open(f'{OUT}/area-riservata/index.html', 'w', encoding='utf-8').write(honeypot_page())
     # pagina 404
     p404 = page('404', 'Pagina non trovata – Celì', 'La pagina che cerchi non esiste o è stata spostata.', 'Pagina non trovata',
                 'La pagina che cerchi non esiste o è stata spostata. Prova dalla <a href="/">homepage</a>, dalle <a href="/faq/">domande frequenti</a> o dal <a href="/blog/">blog</a>.',

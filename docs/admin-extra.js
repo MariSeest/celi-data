@@ -617,3 +617,215 @@ T.mail = async (el) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 };
+
+// ---------------------------------------------------------------------------------------------
+// Sicurezza del sito: scansioni rilevate dal guardiano (Cloudflare Worker) e blocchi degli IP
+// ---------------------------------------------------------------------------------------------
+const secApi = async (azione, { metodo = 'GET', corpo, query = '' } = {}) => {   // chiamate al guardiano
+  const { data } = await sb.auth.getSession();
+  const r = await fetch(`/__celi/sicurezza/${azione}${query}`, {
+    method: metodo, headers: { authorization: 'Bearer ' + (data.session?.access_token || ''), ...(corpo ? { 'content-type': 'application/json' } : {}) },
+    body: corpo ? JSON.stringify(corpo) : undefined,
+  });
+  if (r.status === 404 && !(r.headers.get('content-type') || '').includes('json')) throw new Error('assente');
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'errore ' + r.status);
+  return j;
+};
+const secPill = (s) => !s ? '<span class="pill">libero</span>'
+  : s.tipo === 'malevolo' ? '<span class="pill" style="background:#d7263d;color:#fff">malevolo · bloccato</span>'
+  : s.tipo === 'consentito' ? '<span class="pill ok">consentito sempre</span>'
+  : s.fino > Date.now() ? `<span class="pill warn">bloccato fino alle ${new Date(s.fino).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}</span>` : '<span class="pill">libero</span>';
+const quando = (ts) => ts ? new Date(ts).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—';
+
+T.sec = async (el, giorni = 7) => {
+  loading(el);
+  let d;
+  try { d = await secApi('elenco', { query: `?giorni=${giorni}` }); }
+  catch (e) {
+    el.innerHTML = e.message === 'assente'
+      ? `<div class="card"><h2>Sicurezza del sito</h2><p>Il guardiano del sito non è ancora attivo. Funziona quando celiapp.it passa da Cloudflare e il worker <b>celi-guardiano</b> è pubblicato: segui le istruzioni in <code>celi-data/cloudflare/LEGGIMI.md</code>.</p></div>`
+      : `<div class="card"><h2>Sicurezza del sito</h2><p class="mut">Non riesco a leggere i dati: ${esc(e.message)}</p></div>`;
+    return;
+  }
+  const ips = d.ips || [];
+  const bloccati = ips.filter((x) => x.stato && (x.stato.tipo === 'malevolo' || (x.stato.tipo === 'blocco' && x.stato.fino > Date.now())));
+  const malevoli = ips.filter((x) => x.stato?.tipo === 'malevolo');
+  el.innerHTML = `<div class="card"><h2>Sicurezza del sito</h2>
+      <p class="mut">Il guardiano blocca per 5 minuti chi fa scansioni insistenti (percorsi da attacco come <code>/.env</code> o <code>/wp-login.php</code>, strumenti di scansione, raffiche di richieste, molte pagine inesistenti) e gli mostra la pagina "Attività sospetta". Gli IP che segni come <b>malevoli</b> restano bloccati finché non li sblocchi. Gli eventi si cancellano da soli dopo 30 giorni.</p>
+      <div class="row" style="flex-wrap:wrap;gap:10px;margin:10px 0">
+        <span class="pill">Ultime 24 ore: <b>${d.oggi?.n || 0}</b> eventi da <b>${d.oggi?.ip || 0}</b> IP</span>
+        <span class="pill warn">Bloccati ora: <b>${bloccati.length}</b></span>
+        <span class="pill" style="background:#d7263d;color:#fff">Malevoli: <b>${malevoli.length}</b></span>
+      </div>
+      <p>Il tuo IP adesso: <code>${esc(d.tuo_ip)}</code> <button class="grey" data-sa="consenti" data-ip="${esc(d.tuo_ip)}">Consenti sempre il mio IP</button></p>
+      <div class="row" style="flex-wrap:wrap;gap:8px"><input id="sec-ip" placeholder="IP da bloccare o sbloccare" style="max-width:260px">
+        <button class="red" id="sec-mal">Segna malevolo</button><button class="grey" id="sec-blk">Blocca 1 ora</button><button class="green" id="sec-sbl">Sblocca</button>
+        <select id="sec-gg" style="width:auto;margin-left:auto">${[1, 7, 30].map((g) => `<option value="${g}"${g === giorni ? ' selected' : ''}>ultimi ${g === 1 ? '1 giorno' : g + ' giorni'}</option>`).join('')}</select></div></div>
+    <div class="card" id="sec-tg"><h2>Avvisi su Telegram</h2><p class="mut">Controllo il collegamento…</p></div>
+    <div class="card"><h2>IP con attività sospetta (${ips.length})</h2>
+      ${ips.length ? `<table><tr><th>IP</th><th>Da dove</th><th>Eventi</th><th>Motivi</th><th>Ultimo</th><th>Stato</th><th></th></tr>
+      ${ips.map((x) => `<tr><td style="white-space:nowrap"><code>${esc(x.ip)}</code></td><td>${esc(x.paese || '')}<div class="mut">${esc(x.asn || '')}</div></td><td>${x.eventi || 0}${x.blocchi ? `<div class="mut">${x.blocchi} blocchi</div>` : ''}</td>
+        <td class="mut" style="max-width:260px">${esc((x.motivi || '').split(',').filter((m) => !m.startsWith('pannello')).join(', '))}</td><td>${quando(x.ultimo)}</td><td>${secPill(x.stato)}</td>
+        <td style="white-space:nowrap"><button class="grey" data-sd="${esc(x.ip)}">Dettagli</button>
+          ${x.stato ? `<button class="green" data-sa="sblocca" data-ip="${esc(x.ip)}">${x.stato.tipo === 'consentito' ? 'Togli' : 'Sblocca'}</button>` : ''}
+          ${x.stato?.tipo !== 'malevolo' ? `<button class="red" data-sa="malevolo" data-ip="${esc(x.ip)}">Malevolo</button>` : ''}
+          ${!x.stato ? `<button class="grey" data-sa="consenti" data-ip="${esc(x.ip)}">Consenti</button>` : ''}</td></tr>
+        <tr class="hide" id="sd-${esc(x.ip).replace(/[^0-9a-z]/gi, '_')}"><td colspan="7"></td></tr>`).join('')}</table>`
+      : '<p class="mut">Nessuna attività sospetta nel periodo scelto. 🎉</p>'}</div>`;
+  const agisci = async (azione, ip, extra = {}) => {
+    if (!ip) return toast('Scrivi un IP');
+    const testi = { malevolo: `Segnare ${ip} come malevolo? Resterà bloccato finché non lo sblocchi.`, sblocca: `Sbloccare ${ip}?`, consenti: `Consentire sempre ${ip}? Non verrà mai bloccato, neanche se fa scansioni.`, blocca: `Bloccare ${ip} per 1 ora?` };
+    if (!confirm(testi[azione])) return;
+    try { await secApi(azione, { metodo: 'POST', corpo: { ip, ...extra } }); toast('Fatto ✓'); T.sec(el, giorni); } catch (e) { toast(e.message); }
+  };
+  // Telegram: stato del collegamento, pulsanti collega e prova
+  secApi('telegram').then((tgs) => {
+    $('sec-tg').innerHTML = `<h2>Avvisi su Telegram</h2>
+      <p>${tgs.configurato ? (tgs.webhook ? '🟢 Collegato: ricevi avvisi in tempo reale, il riepilogo del mattino e puoi sbloccare o bloccare dai pulsanti dei messaggi.' : '🟠 Bot configurato ma non ancora collegato: premi "Collega Telegram".') : '⚪ Non configurato: servono i segreti <code>TELEGRAM_TOKEN</code> e <code>TELEGRAM_CHAT</code> del worker.'}</p>
+      ${tgs.errore ? `<p class="mut">Ultimo errore di Telegram: ${esc(tgs.errore)}</p>` : ''}
+      <div class="row" style="gap:8px">${tgs.configurato ? '<button id="tg-col">Collega Telegram</button><button class="grey" id="tg-prova">Messaggio di prova</button>' : ''}</div>`;
+    const c = $('tg-col'), pr = $('tg-prova');
+    if (c) c.onclick = async () => { try { const r = await secApi('telegram-collega', { metodo: 'POST', corpo: {} }); toast(r.ok ? 'Telegram collegato ✓' : 'Non riuscito: ' + (r.dettaglio || '')); T.sec(el, giorni); } catch (e) { toast(e.message); } };
+    if (pr) pr.onclick = async () => { try { const r = await secApi('telegram-prova', { metodo: 'POST', corpo: {} }); toast(r.ok ? 'Inviato ✓' : 'Non inviato'); } catch (e) { toast(e.message); } };
+  }).catch(() => { $('sec-tg').innerHTML = '<h2>Avvisi su Telegram</h2><p class="mut">Stato non disponibile.</p>'; });
+  $('sec-mal').onclick = () => agisci('malevolo', $('sec-ip').value.trim(), { nota: 'segnato a mano' });
+  $('sec-blk').onclick = () => agisci('blocca', $('sec-ip').value.trim(), { minuti: 60 });
+  $('sec-sbl').onclick = () => agisci('sblocca', $('sec-ip').value.trim());
+  $('sec-gg').onchange = () => T.sec(el, Number($('sec-gg').value));
+  el.onclick = async (e) => {
+    const a = e.target.closest('button[data-sa]');
+    if (a) return agisci(a.dataset.sa, a.dataset.ip, a.dataset.sa === 'malevolo' ? { nota: 'scansione malevola' } : {});
+    const b = e.target.closest('button[data-sd]'); if (!b) return;
+    const riga = $('sd-' + b.dataset.sd.replace(/[^0-9a-z]/gi, '_'));
+    if (!riga.classList.contains('hide')) { riga.classList.add('hide'); return; }
+    riga.classList.remove('hide'); riga.firstElementChild.innerHTML = '<span class="mut">Carico…</span>';
+    try {
+      const det = await secApi('dettaglio', { query: '?ip=' + encodeURIComponent(b.dataset.sd) });
+      riga.firstElementChild.innerHTML = `<table style="font-size:13px"><tr><th>Quando</th><th>Motivo</th><th>Richiesta</th><th>Browser / strumento</th></tr>${det.eventi.map((v) => `<tr><td>${quando(v.ts)}</td><td>${esc(v.motivo)}</td><td><code>${esc(v.metodo)} ${esc(v.percorso)}</code></td><td class="mut" style="max-width:320px;word-break:break-all">${esc(v.ua)}</td></tr>`).join('')}</table>`;
+    } catch (err) { riga.firstElementChild.innerHTML = `<span class="mut">${esc(err.message)}</span>`; }
+  };
+};
+
+// ---------------------------------------------------------------------------------------------
+// Conformità: documenti (archivio privato "documenti") e registri ISO 27001 / NIS2
+// ---------------------------------------------------------------------------------------------
+const gg = (d) => (d ? new Date(d).toLocaleDateString('it-IT') : '—');
+const scaduto = (d, giorni = 0) => d && new Date(d) <= new Date(Date.now() + giorni * 864e5);
+
+T.doc = async (el) => {
+  loading(el);
+  const { data: docs, error } = await sb.from('isms_documenti').select('*').order('codice');
+  if (error) { el.innerHTML = `<div class="card"><h2>Documenti</h2><p class="mut">Manca la tabella: esegui <code>supabase/conformita.sql</code> nel SQL Editor. (${esc(error.message)})</p></div>`; return; }
+  const gruppi = [['GDPR', 'Privacy (GDPR)'], ['ISO', 'Sistema di gestione ISO/IEC 27001'], ['NIS2', 'NIS2 (D.Lgs. 138/2024)'], ['', 'Altri documenti']];
+  const di = (c) => gruppi.find(([k]) => k && c.startsWith(k + '-'))?.[0] || '';
+  const mancano = docs.filter((d) => !d.caricato_il).length;
+  el.innerHTML = `<div class="card"><h2>Documenti</h2>
+      <p class="mut">Archivio privato: solo tu, con la verifica in due passaggi. ${docs.length} documenti, ${mancano ? `<b>${mancano} da caricare</b>` : 'tutti caricati ✓'}. I PDF si chiamano con il loro codice (per esempio <code>ISO-05.pdf</code>): puoi caricarli tutti insieme.</p>
+      <div class="row" style="flex-wrap:wrap;gap:8px"><label class="pill" style="cursor:pointer">📤 Carica PDF (anche più di uno)<input type="file" id="doc-up" accept="application/pdf" multiple style="display:none"></label>
+        <button class="grey" id="doc-new">Nuovo documento</button></div><p id="doc-msg" class="mut"></p></div>
+    ${gruppi.map(([k, nome]) => { const l = docs.filter((d) => di(d.codice) === k); return l.length ? `<div class="card"><h2>${nome}</h2><table><tr><th>Codice</th><th>Titolo</th><th>Versione</th><th>Riesame</th><th></th></tr>
+      ${l.map((d) => `<tr><td><b>${esc(d.codice)}</b></td><td>${esc(d.titolo)}<div class="mut">${esc(d.norma || '')}</div></td><td>${esc(d.versione)}<div class="mut">${gg(d.approvato)}</div></td>
+        <td>${scaduto(d.prossimo_riesame) ? `<span class="pill" style="background:#d7263d;color:#fff">${gg(d.prossimo_riesame)}</span>` : scaduto(d.prossimo_riesame, 30) ? `<span class="pill warn">${gg(d.prossimo_riesame)}</span>` : gg(d.prossimo_riesame)}</td>
+        <td style="white-space:nowrap">${d.caricato_il ? `<button data-apri="${esc(d.codice)}">Apri</button>` : '<span class="pill warn">da caricare</span>'}
+          <label class="pill" style="cursor:pointer">${d.caricato_il ? 'Sostituisci' : 'Carica'}<input type="file" accept="application/pdf" data-uno="${esc(d.codice)}" style="display:none"></label>
+          <button class="grey" data-riesame="${esc(d.codice)}">Riesaminato</button></td></tr>`).join('')}</table></div>` : ''; }).join('')}`;
+  const carica = async (codice, file) => {
+    if (file.type !== 'application/pdf') throw new Error(`${file.name}: non è un PDF`);
+    if (file.size > 10 * 1048576) throw new Error(`${file.name}: oltre 10 MB`);
+    const { error: e1 } = await sb.storage.from('documenti').upload(`${codice}.pdf`, file, { upsert: true, contentType: 'application/pdf' });
+    if (e1) throw new Error(`${file.name}: ${e1.message}`);
+    const { error: e2 } = await sb.from('isms_documenti').update({ caricato_il: new Date().toISOString(), file: `${codice}.pdf` }).eq('codice', codice);
+    if (e2) throw new Error(e2.message);
+  };
+  $('doc-up').onchange = async (e) => {
+    const files = [...e.target.files]; let ok = 0; const err = [];
+    for (const f of files) {
+      const codice = f.name.replace(/\.pdf$/i, '').toUpperCase();
+      if (!docs.some((d) => d.codice === codice)) { err.push(`${f.name}: nessun documento con codice ${codice}`); continue; }
+      $('doc-msg').textContent = `Carico ${f.name}…`;
+      try { await carica(codice, f); ok++; } catch (x) { err.push(x.message); }
+    }
+    toast(`Caricati ${ok} di ${files.length}`); if (err.length) alert(err.join('\n'));
+    T.doc(el);
+  };
+  $('doc-new').onclick = async () => {
+    const codice = (prompt('Codice del documento (es. AUD-2027, VERB-RIESAME-2027):') || '').trim().toUpperCase();
+    if (!/^[A-Z0-9-]{2,30}$/.test(codice)) return codice && toast('Codice non valido: lettere, numeri e trattini');
+    const titolo = (prompt('Titolo:') || '').trim(); if (!titolo) return;
+    const oggi = new Date(), anno = new Date(Date.now() + 365 * 864e5);
+    const { error: e } = await sb.from('isms_documenti').insert({ codice, titolo, versione: '1.0', approvato: oggi.toISOString().slice(0, 10), prossimo_riesame: anno.toISOString().slice(0, 10) });
+    if (e) return toast(e.message);
+    T.doc(el);
+  };
+  el.onchange = async (e) => {
+    const inp = e.target.closest('input[data-uno]'); if (!inp || !inp.files[0]) return;
+    try { await carica(inp.dataset.uno, inp.files[0]); toast('Caricato ✓'); T.doc(el); } catch (x) { toast(x.message); }
+  };
+  el.onclick = async (e) => {
+    const a = e.target.closest('button[data-apri]');
+    if (a) {
+      const w = window.open('about:blank', '_blank');
+      const { data, error: er } = await sb.storage.from('documenti').createSignedUrl(`${a.dataset.apri}.pdf`, 300);
+      if (er) { if (w) w.close(); return toast(er.message); }
+      if (w) { w.opener = null; w.location = data.signedUrl; } else location.href = data.signedUrl;
+      return;
+    }
+    const r = e.target.closest('button[data-riesame]'); if (!r) return;
+    const d = docs.find((x) => x.codice === r.dataset.riesame);
+    const v = prompt(`Nuova versione di ${d.codice} dopo il riesame (lascia uguale se non è cambiato):`, d.versione); if (v === null) return;
+    const anno = new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 10);
+    const { error: er } = await sb.from('isms_documenti').update({ versione: v.trim().slice(0, 10) || d.versione, approvato: new Date().toISOString().slice(0, 10), prossimo_riesame: anno }).eq('codice', d.codice);
+    if (er) return toast(er.message);
+    await sb.from('admin_log').insert({ action: 'documento_riesaminato', details: { codice: d.codice, versione: v } }).then(() => {}, () => {});
+    toast('Riesame registrato ✓'); T.doc(el);
+  };
+};
+
+const TIPI_ISMS = { rischio: 'Rischi', incidente: 'Incidenti e violazioni', non_conformita: 'Non conformità e azioni correttive', audit: 'Audit', riesame: 'Riesami della direzione', accessi: 'Riesame degli accessi', fornitori: 'Fornitori', formazione: 'Formazione', attivita: 'Attività pianificate' };
+const STATI_ISMS = { aperto: 'Aperto', in_corso: 'In corso', chiuso: 'Chiuso' };
+T.isms = async (el, filtro = 'tutti', anche = false) => {
+  loading(el);
+  let q = sb.from('isms_registro').select('*').order('scadenza', { ascending: true, nullsFirst: false }).limit(500);
+  if (filtro !== 'tutti') q = q.eq('tipo', filtro);
+  if (!anche) q = q.neq('stato', 'chiuso');
+  const { data: voci, error } = await q;
+  if (error) { el.innerHTML = `<div class="card"><h2>ISO 27001 e NIS2</h2><p class="mut">Manca la tabella: esegui <code>supabase/conformita.sql</code>. (${esc(error.message)})</p></div>`; return; }
+  const inRitardo = voci.filter((v) => v.stato !== 'chiuso' && scaduto(v.scadenza)).length;
+  el.innerHTML = `<div class="card"><h2>ISO/IEC 27001 e NIS2</h2>
+      <p class="mut">Registri del sistema di gestione: rischi, incidenti e violazioni, non conformità, audit, riesami, accessi, fornitori, formazione e attività. Sono le registrazioni che un auditor chiede di vedere. I documenti sono nella sezione <a href="#" data-go="doc">Documenti</a>. NIS2: oggi Celì non è soggetta al D.Lgs. 138/2024 (NIS2-01) e applica le misure in modo volontario.</p>
+      <div class="row" style="flex-wrap:wrap;gap:8px;margin:8px 0">${inRitardo ? `<span class="pill" style="background:#d7263d;color:#fff">In ritardo: ${inRitardo}</span>` : '<span class="pill ok">Nessuna scadenza superata</span>'}
+        <select id="is-f" style="width:auto"><option value="tutti">Tutti i registri</option>${Object.entries(TIPI_ISMS).map(([k, v]) => `<option value="${k}"${k === filtro ? ' selected' : ''}>${v}</option>`).join('')}</select>
+        <label class="row" style="gap:6px"><input type="checkbox" id="is-c" style="width:auto"${anche ? ' checked' : ''}> mostra anche i chiusi</label>
+        <button class="grey" id="is-csv">Esporta CSV per l'auditor</button></div></div>
+    <div class="card"><h2>Nuova registrazione</h2>
+      <div class="row" style="flex-wrap:wrap;gap:8px"><select id="is-t" style="width:auto">${Object.entries(TIPI_ISMS).map(([k, v]) => `<option value="${k}"${k === filtro ? ' selected' : ''}>${v}</option>`).join('')}</select>
+        <input id="is-ti" maxlength="200" placeholder="Titolo" style="flex:1;min-width:220px"><input id="is-l" maxlength="40" placeholder="Livello / gravità" style="max-width:160px"><input id="is-s" type="date" style="max-width:170px" title="Scadenza"></div>
+      <p><textarea id="is-d" maxlength="4000" placeholder="Descrizione: cosa, perché, azioni, evidenze" style="min-height:80px"></textarea></p><button id="is-add">Aggiungi</button></div>
+    <div class="card"><h2>${filtro === 'tutti' ? 'Registrazioni' : TIPI_ISMS[filtro]} (${voci.length})</h2>
+      ${voci.length ? `<table><tr><th>Registro</th><th>Titolo</th><th>Livello</th><th>Scadenza</th><th>Stato</th></tr>${voci.map((v) => `<tr><td class="mut">${TIPI_ISMS[v.tipo]}</td>
+        <td><b>${esc(v.titolo)}</b>${v.descrizione ? `<div class="mut" style="white-space:pre-wrap">${esc(v.descrizione)}</div>` : ''}<div class="mut">registrato il ${gg(v.created_at)}${v.chiuso_il ? ' · chiuso il ' + gg(v.chiuso_il) : ''}</div></td>
+        <td>${esc(v.livello || '')}</td><td>${v.stato !== 'chiuso' && scaduto(v.scadenza) ? `<span class="pill" style="background:#d7263d;color:#fff">${gg(v.scadenza)}</span>` : gg(v.scadenza)}</td>
+        <td><select data-stato="${v.id}" style="width:auto">${Object.entries(STATI_ISMS).map(([k, s]) => `<option value="${k}"${k === v.stato ? ' selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</table>` : '<p class="mut">Niente da mostrare.</p>'}</div>`;
+  $('is-f').onchange = () => T.isms(el, $('is-f').value, $('is-c').checked);
+  $('is-c').onchange = () => T.isms(el, $('is-f').value, $('is-c').checked);
+  $('is-add').onclick = async () => {
+    const r = { tipo: $('is-t').value, titolo: $('is-ti').value.trim(), descrizione: $('is-d').value.trim() || null, livello: $('is-l').value.trim() || null, scadenza: $('is-s').value || null };
+    if (r.titolo.length < 3) return toast('Scrivi un titolo');
+    const { error: e } = await sb.from('isms_registro').insert(r); if (e) return toast(e.message);
+    toast('Registrato ✓'); T.isms(el, filtro, anche);
+  };
+  $('is-csv').onclick = async () => {
+    const { data: tutte } = await sb.from('isms_registro').select('*').order('created_at');
+    const cel = (x) => `"${String(x ?? '').replace(/"/g, '""')}"`;
+    const csv = ['registro;titolo;descrizione;livello;stato;scadenza;registrato;chiuso'].concat((tutte || []).map((v) => [TIPI_ISMS[v.tipo], v.titolo, v.descrizione, v.livello, STATI_ISMS[v.stato], v.scadenza, v.created_at?.slice(0, 10), v.chiuso_il].map(cel).join(';'))).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })); a.download = `registri-sgsi-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+    await sb.from('admin_log').insert({ action: 'export_registri_sgsi', details: { righe: (tutte || []).length } }).then(() => {}, () => {});
+  };
+  el.onchange = async (e) => {
+    const s = e.target.closest('select[data-stato]'); if (!s) return;
+    const { error: er } = await sb.from('isms_registro').update({ stato: s.value, chiuso_il: s.value === 'chiuso' ? new Date().toISOString().slice(0, 10) : null }).eq('id', s.dataset.stato);
+    toast(er ? er.message : 'Aggiornato ✓');
+  };
+  el.onclick = (e) => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); document.querySelector(`#tabs button[data-t="${g.dataset.go}"]`).click(); } };
+};

@@ -34,6 +34,9 @@ def policy(nome, html):
     img = ["'self'", 'data:', 'blob:', 'https://celiapp.it', SUPA]
     if nome == 'admin.html':
         connect += ['wss://phwongvzznvsykgkfqym.supabase.co', 'https://world.openfoodfacts.org']
+    turnstile = 'challenges.cloudflare.com' in html
+    if turnstile:   # antibot Cloudflare Turnstile nel modulo tester
+        script.append('https://challenges.cloudflare.com'); connect.append('https://challenges.cloudflare.com')
     regole = [
         "default-src 'self'",
         'script-src ' + ' '.join(dict.fromkeys(script)),
@@ -41,7 +44,7 @@ def policy(nome, html):
         'img-src ' + ' '.join(img),
         "font-src 'self'",
         'connect-src ' + ' '.join(connect),
-        "frame-src 'self'" if nome == 'admin.html' else "frame-src 'none'",
+        "frame-src 'self'" if nome == 'admin.html' else ("frame-src https://challenges.cloudflare.com" if turnstile else "frame-src 'none'"),
         "worker-src 'self'", "manifest-src 'self'",
         "object-src 'none'", "base-uri 'none'", "form-action 'self'",
         'upgrade-insecure-requests',

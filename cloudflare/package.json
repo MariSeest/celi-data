@@ -1,0 +1,1 @@
+{ "name": "celi-guardiano", "private": true, "devDependencies": { "wrangler": "^4" } }

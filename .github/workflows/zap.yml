@@ -1,0 +1,47 @@
+# Scansione settimanale di celiapp.it con OWASP ZAP in modalità "baseline": esplora il sito e analizza le risposte
+# senza attaccarlo. Riassunto su Telegram, rapporto completo negli Artifacts (28 giorni).
+# Segreti: TELEGRAM_TOKEN, TELEGRAM_CHAT, SCAN_KEY (facoltativo: con il guardiano attivo evita che ZAP venga bloccato).
+name: Scansione ZAP
+on:
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  zap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Scansione baseline
+        continue-on-error: true
+        env:
+          SCAN_KEY: ${{ secrets.SCAN_KEY }}
+        run: |
+          mkdir -p zap && chmod 777 zap
+          HDR=""
+          if [ -n "$SCAN_KEY" ]; then
+            HDR="-config replacer.full_list(0).description=celi -config replacer.full_list(0).enabled=true -config replacer.full_list(0).matchtype=REQ_HEADER -config replacer.full_list(0).matchstr=X-Celi-Scan -config replacer.full_list(0).regex=false -config replacer.full_list(0).replacement=$SCAN_KEY"
+          fi
+          docker run --rm -v "$PWD/zap:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t https://celiapp.it -m 3 -I -J zap.json -r zap.html ${HDR:+-z "$HDR"}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: rapporto-zap-${{ github.run_number }}
+          path: zap/zap.html
+          retention-days: 28
+          if-no-files-found: ignore
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        if: always()
+        with:
+          python-version: '3.12'
+      - name: Riassunto su Telegram
+        if: always()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
+        run: pip install requests && python scripts/zap_telegram.py zap/zap.json
