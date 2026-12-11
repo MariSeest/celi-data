@@ -11,12 +11,12 @@ routes = [
 
 [[kv_namespaces]]
 binding = "BLOCCHI"
-id = "INSERISCI_ID_KV"
+id = "15ee0f366f6642e0a51b7ba10bc44670"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "celi-sicurezza"
-database_id = "INSERISCI_ID_D1"
+database_id = "3dbfb74d-a907-4dc5-8240-e3f0716f609c"
 
 # Orari in UTC: pulizia notturna alle 3:17, riepilogo su Telegram alle 6:30 (7:30 in Italia, 8:30 con l'ora legale)
 [triggers]
