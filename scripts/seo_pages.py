@@ -102,7 +102,7 @@ def main():
     base = ['', 'scanner-alimentare/', 'indice-affidabilita/', 'celiachia/', 'intolleranza-lattosio/', 'allergie-alimentari/',
             'alimentazione-vegana/', 'conteggio-carboidrati/', 'famiglia/', 'richiami-alimentari/', 'sicurezza-privacy/',
             'faq/', 'chi-sono/', 'locali/', 'blog/', 'blog/scanner-alimentare-affidabile/', 'blog/puo-contenere-tracce/',
-            'blog/app-alimentari-privacy/', 'privacy.html', 'termini.html']
+            'blog/app-alimentari-privacy/', 'collaborazioni/', 'privacy.html', 'termini.html']
     sm = ''.join(f'<url><loc>{SITE}/{u}</loc><lastmod>{oggi}</lastmod></url>' for u in base + urls)
     open(f'{OUT}/sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
     # Le pagine operative hanno <meta name="robots" content="noindex">: non le elenco qui, per non pubblicizzarne gli indirizzi

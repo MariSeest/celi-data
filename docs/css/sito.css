@@ -171,3 +171,4 @@ img{max-width:100%;height:auto}
 .who.infog{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .infob{background:var(--card);border-radius:18px;padding:18px}
 .infob h3{font-size:17px;margin:8px 0 6px}.infob p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.45}
+.who .infob a{display:inline;padding:0;background:none;border:0;color:var(--red)}

@@ -13,7 +13,8 @@ OGGI = datetime.date.today().isoformat()
 E = html.escape
 LINKEDIN = 'https://www.linkedin.com/company/cel%C3%ACapp-it'          # es. 'https://www.linkedin.com/company/celiapp-it/' : compare nel menu e nel piè di pagina quando è compilato
 LINKEDIN_PERSONALE = 'https://www.linkedin.com/in/luisa-mele-852062195/'
-SITO_FONDATRICE = ''   # es. 'https://luisamele.it' : compare nella pagina "Chi sono" quando è online
+SITO_FONDATRICE = ''
+CAFFE = ''             # es. 'https://buymeacoffee.com/celiapp' : compare in homepage, piè di pagina e "Chi sono" quando è compilato   # es. 'https://luisamele.it' : compare nella pagina "Chi sono" quando è online
 
 ESIGENZE = [
     ('celiachia', '🌾', 'Celiachia', 'Glutine, Registro nazionale e buoni SSN.'),
@@ -31,6 +32,7 @@ SCOPRI = [
     ('faq', 'Domande frequenti'),
     ('chi-sono', 'Chi sono'),
     ('blog', 'Blog'),
+    ('collaborazioni', 'Collaborazioni'),
 ]
 
 IG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'
@@ -82,6 +84,7 @@ def footer():
         <p><a href="mailto:supporto@celiapp.it">supporto@celiapp.it</a> · <a href="mailto:privacy@celiapp.it">privacy@celiapp.it</a></p>
         <p><a href="https://www.instagram.com/celiapp.it/" target="_blank" rel="noopener">Instagram @celiapp.it</a> · <a href="https://t.me/celiapp_it" target="_blank" rel="noopener">Telegram</a>{li}</p>
         <p><a href="/privacy.html">Privacy</a> · <a href="/termini.html">Termini d'uso</a></p>
+        {caffe_btn() if CAFFE else ''}
       </div>
       <div><p><strong>Per chi è</strong></p><p class="links">{es}</p></div>
       <div><p><strong>Scopri</strong></p><p class="links">{sc}<a href="/locali/">Locali senza glutine</a></p></div>
@@ -94,6 +97,27 @@ def footer():
   </div>
 </footer>
 <!-- /celi:footer -->'''
+
+
+def caffe_btn():
+    return f'<p><a href="{CAFFE}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#ffdd00;color:#141414;font-weight:700;text-decoration:none;border-radius:12px;padding:9px 14px">☕ Offrimi un caffè</a></p>'
+
+
+def caffe_section():
+    if not CAFFE: return '<!-- celi:caffe --><!-- /celi:caffe -->'
+    return f'''<!-- celi:caffe -->
+<section id="sostieni" style="padding-top:0">
+  <div class="wrap">
+    <div class="panel-box" style="display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div style="max-width:720px">
+        <h3>Ti piace Celì? Offrimi un caffè ☕</h3>
+        <p style="margin:8px 0 0">Celì è gratuita e senza pubblicità, e la sviluppo da sola nel tempo libero. Un caffè aiuta a coprire i costi e a tenerla così. È facoltativo: l'app resta gratis per tutti.</p>
+      </div>
+      <a class="btn" href="{CAFFE}" target="_blank" rel="noopener" style="background:#ffdd00;color:#141414!important">☕ Offrimi un caffè</a>
+    </div>
+  </div>
+</section>
+<!-- /celi:caffe -->'''
 
 
 def side(img, alt):
@@ -503,7 +527,7 @@ PAGES['chi-sono'] = dict(
 <li><strong>Privacy by design:</strong> raccolgo il minimo indispensabile e, dove possibile, l'app lavora sul telefono. Lo racconto nella pagina <a href="/sicurezza-privacy/">sicurezza e privacy</a>.</li>
 <li><strong>Ascolto:</strong> le funzioni nascono dalle proposte di chi usa Celì, nella community su Telegram e dalla sezione dell'app dedicata alle idee.</li>
 </ul>''') +
-    S('Contatti', '''<p>Per collaborazioni, stampa e associazioni: <a href="mailto:supporto@celiapp.it">supporto@celiapp.it</a>.</p>''' + '__SITO__'),
+    S('Contatti', '''<p>Per collaborazioni, stampa e associazioni: <a href="/collaborazioni/">pagina collaborazioni</a> o <a href="mailto:supporto@celiapp.it">supporto@celiapp.it</a>.</p>''' + '__SITO__'),
     ld_extra=[{
         '@context': 'https://schema.org', '@type': 'ProfilePage', 'url': f'{SITE}/chi-sono/',
         'mainEntity': {'@type': 'Person', '@id': f'{SITE}/chi-sono/#persona', 'name': 'Maria Luisa Mele',
@@ -649,7 +673,49 @@ def _fmt(d):
 
 
 PAGES['richiami-alimentari']['body'] += fonti('richiami')
+if CAFFE:
+    PAGES['chi-sono']['body'] += S('Sostieni Celì', f'<p>Celì è gratuita e senza pubblicità. Se ti è utile e vuoi aiutarmi a coprire i costi, puoi offrirmi un caffè: è facoltativo e l\'app resta gratis per tutti.</p>{caffe_btn()}')
 PAGES['chi-sono']['body'] += S('Seguimi', f'<p><a href="{LINKEDIN_PERSONALE}" target="_blank" rel="noopener">Il mio profilo LinkedIn</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">Celì su LinkedIn</a> · <a href="https://www.instagram.com/celiapp.it/" target="_blank" rel="noopener">Instagram @celiapp.it</a> · <a href="https://t.me/celiapp_it" target="_blank" rel="noopener">Community Telegram</a></p>') if LINKEDIN else ''
+
+def _mail(oggetto):
+    from urllib.parse import quote
+    return f'mailto:supporto@celiapp.it?subject={quote("Collaborazione – " + oggetto)}'
+
+
+COLLAB = [
+    ('🤝', 'Associazioni e community', 'Associazioni di pazienti, gruppi di celiaci, allergici, intolleranti, vegani e persone con diabete: per far conoscere Celì, raccogliere segnalazioni e migliorare insieme le informazioni.', 'Associazione'),
+    ('🩺', 'Dietisti, nutrizionisti e medici', 'Revisione dei contenuti del blog e delle pagine che parlano di salute, suggerimenti sulle regole di valutazione, materiali per i pazienti.', 'Professionista sanitario'),
+    ('🍝', 'Ristoranti e locali', 'Locali con opzioni senza glutine o per altre esigenze: per comparire con dati corretti, orari e contatti aggiornati.', 'Locale'),
+    ('🏭', 'Produttori e distribuzione', 'Schede prodotto complete e aggiornate: ingredienti, allergeni, certificazioni e valori nutrizionali, direttamente dalla fonte.', 'Produttore'),
+    ('📰', 'Stampa, blog e creator', 'Articoli, interviste, recensioni dell\'app e contenuti sui social. Puoi usare i materiali qui sotto.', 'Stampa'),
+    ('🎓', 'Università e progetti di ricerca', 'Tesi, progetti su alimentazione, accessibilità, privacy e tecnologie inclusive, iniziative sull\'innovazione digitale.', 'Università'),
+]
+PAGES['collaborazioni'] = dict(
+    title='Collaborazioni con Celì: associazioni, professionisti, locali e stampa',
+    desc="Collabora con Celì: associazioni, dietisti e nutrizionisti, ristoranti, produttori, stampa e università. Le regole di indipendenza e i materiali per la stampa.",
+    h1='Collaboriamo?',
+    lead="Celì cresce grazie a chi conosce davvero le esigenze alimentari. Se rappresenti un'associazione, sei un professionista, gestisci un locale, produci alimenti o racconti il cibo e la tecnologia, scrivimi.",
+    crumb='Collaborazioni',
+    body=S('Con chi collaboro', '<div class="who infog">' + ''.join(
+        f'<div class="infob"><span class="em" aria-hidden="true">{e}</span><h3>{E(h)}</h3><p>{E(d)}</p><p style="margin-top:10px"><a class="more" href="{_mail(o)}">Scrivimi</a></p></div>' for e, h, d, o in COLLAB) + '</div>') +
+    S('Le regole che non cambiano', """<ul>
+<li><strong>I punteggi non si comprano.</strong> Nessuna collaborazione, sponsorizzazione o accordo commerciale può cambiare l'indice di affidabilità di un prodotto o la posizione di un locale. Le regole sono pubbliche nella pagina sull'<a href="/indice-affidabilita/">indice di affidabilità</a>.</li>
+<li><strong>I dati dei produttori sono benvenuti, ma verificabili:</strong> valgono le stesse regole di tutte le altre fonti, e l'etichetta resta il riferimento.</li>
+<li><strong>Trasparenza:</strong> ogni contenuto realizzato in collaborazione o con un compenso viene dichiarato come tale. Se in futuro Celì userà link di affiliazione, saranno sempre segnalati.</li>
+<li><strong>Privacy:</strong> nessuna collaborazione prevede la cessione dei dati di chi usa l'app. Mai.</li>
+<li><strong>Nessuna certificazione:</strong> Celì non certifica prodotti né locali e non è affiliata all'Associazione Italiana Celiachia.</li>
+</ul>""") +
+    S('Materiali per la stampa', """<p>Puoi usare questi materiali per parlare di Celì, senza modificarli e citando il sito <a href="/">celiapp.it</a>.</p>
+<ul>
+<li><a href="/img/icon.png" download>Logo dell'app (PNG)</a></li>
+<li><a href="/img/celi-anteprima-social.jpg" download>Immagine di presentazione 1200×630 (JPG)</a></li>
+<li>Schermate: <a href="/img/scan.jpg" download>scansione</a> · <a href="/img/risultato.jpg" download>risultato</a> · <a href="/img/registro.jpg" download>Registro nazionale</a></li>
+<li><a href="/img/maria-luisa-mele-founder-celi.webp" download>Foto della fondatrice</a></li>
+</ul>
+<h3>Celì in breve</h3>
+<p>Celì è un'app italiana gratuita per la spesa consapevole, per Android e iPhone. Inquadrando il codice a barre mostra ingredienti, allergeni, glutine, lattosio, zuccheri e carboidrati, con un indice di affidabilità che spiega su quali informazioni si basa ogni valutazione. È pensata per chi è celiaco, intollerante, allergico, vegano o ha il diabete e per le famiglie con esigenze diverse, e funziona senza registrazione nominativa. È ideata e sviluppata da <a href="/chi-sono/">Maria Luisa Mele</a>, esperta di cybersecurity e protezione dei dati.</p>""") +
+    S('Contatti', f"""<p>Scrivi a <a href="mailto:supporto@celiapp.it">supporto@celiapp.it</a> indicando chi sei e che tipo di collaborazione hai in mente: rispondo personalmente. Mi trovi anche su <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> e nel <a href="https://t.me/celiapp_it" target="_blank" rel="noopener">gruppo Telegram</a>.</p>"""),
+)
 
 for _a in ARTICOLI:
     PAGES['blog/' + _a['slug']] = dict(
@@ -688,6 +754,7 @@ def build():
                  + ''.join(f'<a class="feat" href="/blog/{a["slug"]}/" style="text-decoration:none;color:inherit"><p class="meta" style="margin:0">{_fmt(a["data"])}</p><h3>{E(a["title"])}</h3><p>{E(a["desc"])}</p></a>' for a in sorted(ARTICOLI, key=lambda x: x['data'], reverse=True)[:3])
                  + '</div>\n    <p style="margin-top:18px"><a class="more" href="/blog/">Tutti gli articoli</a></p>\n  </div>\n</section>\n<!-- /celi:blog -->')
     t = re.sub(r'<!-- celi:blog -->.*?<!-- /celi:blog -->', lambda m: blog_home, t, flags=re.S)
+    t = re.sub(r'<!-- celi:caffe -->.*?<!-- /celi:caffe -->', lambda m: caffe_section(), t, flags=re.S)
     open(hp, 'w', encoding='utf-8').write(t)
     print(len(PAGES), 'pagine generate')
 
