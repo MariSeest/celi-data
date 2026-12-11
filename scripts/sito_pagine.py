@@ -282,7 +282,7 @@ PAGES['indice-affidabilita'] = dict(
     S('La scala', f'''<table>
 <tr><th>Livello</th><th>Indice</th><th>Esempio per il senza glutine</th></tr>
 <tr><td>{lv('A','✓✓')}</td><td>95–100</td><td>Spiga Barrata o prodotto nel Registro nazionale del Ministero della Salute.</td></tr>
-<tr><td>{lv('B','✓')}</td><td>85–94</td><td>Dicitura "senza glutine" in etichetta: per legge significa meno di 20 mg/kg.</td></tr>
+<tr><td>{lv('B','✓')}</td><td>85–94</td><td>Dicitura "senza glutine" in etichetta: per legge significa al massimo 20 mg/kg (Reg. UE 828/2014).</td></tr>
 <tr><td>{lv('C','~')}</td><td>60–84</td><td>Nessun ingrediente con glutine, ma nessuna dichiarazione del produttore.</td></tr>
 <tr><td>{lv('D','!')}</td><td>20–59</td><td>Avviso "può contenere tracce" o ingredienti di origine non chiara.</td></tr>
 <tr><td>{lv('E','✕')}</td><td>0–19</td><td>Contiene un ingrediente con glutine.</td></tr>
@@ -317,7 +317,7 @@ PAGES['celiachia'] = dict(
     h1='Celiachia: meno dubbi davanti allo scaffale',
     lead="Celì è nata pensando a chi è celiaco: controlla il glutine prodotto per prodotto, tiene sotto mano il Registro nazionale e ti aiuta con i buoni SSN, in Italia e in viaggio.",
     crumb='Celiachia', img='celi-registro-nazionale', alt='Ricerca nel Registro nazionale degli alimenti senza glutine su Celì',
-    body=S('Il glutine, prodotto per prodotto', '''<p>Scansiona il codice a barre e Celì ti dice se il prodotto è certificato, dichiarato senza glutine, probabilmente privo o a rischio, spiegando il perché. Riconosce la dicitura "senza glutine" (che per legge indica meno di 20 mg/kg), l'iscrizione al Registro nazionale, gli ingredienti con glutine meno evidenti e gli avvisi di tracce. L'avena è considerata adatta solo se certificata.</p>
+    body=S('Il glutine, prodotto per prodotto', '''<p>Scansiona il codice a barre e Celì ti dice se il prodotto è certificato, dichiarato senza glutine, probabilmente privo o a rischio, spiegando il perché. Riconosce la dicitura "senza glutine" (che per legge indica al massimo 20 mg/kg), l'iscrizione al Registro nazionale, gli ingredienti con glutine meno evidenti e gli avvisi di tracce. L'avena è considerata adatta solo se certificata.</p>
 <p>La scala completa è spiegata nella pagina sull'<a href="/indice-affidabilita/">indice di affidabilità</a>.</p>''') +
     S('Registro nazionale degli alimenti senza glutine', '''<p>Il Registro del Ministero della Salute elenca i prodotti senza glutine che si possono acquistare con i buoni del Servizio sanitario nazionale. Cambia nel corso dell'anno, con prodotti che entrano ed escono. In Celì puoi cercarlo per nome o marca, vedere le novità e ricevere un avviso se un prodotto che hai salvato non è più erogabile.</p>
 <p>Ogni settimana Celì pubblica anche le <a href="/locali/">pagine dei locali</a> e le schede dei prodotti del Registro sul sito.</p>''') +
