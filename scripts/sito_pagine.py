@@ -84,7 +84,7 @@ def footer():
         <p><strong>Celì</strong> · La libertà di scegliere, la sicurezza di sapere.</p>
         <p><a href="mailto:supporto@celiapp.it">supporto@celiapp.it</a> · <a href="mailto:privacy@celiapp.it">privacy@celiapp.it</a></p>
         <p><a href="https://www.instagram.com/celiapp.it/" target="_blank" rel="noopener">Instagram @celiapp.it</a> · <a href="https://t.me/celiapp_it" target="_blank" rel="noopener">Telegram</a>{li}</p>
-        <p><a href="/privacy.html">Privacy</a> · <a href="/termini.html">Termini d'uso</a></p>
+        <p><a href="/privacy.html">Privacy</a> · <a href="/cookie/">Cookie</a> · <a href="/termini.html">Termini d'uso</a></p>
         {caffe_btn() if CAFFE else ''}
       </div>
       <div><p><strong>Per chi è</strong></p><p class="links">{es}</p></div>
@@ -706,6 +706,30 @@ COLLAB = [
     ('📰', 'Stampa, blog e creator', 'Articoli, interviste, recensioni dell\'app e contenuti sui social. Puoi usare i materiali qui sotto.', 'Stampa'),
     ('🎓', 'Università e progetti di ricerca', 'Tesi, progetti su alimentazione, accessibilità, privacy e tecnologie inclusive, iniziative sull\'innovazione digitale.', 'Università'),
 ]
+PAGES['cookie'] = dict(
+    title='Cookie policy – Celì',
+    desc="Celì non usa cookie di profilazione né di statistica: sul sito ci sono solo cookie tecnici di sicurezza, per questo non c'è un banner.",
+    h1='Cookie policy',
+    lead="In breve: celiapp.it non usa cookie di profilazione, pubblicità o statistiche. Ci sono solo cookie tecnici di sicurezza, che non servono a riconoscerti. Per questo non trovi nessun banner da accettare.",
+    crumb='Cookie',
+    body=S('Cosa sono i cookie', """<p>I cookie sono piccoli file che un sito salva nel browser. Strumenti simili sono il <em>local storage</em> e gli identificativi dei dispositivi. Le regole sono quelle della direttiva ePrivacy (art. 122 del Codice privacy) e delle <a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876" target="_blank" rel="noopener">Linee guida cookie del Garante privacy (10 giugno 2021)</a>: i cookie tecnici non richiedono consenso, quelli di profilazione e di statistica di terze parti sì.</p>""") +
+    S('Cookie che usa celiapp.it', """<table><tr><th>Nome</th><th>Di chi</th><th>A cosa serve</th><th>Durata</th><th>Tipo</th></tr>
+<tr><td><code>__cf_bm</code></td><td>Cloudflare</td><td>Distingue le persone dai programmi automatici che attaccano il sito. Non contiene un tuo identificativo e non serve a tracciarti.</td><td>30 minuti</td><td>Tecnico, di sicurezza</td></tr>
+<tr><td><code>cf_clearance</code></td><td>Cloudflare</td><td>Ricorda che hai superato una verifica antibot (per esempio nel modulo per diventare tester), così non te la ripropone subito.</td><td>Fino a 24 ore</td><td>Tecnico, di sicurezza</td></tr>
+</table>
+<p>Questi cookie compaiono solo quando servono per proteggere il sito, e potresti non trovarne nessuno. Sono descritti nella <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/" target="_blank" rel="noopener">documentazione dei cookie di Cloudflare</a>.</p>""") +
+    S('Cosa non usiamo', """<ul>
+<li>Nessun cookie di <strong>pubblicità o profilazione</strong>.</li>
+<li>Nessuno strumento di <strong>statistica</strong> come Google Analytics, e nessun pixel di social network.</li>
+<li>Nessun contenuto incorporato da terze parti (video, mappe, pulsanti social): i link a Instagram, LinkedIn e Telegram sono semplici collegamenti e non caricano nulla finché non ci clicchi.</li>
+<li>I caratteri e le librerie sono ospitati su celiapp.it, senza richieste a Google Fonts o ad altri servizi esterni.</li>
+</ul>""") +
+    S("L'app Celì", """<p>L'app non usa cookie. Sul telefono salva le tue preferenze, i profili e i dati che scegli di tenere sul dispositivo: è memoria tecnica, necessaria a far funzionare l'app. Cosa arriva ai nostri server è spiegato nell'<a href="/privacy.html">informativa privacy</a>.</p>""") +
+    S('Area riservata', """<p>Il pannello di amministrazione, usato solo dalla titolare, salva nel browser la sessione di accesso e alcune impostazioni (per esempio il tema chiaro o scuro). Sono strumenti tecnici necessari al servizio richiesto.</p>""") +
+    S('Come cancellarli', """<p>Puoi cancellare o bloccare i cookie dalle impostazioni del browser. Se blocchi quelli di Cloudflare, il sito funziona lo stesso ma la verifica antibot potrebbe ripresentarsi più spesso.</p>
+<p>Titolare: Maria Luisa Mele. Per domande scrivi a <a href="mailto:supporto@celiapp.it">supporto@celiapp.it</a>. Ultimo aggiornamento: 11 dicembre 2026.</p>"""),
+)
+
 PAGES['collaborazioni'] = dict(
     title='Collaborazioni con Celì: associazioni, professionisti, locali e stampa',
     desc="Collabora con Celì: associazioni, dietisti e nutrizionisti, ristoranti, produttori, stampa e università. Le regole di indipendenza e i materiali per la stampa.",
