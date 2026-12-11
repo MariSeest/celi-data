@@ -1,0 +1,8 @@
+# Aggiornamenti automatici delle azioni di GitHub (fissate per impronta SHA nei workflow):
+# Dependabot apre una richiesta di modifica quando esce una nuova versione, tu controlli e unisci.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

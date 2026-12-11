@@ -2,6 +2,11 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<!-- celi:sicurezza -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SkJjKeUGvI8fS/lkuoP3DgAVjUAWfDEtT9OQ6ih4lSU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://celiapp.it https://phwongvzznvsykgkfqym.supabase.co; font-src 'self'; connect-src 'self' https://phwongvzznvsykgkfqym.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<script src="/js/no-frame.js"></script>
+<!-- /celi:sicurezza -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Consenso del genitore – Celì</title>
@@ -27,6 +32,7 @@ a{color:#c8102e}
 <script>
 const FN = 'https://phwongvzznvsykgkfqym.supabase.co/functions/v1/parent-decide';
 const t = new URLSearchParams(location.search).get('t') || '';
+history.replaceState(null, '', location.pathname);   // il codice non resta nella barra degli indirizzi né nella cronologia
 const m = document.getElementById('m');
 const call = async (body) => {
   const r = await fetch(FN, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t, ...body }) });

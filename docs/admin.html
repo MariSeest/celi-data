@@ -2,6 +2,11 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<!-- celi:sicurezza -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wEtLJP3OyZQX0VbAqcqhJ37T8ntKuyriZx+23K+Wk5U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://celiapp.it https://phwongvzznvsykgkfqym.supabase.co; font-src 'self'; connect-src 'self' https://phwongvzznvsykgkfqym.supabase.co wss://phwongvzznvsykgkfqym.supabase.co https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<script src="/js/no-frame.js"></script>
+<!-- /celi:sicurezza -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Celì – Pannello</title>
@@ -164,7 +169,7 @@ code{word-break:break-all;background:var(--code);padding:2px 7px;border-radius:7
 <div id="msg"></div>
 
 <script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { createClient } from '/vendor/supabase-js-2.120.0.mjs';   // copia locale, niente CDN esterni
 const sb = createClient('https://phwongvzznvsykgkfqym.supabase.co', 'sb_publishable_-KjiriVA8D6c5Y8xE4VPWw_Pcy00qxR');
 const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -204,7 +209,7 @@ async function home() {
   const limiti = lim ? `<div class="card"><h2>Limiti gratuiti Supabase</h2>
       ${lbar('🗄️ Database', MB(lim.db_bytes), 500, 'MB', 1)}${lbar('🖼️ File (foto)', MB(lim.storage_bytes), 1024, 'MB', 1)}${lbar('👤 Utenti attivi questo mese', lim.mau, 50000, '')}
       <p class="mut">Utenti registrati in totale: ${lim.users} · File salvati: ${lim.storage_files} · Tabelle più grandi: ${(lim.tables || []).map((t) => `${esc(t.name)} ${MB(t.bytes).toFixed(1)} MB`).join(', ')}</p>
-      <p class="mut">Traffico (5 GB) e chiamate alle funzioni (500.000) si vedono solo su Supabase: <a target="_blank" rel="noopener" href="https://supabase.com/dashboard/org/_/usage">apri l'utilizzo</a>. Verde sotto il 60%, arancione fino all'80%, rosso oltre.</p></div>`
+      <p class="mut">Traffico (5 GB) e chiamate alle funzioni (500.000) si vedono solo su Supabase: <a target="_blank" rel="noopener noreferrer" href="https://supabase.com/dashboard/org/_/usage">apri l'utilizzo</a>. Verde sotto il 60%, arancione fino all'80%, rosso oltre.</p></div>`
     : '<div class="card"><h2>Limiti gratuiti Supabase</h2><p class="mut">Esegui limiti.sql per vedere qui database, file e utenti attivi.</p></div>';
   const extra = window.celi.homeExtra ? await window.celi.homeExtra().catch(() => '') : '';
   const daFare = c.rep + c.foto + c.loc + c.conf;
@@ -226,12 +231,12 @@ async function home() {
       ${cfg?.maintenance ? '<span class="pill warn">🛠️ Manutenzione attiva</span>' : '<span class="pill ok">✓ App online</span>'}
       <span class="pill">Versione minima: ${esc(cfg?.min_version || '—')}</span></div></div>
     <div class="card"><h2>Collegamenti rapidi</h2><div class="row links">
-      <a target="_blank" rel="noopener" href="https://supabase.com/dashboard/org/_/usage">📊 Utilizzo Supabase</a>
-      <a target="_blank" rel="noopener" href="https://supabase.com/dashboard/project/phwongvzznvsykgkfqym/sql/new">🧾 SQL Editor</a>
-      <a target="_blank" rel="noopener" href="https://play.google.com/console">▶️ Play Console</a>
-      <a target="_blank" rel="noopener" href="https://github.com/MariSeest/celi-app/actions">⚙️ Build GitHub</a>
-      <a target="_blank" rel="noopener" href="https://resend.com/emails">✉️ Mail inviate</a>
-      <a target="_blank" rel="noopener" href="https://www.salute.gov.it/portale/temi/p2_6.jsp?lingua=italiano&id=3667&area=Alimenti%20particolari%20e%20integratori&menu=registri">📋 Registro senza glutine</a></div></div>`;
+      <a target="_blank" rel="noopener noreferrer" href="https://supabase.com/dashboard/org/_/usage">📊 Utilizzo Supabase</a>
+      <a target="_blank" rel="noopener noreferrer" href="https://supabase.com/dashboard/project/phwongvzznvsykgkfqym/sql/new">🧾 SQL Editor</a>
+      <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/console">▶️ Play Console</a>
+      <a target="_blank" rel="noopener noreferrer" href="https://github.com/MariSeest/celi-app/actions">⚙️ Build GitHub</a>
+      <a target="_blank" rel="noopener noreferrer" href="https://resend.com/emails">✉️ Mail inviate</a>
+      <a target="_blank" rel="noopener noreferrer" href="https://www.salute.gov.it/portale/temi/p2_6.jsp?lingua=italiano&id=3667&area=Alimenti%20particolari%20e%20integratori&menu=registri">📋 Registro senza glutine</a></div></div>`;
   $('t-home').onclick = (e) => { if (e.target.closest('#h-ref')) return home(); const g = e.target.closest('[data-go]'); if (g) document.querySelector(`#tabs button[data-t="${g.dataset.go}"]`).click(); };
 }
 window.celi = { sb, rpc, quiet, toast, esc, dt, fnCall, $, loadTab: (t) => loadTab(t), counts: () => counts() };
@@ -339,7 +344,7 @@ async function loadTab(t) {
     const q = await rpc('admin_queues');
     if (t === 'loc') {
       $('t-loc').innerHTML = q.locali.length ? q.locali.map((v) => `<div class="card"><b>${esc(v.name)}</b> <span class="pill">${esc(v.kind)}</span> <span class="pill">${esc(v.gf)}</span>
-        <p>${esc(v.address)}<br><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${v.lat}&mlon=${v.lng}#map=19/${v.lat}/${v.lng}">Vedi sulla mappa</a></p>
+        <p>${esc(v.address)}<br><a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat=${v.lat}&mlon=${v.lng}#map=19/${v.lat}/${v.lng}">Vedi sulla mappa</a></p>
         ${v.note ? `<blockquote>${esc(v.note)}</blockquote>` : ''}<p class="mut">${dt(v.created_at)}</p>
         <div class="row"><button class="green" data-v="${v.id}" data-ok="1">Approva</button><button class="red" data-v="${v.id}" data-ok="0">Rifiuta</button></div></div>`).join('') : '<div class="card">Nessun locale in attesa</div>';
       $('t-loc').onclick = async (e) => { const b = e.target.closest('button[data-v]'); if (!b) return; await rpc('admin_decide_venue', { p_id: Number(b.dataset.v), p_ok: b.dataset.ok === '1' }); toast('Fatto'); loadTab('loc'); };
@@ -476,7 +481,10 @@ $('m-save').onclick = async () => {
   toast('Salvato');
 };
 $('w-add').onclick = async () => { const w = $('w-new').value.trim(); if (!w) return; await rpc('admin_add_word', { p_word: w }); $('w-new').value = ''; toast('Parola aggiunta'); };
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('admin-sw.js').catch(() => {});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('admin-sw.js', { scope: '/admin.html' }).catch(() => {});
+// Uscita automatica dopo 30 minuti senza attività
+{ let ultimo = Date.now(); ['click', 'keydown', 'pointermove', 'touchstart', 'scroll'].forEach((e) => addEventListener(e, () => { ultimo = Date.now(); }, { passive: true }));
+  setInterval(async () => { if (Date.now() - ultimo > 30 * 60e3) { const { data } = await sb.auth.getSession(); if (data.session) { await sb.auth.signOut(); alert('Sei uscita dal pannello dopo 30 minuti di inattività.'); location.reload(); } } }, 60e3); }
 route();
 </script>
 </body>

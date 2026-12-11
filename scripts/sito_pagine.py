@@ -5,7 +5,7 @@ e aggiorna intestazione e piè di pagina di docs/index.html (tra i segnaposto <!
 Esegui dalla cartella celi-data:  python scripts/sito_pagine.py
 Testi originali: si modificano qui, poi si rilancia lo script.
 """
-import json, os, re, html, datetime
+import json, os, re, sys, html, datetime
 
 SITE = 'https://celiapp.it'
 OUT = 'docs'
@@ -516,7 +516,7 @@ PAGES['chi-sono'] = dict(
     lead='Maria Luisa Mele · Fondatrice e sviluppatrice',
     crumb='Chi sono',
     body=S('Perché ho creato Celì', '''<div class="founder">
-<img src="/img/maria-luisa-mele-ritratto.webp" alt="Maria Luisa Mele, fondatrice di Celì" width="200" height="200" onerror="this.remove()">
+<img src="/img/maria-luisa-mele-ritratto.webp" alt="Maria Luisa Mele, fondatrice di Celì" width="200" height="200">
 <div>
 <p>Mi occupo di cybersecurity, cloud e protezione dei dati. Nel mio lavoro analizzo informazioni, valuto rischi e progetto soluzioni tecnologiche che aiutano le persone a prendere decisioni consapevoli.</p>
 <p>Con Celì ho voluto portare questo approccio nella vita di tutti i giorni, partendo da un gesto semplice come fare la spesa. Leggere un'etichetta, riconoscere un ingrediente o scegliere un prodotto per tutta la famiglia può diventare complicato quando si hanno esigenze alimentari specifiche.</p>
@@ -674,6 +674,15 @@ def _fmt(d):
 
 
 PAGES['richiami-alimentari']['body'] += fonti('richiami')
+PAGES['sicurezza-privacy']['body'] = PAGES['sicurezza-privacy']['body'].replace('<section><h2>Fonti</h2>', '''<section id="vulnerabilita"><h2>Hai trovato una vulnerabilità?</h2>
+<p>Se scopri un problema di sicurezza nell'app, nel sito o nei servizi di Celì, scrivimi a <a href="mailto:supporto@celiapp.it?subject=Segnalazione%20di%20sicurezza">supporto@celiapp.it</a> con oggetto "Segnalazione di sicurezza". Ti rispondo entro 7 giorni.</p>
+<ul>
+<li>Descrivi il problema e come riprodurlo; non includere dati personali di altre persone.</li>
+<li>Non accedere, modificare o cancellare dati che non sono tuoi, non degradare il servizio e non usare tecniche di ingegneria sociale.</li>
+<li>Dammi il tempo di correggere prima di rendere pubblico il problema.</li>
+</ul>
+<p>Chi segnala in buona fede seguendo queste regole non riceverà da me alcuna azione legale, e se vuoi verrai ringraziato pubblicamente. Le informazioni tecniche sono anche in <a href="/.well-known/security.txt">security.txt</a>.</p></section>
+<section><h2>Fonti</h2>''', 1)
 if CAFFE:
     PAGES['chi-sono']['body'] += S('Sostieni Celì', f'<p>Celì è gratuita e senza pubblicità. Se ti è utile e vuoi aiutarmi a coprire i costi, puoi offrirmi un caffè: è facoltativo e l\'app resta gratis per tutti.</p>{caffe_btn()}')
 PAGES['chi-sono']['body'] += S('Seguimi', f'<p><a href="{LINKEDIN_PERSONALE}" target="_blank" rel="noopener">Il mio profilo LinkedIn</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">Celì su LinkedIn</a> · <a href="https://www.instagram.com/celiapp.it/" target="_blank" rel="noopener">Instagram @celiapp.it</a> · <a href="https://t.me/celiapp_it" target="_blank" rel="noopener">Community Telegram</a></p>') if LINKEDIN else ''
@@ -757,7 +766,24 @@ def build():
     t = re.sub(r'<!-- celi:blog -->.*?<!-- /celi:blog -->', lambda m: blog_home, t, flags=re.S)
     t = re.sub(r'<!-- celi:caffe -->.*?<!-- /celi:caffe -->', lambda m: caffe_section(), t, flags=re.S)
     open(hp, 'w', encoding='utf-8').write(t)
+    # security.txt (RFC 9116): scade dopo un anno, rigenerato a ogni esecuzione
+    os.makedirs(f'{OUT}/.well-known', exist_ok=True)
+    scad = (datetime.date.today() + datetime.timedelta(days=360)).isoformat()
+    open(f'{OUT}/.well-known/security.txt', 'w', encoding='utf-8').write(
+        f'Contact: mailto:supporto@celiapp.it\nExpires: {scad}T00:00:00.000Z\nPreferred-Languages: it, en\n'
+        f'Canonical: {SITE}/.well-known/security.txt\nPolicy: {SITE}/sicurezza-privacy/#vulnerabilita\n')
+    # pagina 404
+    p404 = page('404', 'Pagina non trovata – Celì', 'La pagina che cerchi non esiste o è stata spostata.', 'Pagina non trovata',
+                'La pagina che cerchi non esiste o è stata spostata. Prova dalla <a href="/">homepage</a>, dalle <a href="/faq/">domande frequenti</a> o dal <a href="/blog/">blog</a>.',
+                '', crumb='Pagina non trovata')
+    p404 = p404.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1)
+    p404 = re.sub(r'<link rel="canonical"[^>]*>\n', '', p404)
+    p404 = re.sub(r'<script type="application/ld\+json">.*?</script>', '', p404, flags=re.S)
+    open(f'{OUT}/404.html', 'w', encoding='utf-8').write(p404)
     print(len(PAGES), 'pagine generate')
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from sicurezza import proteggi
+    proteggi()
 
 
 STATIC = [''] + [f'{s}/' for s in PAGES] + ['privacy.html', 'termini.html']

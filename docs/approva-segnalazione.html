@@ -2,6 +2,11 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<!-- celi:sicurezza -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yEBDr/qfnaA/DoD/ia4rHtPDLvH6MZIGmI8efboZ7jc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://celiapp.it https://phwongvzznvsykgkfqym.supabase.co; font-src 'self'; connect-src 'self' https://phwongvzznvsykgkfqym.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<script src="/js/no-frame.js"></script>
+<!-- /celi:sicurezza -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Recensione segnalata – Celì</title>
@@ -23,6 +28,7 @@ p{color:var(--mut)}
 const FN = 'https://phwongvzznvsykgkfqym.supabase.co/functions/v1/report-decide';
 const q = new URLSearchParams(location.search);
 const t = q.get('t') || '', ok = q.get('ok') === '1';
+history.replaceState(null, '', location.pathname);   // il codice non resta nella barra degli indirizzi né nella cronologia
 const m = document.getElementById('m');
 if (!/^[0-9a-f-]{36}$/.test(t)) {
   m.innerHTML = '<h1>Link non valido</h1>';
