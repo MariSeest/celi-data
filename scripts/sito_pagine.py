@@ -29,6 +29,7 @@ SCOPRI = [
     ('sicurezza-privacy', 'Sicurezza e privacy'),
     ('faq', 'Domande frequenti'),
     ('chi-sono', 'Chi sono'),
+    ('blog', 'Blog'),
 ]
 
 IG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'
@@ -38,7 +39,7 @@ LI = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="
 
 def header():
     dd = ''.join(f'<a href="/{s}/">{em} {E(n)}</a>' for s, em, n, _ in ESIGENZE)
-    mob = ('<a href="/#funzioni">Funzionalità</a><a href="/scanner-alimentare/">Come funziona</a>'
+    mob = ('<a href="/#funzioni">Funzionalità</a><a href="/scanner-alimentare/">Come funziona</a><a href="/locali/">Locali senza glutine</a>'
            '<b>Per chi è Celì</b>' + ''.join(f'<a href="/{s}/">{em} {E(n)}</a>' for s, em, n, _ in ESIGENZE) +
            '<b>Scopri</b>' + ''.join(f'<a href="/{s}/">{E(n)}</a>' for s, n in SCOPRI) +
            '<a href="/#prezzi">Prezzi</a><b>Seguici</b><a href="https://www.instagram.com/celiapp.it/" target="_blank" rel="noopener">Instagram</a><a href="https://t.me/celiapp_it" target="_blank" rel="noopener">Community Telegram</a>' +
@@ -53,6 +54,7 @@ def header():
       <a class="hide-m" href="/#funzioni">Funzionalità</a>
       <details class="dd"><summary>Per chi è Celì</summary><div class="panel">{dd}</div></details>
       <a class="hide-m" href="/scanner-alimentare/">Come funziona</a>
+      <a class="hide-m" href="/blog/">Blog</a>
       <a class="hide-m" href="/faq/">FAQ</a>
       <a class="hide-m" href="/chi-sono/">Chi sono</a>
       <a class="soc" href="https://www.instagram.com/celiapp.it/" target="_blank" rel="noopener" aria-label="Celì su Instagram">{IG}</a>
@@ -106,14 +108,15 @@ def related(slug):
         f'<a href="/{s}/">{E(n)}</a>' for s, n in items if s != slug) + '</p></section>'
 
 
-def page(slug, title, desc, h1, lead, body, img='celi-scanner-alimentare', alt='Schermata dell\'app Celì', ld_extra=None, crumb=None):
+def page(slug, title, desc, h1, lead, body, img='celi-scanner-alimentare', alt='Schermata dell\'app Celì', ld_extra=None, crumb=None, parent=None, meta=None):
     url = f'{SITE}/{slug}/'
     crumb = crumb or h1
     ld = [{
         '@context': 'https://schema.org', '@type': 'BreadcrumbList',
         'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Celì', 'item': f'{SITE}/'},
-            {'@type': 'ListItem', 'position': 2, 'name': crumb, 'item': url}]
+            *([{'@type': 'ListItem', 'position': 2, 'name': parent[1], 'item': f'{SITE}/{parent[0]}/'}] if parent else []),
+            {'@type': 'ListItem', 'position': 3 if parent else 2, 'name': crumb, 'item': url}]
     }, {
         '@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'description': desc, 'url': url,
         'inLanguage': 'it-IT', 'dateModified': OGGI, 'isPartOf': {'@id': f'{SITE}/#website'},
@@ -147,7 +150,7 @@ def page(slug, title, desc, h1, lead, body, img='celi-scanner-alimentare', alt='
 {header()}
 <main id="main">
 <div class="phero"><div class="wrap">
-  <p class="crumbs"><a href="/">Celì</a> › {E(crumb)}</p>
+  <p class="crumbs"><a href="/">Celì</a> › {f'<a href="/{parent[0]}/">{E(parent[1])}</a> › ' if parent else ''}{E(crumb)}</p>
   <h1>{E(h1)}</h1>
   <p class="lead">{lead}</p>
 </div></div>
@@ -155,7 +158,7 @@ def page(slug, title, desc, h1, lead, body, img='celi-scanner-alimentare', alt='
 <div>
 {body}
 {related(slug)}
-<p class="meta">Ultimo aggiornamento: {datetime.date.today().strftime('%d/%m/%Y')} · Testo di Maria Luisa Mele</p>
+<p class="meta">{meta or f"Ultimo aggiornamento: {datetime.date.today().strftime('%d/%m/%Y')} · Testo di Maria Luisa Mele"}</p>
 </div>
 {side(img, alt)}
 </div>
@@ -282,7 +285,7 @@ PAGES['celiachia'] = dict(
 )
 
 PAGES['intolleranza-lattosio'] = dict(
-    title='App per intolleranza al lattosio: controlla i prodotti con il codice a barre – Celì',
+    title='App per intolleranza al lattosio e scanner alimentare – Celì',
     desc="Scopri se un prodotto è senza lattosio, naturalmente privo o se contiene derivati del latte. Celì spiega soglie, diciture e differenza tra intolleranza e allergia.",
     h1='Intolleranza al lattosio: sapere cosa c\'è davvero',
     lead="Il lattosio si nasconde in molti prodotti che non sembrano latticini. Celì lo cerca per te nella lista degli ingredienti e nelle diciture, e ti dice quanto puoi fidarti del risultato.",
@@ -358,7 +361,7 @@ PAGES['conteggio-carboidrati'] = dict(
 )
 
 PAGES['famiglia'] = dict(
-    title='App per la spesa di famiglia: profili, lista condivisa e dispensa – Celì',
+    title='Lista della spesa condivisa e profili familiari – Celì',
     desc="Un profilo per ogni componente della famiglia, lista della spesa condivisa controllata per tutti, dispensa con scadenze e ricette con quello che hai in casa.",
     h1='Una sola spesa per tutta la famiglia',
     lead="Una persona celiaca, un bambino intollerante, qualcuno che segue un'alimentazione vegana: in molte case le esigenze sono diverse. Celì controlla ogni prodotto per tutti, in una volta.",
@@ -388,7 +391,7 @@ PAGES['richiami-alimentari'] = dict(
 )
 
 PAGES['sicurezza-privacy'] = dict(
-    title='Sicurezza e privacy: le tue esigenze alimentari restano tue – Celì',
+    title='Privacy e protezione dei dati alimentari – Celì',
     desc="Come Celì protegge i tuoi dati: nessuna registrazione nominativa obbligatoria, intolleranze e profili sul telefono, foto lette sul dispositivo, niente pubblicità profilata.",
     h1='Le tue esigenze alimentari sono personali. Anche i tuoi dati.',
     lead="Le allergie, le intolleranze e le abitudini alimentari raccontano molto di una persona. Per questo Celì raccoglie il meno possibile e, dove si può, fa tutto sul tuo telefono.",
@@ -490,12 +493,167 @@ PAGES['chi-sono'] = dict(
 )
 
 
+# ---------------------------------------------------------------------------
+# Aggiunte dopo l'audit dell'11/12/2026
+FONTI = {
+    'off': ('Open Food Facts', 'https://it.openfoodfacts.org/'),
+    'min': ('Ministero della Salute', 'https://www.salute.gov.it/'),
+    'r1169': ('Regolamento (UE) n. 1169/2011 sulle informazioni alimentari ai consumatori', 'https://eur-lex.europa.eu/eli/reg/2011/1169/oj'),
+    'r828': ('Regolamento di esecuzione (UE) n. 828/2014 su "senza glutine"', 'https://eur-lex.europa.eu/eli/reg_impl/2014/828/oj'),
+    'r1924': ('Regolamento (CE) n. 1924/2006 sulle indicazioni nutrizionali', 'https://eur-lex.europa.eu/eli/reg/2006/1924/oj'),
+    'gdpr': ('Regolamento (UE) 2016/679, GDPR', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj'),
+    'garante': ('Garante per la protezione dei dati personali', 'https://www.garanteprivacy.it/'),
+    'osm': ('OpenStreetMap', 'https://www.openstreetmap.org/'),
+    'ciqual': ('Tabella CIQUAL (ANSES)', 'https://ciqual.anses.fr/'),
+    'gs1': ('GS1, standard dei codici a barre EAN/UPC', 'https://www.gs1.org/standards/barcodes/ean-upc'),
+}
+
+
+def fonti(*keys):
+    return '<section><h2>Fonti</h2><ul>' + ''.join(f'<li><a href="{FONTI[k][1]}" target="_blank" rel="noopener">{E(FONTI[k][0])}</a></li>' for k in keys) + '</ul></section>'
+
+
+_ES = """
+<h3>Una crema spalmabile, profilo intolleranza al lattosio</h3>
+<p>Ingredienti: zucchero, olio di girasole, nocciole, cacao, latte scremato in polvere. Nessuna dicitura "senza lattosio" e nessun valore di lattosio in tabella. Il latte in polvere contiene lattosio: l'indice scende al livello {E}, "Contiene lattosio", e il motivo indicato è proprio quell'ingrediente.</p>
+<h3>Un biscotto, profilo vegano</h3>
+<p>Ingredienti: farina di frumento, zucchero, olio di girasole, emulsionante (mono- e digliceridi degli acidi grassi), aromi. Nessun ingrediente è sicuramente di origine animale, ma emulsionante e aromi potrebbero esserlo e il produttore non dichiara il prodotto vegano. Risultato: livello {C} "Probabile", con i due ingredienti ambigui elencati tra i motivi che abbassano l'indice.</p>
+<h3>Una barretta, profilo allergia alla frutta a guscio</h3>
+<p>Ingredienti: fiocchi d'avena, miele, uvetta, semi di girasole. Sulla confezione: "può contenere tracce di frutta a guscio". Nessun ingrediente contiene frutta a guscio, ma l'avviso di possibile contaminazione porta il prodotto a un livello di attenzione {D}: per chi ha un'allergia è un'informazione da non ignorare.</p>
+<p class="meta">Esempi costruiti per spiegare le regole: non riguardano prodotti reali.</p>"""
+PAGES['indice-affidabilita']['body'] += S('Tre esempi pratici', _ES.replace('{E}', lv('E', '✕')).replace('{C}', lv('C', '~')).replace('{D}', lv('D', '!'))) + fonti('off', 'min', 'r1169', 'r828', 'r1924', 'ciqual')
+
+INFO = [
+    ('📱', 'Resta sul telefono', 'Intolleranze e profilo, profili della famiglia, buoni SSN, diario, pasti del conta carboidrati, foto di ingredienti, menù e scontrini (lette sul dispositivo).'),
+    ('☁️', 'Arriva ai server di Celì', 'Identificativo anonimo, codici a barre cercati, prodotti salvati, liste condivise, prodotti e recensioni che pubblichi, email solo se la colleghi. Database in Unione Europea.'),
+    ('🤝', 'Passa a fornitori esterni', "Notifiche push (Expo), abbonamenti (RevenueCat, Apple, Google), email (Resend), codici a barre non trovati (Open Food Facts). Elenco completo nell'informativa."),
+    ('🗑️', 'Si cancella', 'Da Altro → Privacy e dati → Elimina i miei dati: account e dati collegati vengono eliminati. Restano, senza legame con te, i contenuti pubblici come i prodotti aggiunti.'),
+    ('📶', 'Serve la connessione', 'Per cercare un prodotto nuovo, i locali, le notifiche e la lista condivisa. Offline funzionano le schede già aperte, la lettura delle foto, le schede viaggio e, con Premium, il catalogo scaricato.'),
+]
+PAGES['sicurezza-privacy']['body'] = (
+    S("I tuoi dati in un colpo d'occhio", '<div class="who infog">' + ''.join(
+        f'<div class="infob"><span class="em" aria-hidden="true">{e}</span><h3>{E(h)}</h3><p>{E(d)}</p></div>' for e, h, d in INFO) + '</div>')
+    + PAGES['sicurezza-privacy']['body']
+    + S('Perché ci tengo così tanto', """<p>Nel mio lavoro mi occupo di cybersecurity e protezione dei dati: valuto rischi, verifico controlli e aiuto le organizzazioni ad adeguarsi a norme come il GDPR. Ho progettato Celì con lo stesso metodo. Prima di raccogliere un dato mi chiedo se serve davvero; se serve, lo tengo sul telefono quando possibile; se deve arrivare al server, lo proteggo con regole di accesso e lo conservo solo per il tempo necessario.</p><p>— Maria Luisa Mele, <a href="/chi-sono/">fondatrice di Celì</a></p>""")
+    + fonti('gdpr', 'garante'))
+
+PAGES['chi-sono']['body'] += S('Le tappe di Celì', """<ul>
+<li><strong>2026:</strong> l'idea, nata dalle difficoltà di chi fa la spesa con la celiachia, e il primo prototipo dello scanner.</li>
+<li><strong>Le prime prove:</strong> Celì si apre al lattosio, al vegano, ai 14 allergeni, agli zuccheri e alla famiglia.</li>
+<li><strong>Dicembre 2026:</strong> il sito celiapp.it, la community su Telegram e la ricerca dei primi 40 tester.</li>
+<li><strong>Prossima tappa:</strong> l'uscita su Google Play e App Store.</li>
+</ul>""")
+
+FAQ.insert(1, ('In generale', [
+    ('Posso usare Celì anche se non ho intolleranze alimentari?', 'Sì. Celì serve anche a chi vuole semplicemente sapere cosa compra: zuccheri e carboidrati, additivi, grado di lavorazione, valutazione nutrizionale indicativa e avvisi sui richiami alimentari.'),
+    ('Qual è la differenza tra allergia e intolleranza alimentare?', "In un'allergia reagisce il sistema immunitario, anche a quantità minime: per questo contano anche le tracce. In un'intolleranza, come quella al lattosio, il disturbo dipende di solito dalla quantità. Per una diagnosi serve il medico; in Celì i due casi hanno profili e regole separati."),
+]))
+FAQ[2][1].extend([
+    ('Cosa succede quando un produttore modifica gli ingredienti?', "La scheda si aggiorna quando il database riceve i nuovi dati, da Open Food Facts o dalla community. Se il punteggio cambia, nella scheda trovi la cronologia. Fino ad allora fa fede l'etichetta che hai in mano: se è diversa, puoi aggiornare il prodotto dall'app."),
+    ('Come vengono aggiornati i valori nutrizionali?', 'Arrivano da Open Food Facts e dalla community; un valore inserito da un utente viene pubblicato quando una seconda persona inserisce lo stesso dato. Il catalogo viene aggiornato ogni settimana.'),
+])
+FAQ[3][1].extend([
+    ('Come vengono riconosciuti gli ingredienti di origine animale?', 'Celì cerca gli ingredienti sicuramente animali, anche con nomi meno evidenti o sigle E, e segnala quelli che possono avere origine animale o vegetale, come aromi o mono- e digliceridi. Una certificazione o una dichiarazione del produttore pesano più della deduzione.'),
+    ('Come vengono gestiti i richiami relativi a specifici lotti?', "Celì ti avvisa quando un richiamo riguarda un prodotto che hai salvato, ma non conosce il lotto della tua confezione. Apri l'avviso ufficiale e confronta lotto e scadenza con quelli stampati sul prodotto."),
+])
+_tutte = [qa for _, g in FAQ for qa in g]
+PAGES['faq']['body'] = '<div class="faq">' + ''.join(f'<h2>{E(ti)}</h2>' + ''.join(f'<details><summary>{E(q)}</summary><p>{a}</p></details>' for q, a in g) for ti, g in FAQ) + '</div>'
+PAGES['faq']['ld_extra'] = [faq_ld(_tutte)]
+
+PAGES['locali'] = dict(
+    title='Ristoranti e locali con opzioni senza glutine – Celì',
+    desc="Trova ristoranti, pizzerie, bar e gelaterie con opzioni senza glutine vicino a te, con le recensioni della community e i filtri per aperto ora e consegna.",
+    h1='Trova un locale adatto alle tue esigenze',
+    lead="Mangiare fuori con la celiachia o un'intolleranza richiede fiducia. Celì ti mostra i locali con opzioni senza glutine vicino a te e le esperienze di chi ci è già stato.",
+    crumb='Locali senza glutine',
+    body=S('Come funziona la ricerca', """<ul>
+<li><strong>Vicino a te:</strong> aprendo la sezione Locali, Celì usa la tua posizione approssimativa per mostrarti i locali intorno. Le coordinate servono solo per la ricerca e non vengono conservate.</li>
+<li><strong>Filtri:</strong> tipo di cucina, aperto ora, consegna a domicilio e asporto, quando il locale ha questi dati.</li>
+<li><strong>Scheda del locale:</strong> orari, telefono, sito e indicazioni stradali con un tocco.</li>
+</ul>""") +
+    S('Che locali trovi', """<p>Ristoranti, pizzerie, bar, gelaterie e pasticcerie con opzioni senza glutine, compresi quelli interamente senza glutine. I dati vengono da OpenStreetMap, la mappa libera costruita dai volontari, e dalle segnalazioni della community di Celì, che controllo prima della pubblicazione. Puoi proporre un locale che manca direttamente dall'app.</p>""") +
+    S('Le recensioni della community', """<p>Chi ha mangiato in un locale può lasciare una recensione su ciò che conta davvero: attenzione alla contaminazione, preparazione del personale, scelta di piatti. Le recensioni inappropriate si possono segnalare e vengono moderate.</p>""") +
+    S('I limiti', """<p>I locali elencati non sono certificati da Celì né dall'Associazione Italiana Celiachia: la presenza di opzioni senza glutine è segnalata da terzi e può cambiare. Prima di ordinare, chiedi sempre al personale come vengono preparati i piatti.</p>""") +
+    S('Locali città per città', "<!-- celi:citta --><p>L'elenco delle città viene pubblicato e aggiornato ogni settimana.</p><!-- /celi:citta -->") +
+    S('In viaggio', """<p>Fuori dall'Italia usa le <a href="/celiachia/">schede viaggio in 11 lingue</a> per spiegare le tue esigenze al ristorante, anche senza connessione. Altre risposte nelle <a href="/faq/">domande frequenti</a>.</p>""") + fonti('osm'),
+)
+
+ARTICOLI = [
+    dict(slug='scanner-alimentare-affidabile', data='2026-12-11',
+         title='Come funziona uno scanner alimentare e quanto è affidabile?',
+         desc="Cosa c'è davvero dietro il codice a barre, da dove arrivano i dati di un'app alimentare e quali limiti conoscere per usarla bene.",
+         lead="Inquadri il codice a barre e in un secondo hai ingredienti e valutazioni. Ma da dove arrivano queste informazioni, e quanto puoi fidarti?",
+         body=S('Il codice a barre non contiene gli ingredienti', """<p>Il codice EAN stampato sulla confezione è un numero che identifica il prodotto, assegnato secondo gli standard GS1: non contiene ingredienti né valori nutrizionali. Lo scanner legge il numero e lo usa come chiave per cercare il prodotto in un database. La qualità del risultato dipende quindi da una sola domanda: quanto sono completi e aggiornati i dati associati a quel numero?</p>""") +
+         S('Da dove arrivano i dati', """<p>Le app alimentari usano di solito una o più di queste fonti:</p><ul>
+<li><strong>Database aperti</strong>, come Open Food Facts, alimentati da volontari che fotografano e trascrivono le etichette.</li>
+<li><strong>Fonti istituzionali</strong>, come il Registro nazionale degli alimenti senza glutine del Ministero della Salute.</li>
+<li><strong>Dati dei produttori</strong> e contributi degli utenti dell'app stessa.</li></ul>
+<p>Ognuna ha punti di forza e limiti: un database aperto copre moltissimi prodotti ma può avere schede incomplete; una fonte istituzionale è affidabile ma copre un ambito preciso.</p>""") +
+         S('I limiti da conoscere', """<ul>
+<li><strong>Le ricette cambiano.</strong> Un produttore può modificare gli ingredienti, e il database se ne accorge solo dopo.</li>
+<li><strong>Le schede possono essere incomplete:</strong> un ingrediente trascritto male o una dicitura mancante cambiano la valutazione.</li>
+<li><strong>Le contaminazioni non dichiarate</strong> non si vedono in nessuna etichetta, e quindi in nessuna app.</li>
+<li><strong>Un algoritmo deduce, non verifica.</strong> Se un prodotto "sembra" privo di un ingrediente, non è detto che il produttore lo garantisca.</li></ul>""") +
+         S('Come usarlo bene', """<p>Uno scanner è utile per scartare in fretta i prodotti incompatibili e per orientarti tra quelli possibili. Per l'ultima parola vale l'etichetta che hai in mano. Preferisci le app che ti dicono <em>perché</em> danno un certo risultato e da quale fonte: è il motivo per cui Celì affianca a ogni valutazione un <a href="/indice-affidabilita/">indice di affidabilità</a> con i motivi elencati uno per uno.</p>""") + fonti('gs1', 'off', 'min', 'r1169')),
+    dict(slug='puo-contenere-tracce', data='2026-12-11',
+         title='Cosa significa "può contenere tracce di"?',
+         desc="La dicitura sulle possibili tracce di allergeni: cosa dice la legge, cosa significa per chi ha un'allergia o un'intolleranza e perché la sua assenza non è una garanzia.",
+         lead="È una delle frasi più comuni sulle confezioni, e una delle più fraintese. Ecco cosa indica davvero e cosa no.",
+         body=S("Un'indicazione volontaria", """<p>Il Regolamento (UE) n. 1169/2011 obbliga a indicare gli allergeni presenti come ingredienti, evidenziandoli nella lista. La dicitura "può contenere tracce di" è diversa: segnala un <strong>rischio di contaminazione</strong> durante la produzione, per esempio perché sulla stessa linea si lavora anche un altro prodotto. Rientra tra le informazioni fornite volontariamente, che per legge non devono essere ingannevoli né ambigue.</p>""") +
+         S('Cosa significa, in pratica', """<ul>
+<li>Non significa che l'allergene ci sia: significa che il produttore non può escluderlo.</li>
+<li>Non indica una quantità: non esiste una soglia europea unica che stabilisca quando usarla.</li>
+<li>La sua <strong>assenza</strong> non garantisce l'assenza dell'allergene: alcuni produttori la usano più di altri.</li></ul>""") +
+         S('Allergia, intolleranza e celiachia', """<p>Per chi ha un'allergia alimentare anche quantità minime possono essere un problema: le tracce vanno prese sul serio, e il comportamento giusto va concordato con l'allergologo. Nell'intolleranza al lattosio il disturbo dipende di solito dalla quantità, e le tracce da contaminazione sono minime. Per il glutine, la dicitura "senza glutine" ha invece un significato preciso: il Regolamento di esecuzione (UE) n. 828/2014 la consente solo se il prodotto contiene al massimo 20 mg/kg di glutine.</p>""") +
+         S('Come la tratta Celì', """<p>Celì mostra sempre gli avvisi di tracce e li considera nell'<a href="/indice-affidabilita/">indice di affidabilità</a>: per gli allergeni portano il prodotto a un livello di attenzione, per il lattosio pesano meno. Trovi i 14 allergeni nella pagina dedicata alle <a href="/allergie-alimentari/">allergie alimentari</a>.</p>
+<div class="callout"><p>Questo articolo spiega le norme sull'etichettatura e non è un consiglio medico: per la tua situazione rivolgiti al medico o all'allergologo.</p></div>""") + fonti('r1169', 'r828')),
+    dict(slug='app-alimentari-privacy', data='2026-12-11',
+         title='App alimentari e privacy: dove finiscono i tuoi dati?',
+         desc="Allergie, intolleranze e abitudini alimentari possono rivelare molto sulla tua salute. Cosa controllare prima di installare un'app alimentare.",
+         lead="Un'app che conosce le tue allergie e la tua spesa sa molto di te. Ecco perché questi dati meritano attenzione e cosa verificare prima di affidarli a qualcuno.",
+         body=S('Dati alimentari, dati delicati', """<p>Un'intolleranza, un'allergia o la celiachia sono informazioni sulla salute. Il GDPR le considera <strong>categorie particolari di dati</strong>, con regole più severe per il loro trattamento. Anche dati in apparenza innocui, come la lista della spesa o i prodotti scansionati, se raccolti nel tempo possono far intuire abitudini, condizioni di salute o la composizione di una famiglia.</p>""") +
+         S('Cinque domande da farsi prima di installare', """<ol>
+<li><strong>Serve un account con nome ed email?</strong> Se l'app funziona anche senza, è un buon segno.</li>
+<li><strong>Dove restano i miei dati?</strong> Le informazioni conservate sul telefono non viaggiano verso server di terzi.</li>
+<li><strong>Ci sono pubblicità o strumenti di tracciamento?</strong> La pubblicità profilata vive di dati.</li>
+<li><strong>Chi sono i fornitori?</strong> Un'informativa seria li elenca, con il ruolo e il paese.</li>
+<li><strong>Posso cancellare tutto da solo?</strong> La cancellazione dovrebbe essere a portata di mano, nell'app.</li></ol>""") +
+         S('Come ho risposto io con Celì', """<p>Celì funziona senza registrazione nominativa, tiene sul telefono intolleranze, profili della famiglia e buoni SSN, legge le foto sul dispositivo e non ha pubblicità profilata. Tutto si cancella da <strong>Altro → Privacy e dati</strong>. I dettagli sono nella pagina <a href="/sicurezza-privacy/">sicurezza e privacy</a> e nell'<a href="/privacy.html">informativa</a>.</p>""") + fonti('gdpr', 'garante')),
+]
+
+
+def _fmt(d):
+    return datetime.date.fromisoformat(d).strftime('%d/%m/%Y')
+
+
+for _a in ARTICOLI:
+    PAGES['blog/' + _a['slug']] = dict(
+        title=_a['title'] + ' – Celì', desc=_a['desc'], h1=_a['title'], lead=_a['lead'], crumb=_a['title'], parent=('blog', 'Blog'),
+        body=_a['body'], meta=f"Pubblicato il {_fmt(_a['data'])} · Di Maria Luisa Mele, fondatrice di Celì",
+        ld_extra=[{'@context': 'https://schema.org', '@type': 'Article', 'headline': _a['title'], 'description': _a['desc'],
+                   'datePublished': _a['data'], 'dateModified': _a['data'], 'inLanguage': 'it-IT',
+                   'author': {'@type': 'Person', '@id': f'{SITE}/chi-sono/#persona', 'name': 'Maria Luisa Mele'},
+                   'image': f'{SITE}/img/celi-anteprima-social.jpg', 'mainEntityOfPage': f"{SITE}/blog/{_a['slug']}/"}])
+
+PAGES['blog'] = dict(
+    title='Il blog di Celì: etichette, allergeni e spesa consapevole',
+    desc="Articoli per leggere meglio le etichette, capire allergeni e intolleranze, organizzare la spesa e proteggere i tuoi dati.",
+    h1='Il blog di Celì', crumb='Blog',
+    lead='Etichette, allergeni, spesa di famiglia e privacy, spiegati con fonti verificabili.',
+    body=''.join(f'<section><h2><a href="/blog/{a["slug"]}/" style="color:inherit;text-decoration:none">{E(a["title"])}</a></h2><p>{E(a["desc"])}</p><p class="meta">{_fmt(a["data"])} · Maria Luisa Mele</p><a class="more" href="/blog/{a["slug"]}/">Leggi</a></section>' for a in ARTICOLI),
+)
+
 def build():
     sito = f'<p>Il mio sito personale: <a href="{SITO_FONDATRICE}" target="_blank" rel="noopener">{SITO_FONDATRICE.replace("https://", "")}</a>.</p>' if SITO_FONDATRICE else ''
     for slug, p in PAGES.items():
         p = dict(p); p['body'] = p['body'].replace('__SITO__', sito)
         os.makedirs(f'{OUT}/{slug}', exist_ok=True)
-        open(f'{OUT}/{slug}/index.html', 'w', encoding='utf-8').write(page(slug, **p))
+        html_out = page(slug, **p)
+        dest = f'{OUT}/{slug}/index.html'
+        if slug == 'locali' and os.path.exists(dest):   # mantiene l'elenco delle città scritto da seo_pages.py
+            m = re.search(r'<!-- celi:citta -->.*?<!-- /celi:citta -->', open(dest, encoding='utf-8').read(), re.S)
+            if m: html_out = re.sub(r'<!-- celi:citta -->.*?<!-- /celi:citta -->', lambda _: m.group(0), html_out, flags=re.S)
+        open(dest, 'w', encoding='utf-8').write(html_out)
     # intestazione e piè di pagina della homepage
     hp = f'{OUT}/index.html'
     t = open(hp, encoding='utf-8').read()

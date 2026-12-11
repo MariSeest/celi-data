@@ -77,7 +77,9 @@ def main():
         city = (v.get('address') or '').split(',')[-1].strip()
         if len(city) < 2 or any(ch.isdigit() for ch in city): continue
         by_city.setdefault(city, []).append(v)
-    shutil.rmtree(f'{OUT}/locali', ignore_errors=True); os.makedirs(f'{OUT}/locali')
+    os.makedirs(f'{OUT}/locali', exist_ok=True)
+    for f in os.listdir(f'{OUT}/locali'):   # rifà le pagine delle città, non la pagina principale (scritta da sito_pagine.py)
+        if f.endswith('.html') and f != 'index.html': os.remove(f'{OUT}/locali/{f}')
     index = []
     for city, vs in sorted(by_city.items()):
         if len(vs) < 2: continue
@@ -88,15 +90,23 @@ def main():
         items = ''.join(f"<li><b>{E(v['name'])}</b> <span class='mut'>{E(v.get('kind') or '')}{' · ' + E(v['address']) if v.get('address') else ''}{' · 100% senza glutine' if v.get('gf') == 'only' else ''}</span></li>" for v in sorted(vs, key=lambda x: (x.get('gf') != 'only', x['name'])))
         body = f"<h1>Senza glutine a {E(city)}</h1><p class='mut'>{len(vs)} locali segnalati su OpenStreetMap e dalla community di Celì. Non sono certificati: chiedi sempre come vengono preparati i piatti.</p><ul>{items}</ul><a class='btn' href='{SITE}/'>Scopri l'app Celì</a>"
         open(f'{OUT}/{path}', 'w', encoding='utf-8').write(page(t, d, body, path)); urls.append(path); index.append((city, path, len(vs)))
-    body = "<h1>Locali senza glutine in Italia</h1><ul>" + ''.join(f"<li><a href='{SITE}/{p}'>{E(c)}</a> <span class='mut'>({n})</span></li>" for c, p, n in index) + "</ul>"
-    open(f'{OUT}/locali/index.html', 'w', encoding='utf-8').write(page('Locali senza glutine in Italia, città per città – Celì', 'Elenco delle città con locali con opzioni senza glutine.', body, 'locali/index.html')); urls.append('locali/index.html')
+    lista = "<ul>" + ''.join(f"<li><a href='/{p}'>{E(c)}</a> <span class='meta'>({n} locali)</span></li>" for c, p, n in index) + "</ul>"
+    li_path = f'{OUT}/locali/index.html'
+    if os.path.exists(li_path) and '<!-- celi:citta -->' in open(li_path, encoding='utf-8').read():
+        t = open(li_path, encoding='utf-8').read()
+        t = re.sub(r'<!-- celi:citta -->.*?<!-- /celi:citta -->', lambda _: '<!-- celi:citta -->' + lista + '<!-- /celi:citta -->', t, flags=re.S)
+        open(li_path, 'w', encoding='utf-8').write(t)
+    else:
+        open(li_path, 'w', encoding='utf-8').write(page('Locali senza glutine in Italia, città per città – Celì', 'Elenco delle città con locali con opzioni senza glutine.', '<h1>Locali senza glutine in Italia</h1>' + lista, 'locali/'))
     # ---- Sitemap e robots ----
     base = ['', 'scanner-alimentare/', 'indice-affidabilita/', 'celiachia/', 'intolleranza-lattosio/', 'allergie-alimentari/',
             'alimentazione-vegana/', 'conteggio-carboidrati/', 'famiglia/', 'richiami-alimentari/', 'sicurezza-privacy/',
-            'faq/', 'chi-sono/', 'privacy.html', 'termini.html']
+            'faq/', 'chi-sono/', 'locali/', 'blog/', 'blog/scanner-alimentare-affidabile/', 'blog/puo-contenere-tracce/',
+            'blog/app-alimentari-privacy/', 'privacy.html', 'termini.html']
     sm = ''.join(f'<url><loc>{SITE}/{u}</loc><lastmod>{oggi}</lastmod></url>' for u in base + urls)
     open(f'{OUT}/sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
-    open(f'{OUT}/robots.txt', 'w').write(f"User-agent: *\nDisallow: /admin.html\nDisallow: /approva-locale.html\nDisallow: /approva-segnalazione.html\nDisallow: /consenso.html\nDisallow: /premio.html\nDisallow: /firma.html\nSitemap: {SITE}/sitemap.xml\n")
+    # Le pagine operative hanno <meta name="robots" content="noindex">: non le elenco qui, per non pubblicizzarne gli indirizzi
+    open(f'{OUT}/robots.txt', 'w').write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     print(len(prods), 'pagine prodotto,', len(index), 'pagine città')
 
 if __name__ == '__main__':
