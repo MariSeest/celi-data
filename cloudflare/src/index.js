@@ -124,7 +124,7 @@ function proteggi(res, url) {
   h.set('Cross-Origin-Opener-Policy', 'same-origin');
   h.set('X-Frame-Options', 'DENY');
   // la stessa regola delle pagine, più il blocco dell'incorporamento che dentro le pagine non si può scrivere
-  if ((h.get('content-type') || '').includes('text/html')) h.set('Content-Security-Policy', "frame-ancestors 'none'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests");
+  if ((h.get('content-type') || '').includes('text/html')) { h.set('Content-Security-Policy', "frame-ancestors 'none'; form-action 'self'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests"); h.delete('Access-Control-Allow-Origin'); }
   if (url.pathname === '/admin.html' || /approva|premio|consenso/.test(url.pathname)) { h.set('Cache-Control', 'no-store'); h.set('Referrer-Policy', 'no-referrer'); h.set('X-Robots-Tag', 'noindex, nofollow'); }
   h.delete('x-github-request-id'); h.delete('via'); h.delete('x-served-by'); h.delete('x-fastly-request-id');
   return r;
