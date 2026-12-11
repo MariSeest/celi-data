@@ -172,3 +172,27 @@ img{max-width:100%;height:auto}
 .infob{background:var(--card);border-radius:18px;padding:18px}
 .infob h3{font-size:17px;margin:8px 0 6px}.infob p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.45}
 .who .infob a{display:inline;padding:0;background:none;border:0;color:var(--red)}
+/* ---- animazioni (attive solo con JS e senza "riduci movimento") ---- */
+.anim .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease var(--d,0ms),transform .6s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.anim .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1,.hero .kicker,.hero .lead,.hero .cta,.hero .soon{animation:sale .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero .kicker{animation-delay:.05s}.hero h1{animation-delay:.12s}.hero .lead{animation-delay:.24s}.hero .cta{animation-delay:.36s}.hero .soon{animation-delay:.48s}
+  .hero .phone{animation:entra 1s cubic-bezier(.2,.7,.2,1) .2s both,galleggia 6s ease-in-out 1.2s infinite}
+  .hero .phone{position:relative;overflow:hidden}
+  .hero .phone::after{content:"";position:absolute;left:14%;right:14%;top:58%;height:3px;border-radius:3px;background:#ff2d4b;box-shadow:0 0 14px 3px rgba(255,45,75,.55);animation:scansiona 2.6s ease-in-out 1.4s infinite;opacity:0}
+  .feat,.who a,.plan,.panel-box,.infob{transition:transform .25s ease,box-shadow .25s ease,border-color .15s}
+  .feat:hover,.plan:hover,.infob:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,20,20,.08)}
+  .who a:hover{transform:translateY(-4px)}
+  .feat:hover .ico{transform:rotate(-6deg) scale(1.08)}
+  .ico{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+  .btn{transition:background .2s,transform .15s}.btn:hover{transform:translateY(-2px)}.btn:active{transform:none}
+  .shots figure .phone{transition:transform .35s ease}.shots figure:hover .phone{transform:translateY(-8px) rotate(-1deg)}
+  .more::after{display:inline-block;transition:transform .2s}.more:hover::after{transform:translateX(4px)}
+  .lv{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+}
+@keyframes sale{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes entra{from{opacity:0;transform:translateY(40px) rotate(3deg)}to{opacity:1;transform:none}}
+@keyframes galleggia{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes scansiona{0%{opacity:0;transform:translateY(-110px)}15%{opacity:1}50%{transform:translateY(55px)}85%{opacity:1}100%{opacity:0;transform:translateY(-110px)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
