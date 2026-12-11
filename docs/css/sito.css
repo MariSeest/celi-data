@@ -30,7 +30,7 @@ nav a:hover{color:var(--red)}
 .soon{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .soon span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;color:var(--mut);background:#fff}
 .phone{width:min(300px,100%);margin:0 auto;border-radius:44px;background:#141414;padding:12px;box-shadow:0 30px 70px rgba(20,20,20,.22)}
-.phone img{display:block;width:100%;border-radius:34px}
+.phone img{display:block;width:100%;height:auto;border-radius:34px}
 section{padding:72px 0}
 .community{padding-top:0}
 .cbox{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid var(--red);border-radius:22px;padding:28px}
@@ -166,3 +166,5 @@ nav .dd .panel a:hover{background:var(--card)}
 footer .links{display:flex;gap:8px 18px;flex-wrap:wrap}
 @media (max-width:860px){nav{flex-wrap:nowrap;gap:10px}nav .soc{display:none}header .btn{min-height:40px;padding:8px 14px;font-size:14px;border-radius:12px}.mmenu .panel{max-height:calc(100vh - 64px);overflow:auto}}
 @media (max-width:360px){.brand{font-size:20px}header .btn{padding:8px 10px}}
+img{max-width:100%;height:auto}
+.brand img{height:36px}

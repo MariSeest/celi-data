@@ -140,7 +140,7 @@ def page(slug, title, desc, h1, lead, body, img='celi-scanner-alimentare', alt='
 <meta name="theme-color" content="#c8102e">
 <link rel="icon" href="/img/icon.png">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/sito.css">
+<link rel="stylesheet" href="/css/sito.css?v=2">
 {scripts}
 </head>
 <body>
