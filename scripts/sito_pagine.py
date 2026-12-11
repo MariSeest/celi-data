@@ -455,6 +455,7 @@ PAGES['sicurezza-privacy'] = dict(
 <li>I <strong>codici a barre</strong> che cerchi, per mostrarti la scheda, senza dati che ti identifichino.</li>
 <li>I <strong>prodotti salvati</strong>, per avvisarti dei richiami.</li>
 <li>L'<strong>email</strong>, solo se scegli di collegarla per ritrovare i tuoi dati su un altro telefono o per pubblicare recensioni.</li>
+<li>Il <strong>backup delle impostazioni</strong>, solo se lo attivi: viene cifrato sul telefono con un codice che conosci solo tu, quindi sul server arriva un blocco illeggibile.</li>
 <li>Statistiche d'uso essenziali, come il numero di persone che aprono l'app ogni giorno, conservate al massimo 400 giorni.</li>
 </ul>
 <p>L'elenco completo, con basi giuridiche e tempi di conservazione, è nell'<a href="/privacy.html">informativa privacy</a>.</p>''') +
