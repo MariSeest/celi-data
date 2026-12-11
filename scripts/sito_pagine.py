@@ -11,7 +11,7 @@ SITE = 'https://celiapp.it'
 OUT = 'docs'
 OGGI = datetime.date.today().isoformat()
 E = html.escape
-LINKEDIN = ''          # es. 'https://www.linkedin.com/company/celiapp-it/' : compare nel menu e nel piè di pagina quando è compilato
+LINKEDIN = 'https://www.linkedin.com/company/cel%C3%ACapp-it'          # es. 'https://www.linkedin.com/company/celiapp-it/' : compare nel menu e nel piè di pagina quando è compilato
 SITO_FONDATRICE = ''   # es. 'https://luisamele.it' : compare nella pagina "Chi sono" quando è online
 
 ESIGENZE = [
@@ -108,6 +108,9 @@ def related(slug):
         f'<a href="/{s}/">{E(n)}</a>' for s, n in items if s != slug) + '</p></section>'
 
 
+FIRMA = '<a href="/chi-sono/">Maria Luisa Mele</a>'
+
+
 def page(slug, title, desc, h1, lead, body, img='celi-scanner-alimentare', alt='Schermata dell\'app Celì', ld_extra=None, crumb=None, parent=None, meta=None):
     url = f'{SITE}/{slug}/'
     crumb = crumb or h1
@@ -157,8 +160,9 @@ def page(slug, title, desc, h1, lead, body, img='celi-scanner-alimentare', alt='
 <div class="wrap art">
 <div>
 {body}
+{dal_blog(slug)}
 {related(slug)}
-<p class="meta">{meta or f"Ultimo aggiornamento: {datetime.date.today().strftime('%d/%m/%Y')} · Testo di Maria Luisa Mele"}</p>
+<p class="meta">{meta or 'Ultimo aggiornamento: ' + datetime.date.today().strftime('%d/%m/%Y') + ' · Testo di ' + FIRMA}</p>
 </div>
 {side(img, alt)}
 </div>
@@ -167,6 +171,21 @@ def page(slug, title, desc, h1, lead, body, img='celi-scanner-alimentare', alt='
 </body>
 </html>
 '''
+
+
+BLOG_PER_PAGINA = {
+    'scanner-alimentare': ['scanner-alimentare-affidabile'], 'indice-affidabilita': ['scanner-alimentare-affidabile'],
+    'allergie-alimentari': ['puo-contenere-tracce'], 'celiachia': ['puo-contenere-tracce'], 'intolleranza-lattosio': ['puo-contenere-tracce'],
+    'sicurezza-privacy': ['app-alimentari-privacy'], 'chi-sono': ['app-alimentari-privacy'], 'faq': ['scanner-alimentare-affidabile', 'puo-contenere-tracce', 'app-alimentari-privacy'],
+}
+
+
+def dal_blog(slug):
+    arts = {a['slug']: a for a in globals().get('ARTICOLI', [])}
+    sel = [arts[s] for s in BLOG_PER_PAGINA.get(slug, []) if s in arts]
+    if not sel: return ''
+    return '<section><h2>Approfondisci sul blog</h2>' + ''.join(
+        f'<div class="callout"><p><a href="/blog/{a["slug"]}/"><strong>{E(a["title"])}</strong></a><br>{E(a["desc"])}</p></div>' for a in sel) + '</section>'
 
 
 def S(h, inner):
@@ -431,15 +450,15 @@ FAQ = [
     ]),
     ('Scanner e informazioni', [
         ('Da dove arrivano le informazioni sui prodotti?', "Da Open Food Facts, dal Registro nazionale degli alimenti senza glutine del Ministero della Salute e dai dati verificati dalla community di Celì."),
-        ('Cosa significa la percentuale?', "È l'indice di affidabilità: dice quanto le informazioni disponibili garantiscono che il prodotto sia adatto alla tua esigenza. Non è una probabilità di sicurezza. Trovi tutto nella pagina sull'indice di affidabilità."),
+        ('Cosa significa la percentuale?', "È l'indice di affidabilità: dice quanto le informazioni disponibili garantiscono che il prodotto sia adatto alla tua esigenza. Non è una probabilità di sicurezza. Trovi tutto nella pagina sull'<a href=\"/indice-affidabilita/\">indice di affidabilità</a> e nell'articolo <a href=\"/blog/scanner-alimentare-affidabile/\">quanto è affidabile uno scanner alimentare</a>."),
         ('E se un prodotto non c\'è?', 'Puoi fotografare la lista degli ingredienti e valutarla subito, oppure aggiungere il prodotto per tutti. Ogni 10 prodotti mancanti aggiunti e verificati ricevi un mese di Premium.'),
         ('Posso segnalare un errore?', 'Sì, da ogni scheda prodotto puoi segnalare un punteggio o un dato sbagliato.'),
     ]),
     ('Esigenze alimentari', [
         ('Posso selezionare più esigenze insieme?', 'Sì: puoi attivare glutine, lattosio, vegano, zuccheri e uno o più dei 14 allergeni, e aggiungere ingredienti da evitare scelti da te.'),
-        ('Come vengono gestite le tracce?', 'Gli avvisi "può contenere tracce" vengono sempre mostrati e abbassano l\'indice. Per il lattosio pesano meno, perché l\'intolleranza dipende dalla quantità; per le allergie portano a un livello di attenzione.'),
+        ('Come vengono gestite le tracce?', 'Gli avvisi "può contenere tracce" vengono sempre mostrati e abbassano l\'indice. Per il lattosio pesano meno, perché l\'intolleranza dipende dalla quantità; per le allergie portano a un livello di attenzione. Approfondisci: <a href="/blog/puo-contenere-tracce/">cosa significa "può contenere tracce di"</a>.'),
         ('Posso calcolare i carboidrati di un pasto?', 'Sì, con il conta carboidrati: aggiungi i prodotti e i grammi e Celì somma carboidrati e zuccheri. Non calcola dosi di insulina.'),
-        ('Posso creare profili per la mia famiglia?', 'Sì: il primo profilo è gratis, con Premium ne aggiungi quanti ne servono, anche per bambini divisi per fascia d\'età.'),
+        ('Posso creare profili per la mia famiglia?', 'Sì: il primo profilo è gratis, con Premium ne aggiungi quanti ne servono, anche per bambini divisi per fascia d\'età. Tutto nella pagina <a href="/famiglia/">Famiglia</a>.'),
     ]),
     ('Celiachia', [
         ('Posso consultare il Registro nazionale?', 'Sì, puoi cercarlo per nome o marca e ricevere un avviso se un prodotto salvato esce dal Registro.'),
@@ -449,7 +468,7 @@ FAQ = [
     ('Sicurezza e privacy', [
         ('Dove vengono conservati i miei dati?', 'Intolleranze, profili familiari, buoni SSN e diario restano sul tuo telefono. Sui server arrivano solo i dati necessari al funzionamento, elencati nell\'informativa privacy.'),
         ('Le foto vengono inviate a un server?', "No: le foto di ingredienti, menù e scontrini vengono lette sul telefono. Solo quando aggiungi un prodotto puoi scegliere di inviare la foto dell'etichetta per la verifica."),
-        ('Celì usa i miei dati per la pubblicità?', 'No: niente pubblicità profilata e nessuna vendita di dati.'),
+        ('Celì usa i miei dati per la pubblicità?', 'No: niente pubblicità profilata e nessuna vendita di dati. Leggi anche <a href="/blog/app-alimentari-privacy/">app alimentari e privacy: dove finiscono i tuoi dati</a>.'),
         ('Come elimino i miei dati?', "Dall'app: Altro → Privacy e dati → Elimina i miei dati."),
     ]),
 ]
@@ -497,7 +516,7 @@ PAGES['chi-sono'] = dict(
 # Aggiunte dopo l'audit dell'11/12/2026
 FONTI = {
     'off': ('Open Food Facts', 'https://it.openfoodfacts.org/'),
-    'min': ('Ministero della Salute', 'https://www.salute.gov.it/'),
+    'min': ('Ministero della Salute, portale (Registro nazionale degli alimenti senza glutine)', 'https://www.salute.gov.it/'),
     'r1169': ('Regolamento (UE) n. 1169/2011 sulle informazioni alimentari ai consumatori', 'https://eur-lex.europa.eu/eli/reg/2011/1169/oj'),
     'r828': ('Regolamento di esecuzione (UE) n. 828/2014 su "senza glutine"', 'https://eur-lex.europa.eu/eli/reg_impl/2014/828/oj'),
     'r1924': ('Regolamento (CE) n. 1924/2006 sulle indicazioni nutrizionali', 'https://eur-lex.europa.eu/eli/reg/2006/1924/oj'),
@@ -505,6 +524,7 @@ FONTI = {
     'garante': ('Garante per la protezione dei dati personali', 'https://www.garanteprivacy.it/'),
     'osm': ('OpenStreetMap', 'https://www.openstreetmap.org/'),
     'ciqual': ('Tabella CIQUAL (ANSES)', 'https://ciqual.anses.fr/'),
+    'richiami': ('Ministero della Salute, avvisi e richiami di prodotti alimentari', 'https://www.salute.gov.it/new/it/avvisi/avvisi-e-richiami-di-prodotti-alimentari/'),
     'gs1': ('GS1, standard dei codici a barre EAN/UPC', 'https://www.gs1.org/standards/barcodes/ean-upc'),
 }
 
@@ -626,10 +646,13 @@ def _fmt(d):
     return datetime.date.fromisoformat(d).strftime('%d/%m/%Y')
 
 
+PAGES['richiami-alimentari']['body'] += fonti('richiami')
+PAGES['chi-sono']['body'] += S('Seguimi', f'<p><a href="{LINKEDIN}" target="_blank" rel="noopener">Celì su LinkedIn</a> · <a href="https://www.instagram.com/celiapp.it/" target="_blank" rel="noopener">Instagram @celiapp.it</a> · <a href="https://t.me/celiapp_it" target="_blank" rel="noopener">Community Telegram</a></p>') if LINKEDIN else ''
+
 for _a in ARTICOLI:
     PAGES['blog/' + _a['slug']] = dict(
         title=_a['title'] + ' – Celì', desc=_a['desc'], h1=_a['title'], lead=_a['lead'], crumb=_a['title'], parent=('blog', 'Blog'),
-        body=_a['body'], meta=f"Pubblicato il {_fmt(_a['data'])} · Di Maria Luisa Mele, fondatrice di Celì",
+        body=_a['body'], meta=f"Pubblicato il {_fmt(_a['data'])} · Di <a href=\"/chi-sono/\">Maria Luisa Mele</a>, fondatrice di Celì",
         ld_extra=[{'@context': 'https://schema.org', '@type': 'Article', 'headline': _a['title'], 'description': _a['desc'],
                    'datePublished': _a['data'], 'dateModified': _a['data'], 'inLanguage': 'it-IT',
                    'author': {'@type': 'Person', '@id': f'{SITE}/chi-sono/#persona', 'name': 'Maria Luisa Mele'},
@@ -659,6 +682,10 @@ def build():
     t = open(hp, encoding='utf-8').read()
     t = re.sub(r'<!-- celi:header -->.*?<!-- /celi:header -->', lambda m: header(), t, flags=re.S)
     t = re.sub(r'<!-- celi:footer -->.*?<!-- /celi:footer -->', lambda m: footer(), t, flags=re.S)
+    blog_home = ('<!-- celi:blog -->\n<section id="blog" style="padding-top:0">\n  <div class="wrap">\n    <h2>Dal blog di Celì</h2>\n    <div class="grid">'
+                 + ''.join(f'<a class="feat" href="/blog/{a["slug"]}/" style="text-decoration:none;color:inherit"><p class="meta" style="margin:0">{_fmt(a["data"])}</p><h3>{E(a["title"])}</h3><p>{E(a["desc"])}</p></a>' for a in sorted(ARTICOLI, key=lambda x: x['data'], reverse=True)[:3])
+                 + '</div>\n    <p style="margin-top:18px"><a class="more" href="/blog/">Tutti gli articoli</a></p>\n  </div>\n</section>\n<!-- /celi:blog -->')
+    t = re.sub(r'<!-- celi:blog -->.*?<!-- /celi:blog -->', lambda m: blog_home, t, flags=re.S)
     open(hp, 'w', encoding='utf-8').write(t)
     print(len(PAGES), 'pagine generate')
 
