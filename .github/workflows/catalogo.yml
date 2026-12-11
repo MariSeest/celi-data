@@ -43,8 +43,27 @@ jobs:
             -o food.parquet https://huggingface.co/datasets/openfoodfacts/product-database/resolve/main/food.parquet
           ls -lh food.parquet
 
+      - name: Scarica il catalogo della settimana scorsa (per confrontare le ricette)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p prev
+          gh release download --pattern 'celi_offline_*.db' -D prev || echo "Nessuna release precedente"
+          ls -lh prev || true
+
       - name: Costruisci il catalogo
         run: python scripts/build_catalog.py --parquet food.parquet --out out
+
+      - name: Versioni della composizione (ricette cambiate)
+        continue-on-error: true   # se fallisce, il catalogo si aggiorna lo stesso
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          PREV=$(ls prev/celi_offline_*.db 2>/dev/null | head -1)
+          NEW=$(ls out/celi_offline_*.db | head -1)
+          if [ -n "$PREV" ] && [ "$(basename "$PREV")" != "$(basename "$NEW")" ]; then python scripts/versioni_ingredienti.py "$PREV" "$NEW"; else echo "Niente da confrontare"; fi
 
       - name: Aggiorna il catalogo su Supabase
         env:
