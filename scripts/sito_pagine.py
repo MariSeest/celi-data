@@ -12,6 +12,7 @@ OUT = 'docs'
 OGGI = datetime.date.today().isoformat()
 E = html.escape
 LINKEDIN = 'https://www.linkedin.com/company/cel%C3%ACapp-it'          # es. 'https://www.linkedin.com/company/celiapp-it/' : compare nel menu e nel piè di pagina quando è compilato
+LINKEDIN_PERSONALE = 'https://www.linkedin.com/in/luisa-mele-852062195/'
 SITO_FONDATRICE = ''   # es. 'https://luisamele.it' : compare nella pagina "Chi sono" quando è online
 
 ESIGENZE = [
@@ -490,7 +491,7 @@ PAGES['chi-sono'] = dict(
     lead='Maria Luisa Mele · Fondatrice e sviluppatrice',
     crumb='Chi sono',
     body=S('Perché ho creato Celì', '''<div class="founder">
-<img src="/img/maria-luisa-mele-founder-celi.webp" alt="Maria Luisa Mele, fondatrice di Celì" width="200" height="200" onerror="this.remove()">
+<img src="/img/maria-luisa-mele-ritratto.webp" alt="Maria Luisa Mele, fondatrice di Celì" width="200" height="200" onerror="this.remove()">
 <div>
 <p>Mi occupo di cybersecurity, cloud e protezione dei dati. Nel mio lavoro analizzo informazioni, valuto rischi e progetto soluzioni tecnologiche che aiutano le persone a prendere decisioni consapevoli.</p>
 <p>Con Celì ho voluto portare questo approccio nella vita di tutti i giorni, partendo da un gesto semplice come fare la spesa. Leggere un'etichetta, riconoscere un ingrediente o scegliere un prodotto per tutta la famiglia può diventare complicato quando si hanno esigenze alimentari specifiche.</p>
@@ -507,7 +508,8 @@ PAGES['chi-sono'] = dict(
         '@context': 'https://schema.org', '@type': 'ProfilePage', 'url': f'{SITE}/chi-sono/',
         'mainEntity': {'@type': 'Person', '@id': f'{SITE}/chi-sono/#persona', 'name': 'Maria Luisa Mele',
                        'jobTitle': 'Fondatrice e sviluppatrice di Celì', 'knowsAbout': ['Cybersecurity', 'Cloud computing', 'Protezione dei dati', 'FoodTech'],
-                       'url': f'{SITE}/chi-sono/'}
+                       'url': f'{SITE}/chi-sono/', 'image': f'{SITE}/img/maria-luisa-mele-founder-celi.webp',
+                       'sameAs': ['https://www.linkedin.com/in/luisa-mele-852062195/']}
     }],
 )
 
@@ -647,7 +649,7 @@ def _fmt(d):
 
 
 PAGES['richiami-alimentari']['body'] += fonti('richiami')
-PAGES['chi-sono']['body'] += S('Seguimi', f'<p><a href="{LINKEDIN}" target="_blank" rel="noopener">Celì su LinkedIn</a> · <a href="https://www.instagram.com/celiapp.it/" target="_blank" rel="noopener">Instagram @celiapp.it</a> · <a href="https://t.me/celiapp_it" target="_blank" rel="noopener">Community Telegram</a></p>') if LINKEDIN else ''
+PAGES['chi-sono']['body'] += S('Seguimi', f'<p><a href="{LINKEDIN_PERSONALE}" target="_blank" rel="noopener">Il mio profilo LinkedIn</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">Celì su LinkedIn</a> · <a href="https://www.instagram.com/celiapp.it/" target="_blank" rel="noopener">Instagram @celiapp.it</a> · <a href="https://t.me/celiapp_it" target="_blank" rel="noopener">Community Telegram</a></p>') if LINKEDIN else ''
 
 for _a in ARTICOLI:
     PAGES['blog/' + _a['slug']] = dict(
