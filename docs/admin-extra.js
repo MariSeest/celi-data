@@ -572,7 +572,6 @@ T.check = async (el) => {
 // ---------------------------------------------------------------------------------------------
 // Email con l'indirizzo di Celì (le risposte arrivano alla tua Gmail)
 // ---------------------------------------------------------------------------------------------
-const FIRMA = '\n\nUn cordiale saluto,\nMaria Luisa Mele\nCelì – celiapp.it\nInstagram: @celiapp.it';
 T.mail = async (el) => {
   loading(el);
   const [info, { data: storia }] = await Promise.all([fnCall('admin-mail', { action: 'info' }).catch(() => ({})), sb.from('admin_mails').select('*').order('created_at', { ascending: false }).limit(30)]);
@@ -583,21 +582,38 @@ T.mail = async (el) => {
       <p><input id="ml-rt" placeholder="Rispondi a" value="${esc(info.reply_to || '')}"></p>
       <p><input id="ml-sub" maxlength="200" placeholder="Oggetto"></p>
       <p><textarea id="ml-txt" style="min-height:240px" placeholder="Testo della mail (i link diventano cliccabili)"></textarea></p>
-      <div class="row"><button class="grey" id="ml-sign">Aggiungi la firma</button><button class="green" id="ml-send">Invia</button></div></div>
+      <div class="row" style="flex-wrap:wrap;gap:10px">
+        <label class="row" style="gap:6px">Mittente <select id="ml-from" style="width:auto">${Object.entries(info.nomi || { celi: 'Celì' }).map(([k, v]) => `<option value="${k}"${k === 'personale' ? ' selected' : ''}>${esc(v)}${info.address ? ' &lt;' + esc(info.address) + '&gt;' : ''}</option>`).join('')}</select></label>
+        <label class="row" style="gap:6px"><input type="checkbox" id="ml-sign" style="width:auto" checked> La mia firma con il logo</label>
+        <button class="green" id="ml-send">Invia</button></div></div>
+    <div class="card"><h2>Anteprima</h2><p class="mut">Così la vede chi la riceve.</p>
+      <div style="border:1px solid var(--line,#ddd);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:14px"><div><b id="pv-from"></b></div><div class="mut" id="pv-to"></div><div style="font-weight:700;margin-top:4px" id="pv-sub"></div></div>
+      <iframe id="ml-prev" sandbox="" title="Anteprima della mail" style="width:100%;min-height:340px;border:1px solid var(--line,#ddd);border-radius:12px;background:#fff"></iframe></div>
     <div class="card"><h2>Inviate</h2><table><tr><th>Quando</th><th>A</th><th>Oggetto</th><th></th></tr>${(storia || []).map((m, i) => `<tr><td>${dt(m.created_at)}</td><td>${esc(m.to_list)}${m.cc_list ? `<div class="mut">cc ${esc(m.cc_list)}</div>` : ''}</td><td>${esc(m.subject)}</td>
       <td><button class="grey" data-re="${i}">Riusa</button></td></tr>`).join('') || '<tr><td colspan="4">Nessuna mail inviata</td></tr>'}</table></div>`;
-  $('ml-sign').onclick = () => { if (!$('ml-txt').value.includes('Maria Luisa Mele')) $('ml-txt').value += FIRMA; };
+  // Anteprima: stesso HTML che costruisce il server (testo semplice, link cliccabili, firma)
+  const pv = () => {
+    const txt = $('ml-txt').value, nome = (info.nomi || {})[$('ml-from').value] || 'Celì';
+    const body = esc(txt || 'Scrivi il testo qui sopra…').replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1">$1</a>').replace(/\n/g, '<br>');
+    $('ml-prev').srcdoc = `<!doctype html><meta charset="utf-8"><body style="margin:14px"><div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:15px;line-height:1.55;color:#141414">${body}</div>${$('ml-sign').checked ? (info.firma_html || '') : ''}</body>`;
+    $('pv-from').textContent = `${nome}${info.address ? ' <' + info.address + '>' : ''}`;
+    $('pv-to').textContent = 'A: ' + ($('ml-to').value || '—') + ($('ml-cc').value ? ' · Cc: ' + $('ml-cc').value : '');
+    $('pv-sub').textContent = $('ml-sub').value || '(senza oggetto)';
+  };
+  ['ml-txt', 'ml-to', 'ml-cc', 'ml-sub'].forEach((id) => $(id).addEventListener('input', pv));
+  ['ml-from', 'ml-sign'].forEach((id) => $(id).addEventListener('change', pv));
+  pv();
   $('ml-send').onclick = async () => {
     const to = $('ml-to').value.trim(), subject = $('ml-sub').value.trim(), text = $('ml-txt').value.trim();
     if (!to || !subject || !text) return toast('Servono destinatario, oggetto e testo');
     if (!confirm(`Inviare la mail "${subject}" a: ${to}${$('ml-cc').value ? ' (cc ' + $('ml-cc').value + ')' : ''}?`)) return;
     $('ml-send').disabled = true;
-    const r = await fnCall('admin-mail', { to, cc: $('ml-cc').value.trim(), reply_to: $('ml-rt').value.trim(), subject, text }).catch(() => ({ error: 'rete' }));
+    const r = await fnCall('admin-mail', { to, cc: $('ml-cc').value.trim(), reply_to: $('ml-rt').value.trim(), subject, text, signature: $('ml-sign').checked, from_name: $('ml-from').value }).catch(() => ({ error: 'rete' }));
     if (r.ok) { toast('Mail inviata ✓'); T.mail(el); } else { toast(r.error || 'Invio non riuscito'); $('ml-send').disabled = false; }
   };
   el.onclick = (e) => {
     const b = e.target.closest('button[data-re]'); if (!b) return;
-    const m = storia[b.dataset.re]; $('ml-to').value = m.to_list; $('ml-cc').value = m.cc_list || ''; $('ml-sub').value = m.subject; $('ml-txt').value = m.body || '';
+    const m = storia[b.dataset.re]; $('ml-to').value = m.to_list; $('ml-cc').value = m.cc_list || ''; $('ml-sub').value = m.subject; $('ml-txt').value = m.body || ''; pv();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 };

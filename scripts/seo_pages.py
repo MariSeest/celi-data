@@ -91,10 +91,12 @@ def main():
     body = "<h1>Locali senza glutine in Italia</h1><ul>" + ''.join(f"<li><a href='{SITE}/{p}'>{E(c)}</a> <span class='mut'>({n})</span></li>" for c, p, n in index) + "</ul>"
     open(f'{OUT}/locali/index.html', 'w', encoding='utf-8').write(page('Locali senza glutine in Italia, città per città – Celì', 'Elenco delle città con locali con opzioni senza glutine.', body, 'locali/index.html')); urls.append('locali/index.html')
     # ---- Sitemap e robots ----
-    base = ['', 'privacy.html', 'termini.html']
+    base = ['', 'scanner-alimentare/', 'indice-affidabilita/', 'celiachia/', 'intolleranza-lattosio/', 'allergie-alimentari/',
+            'alimentazione-vegana/', 'conteggio-carboidrati/', 'famiglia/', 'richiami-alimentari/', 'sicurezza-privacy/',
+            'faq/', 'chi-sono/', 'privacy.html', 'termini.html']
     sm = ''.join(f'<url><loc>{SITE}/{u}</loc><lastmod>{oggi}</lastmod></url>' for u in base + urls)
     open(f'{OUT}/sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
-    open(f'{OUT}/robots.txt', 'w').write(f"User-agent: *\nDisallow: /admin.html\nDisallow: /approva-locale.html\nDisallow: /approva-segnalazione.html\nDisallow: /consenso.html\nDisallow: /premio.html\nSitemap: {SITE}/sitemap.xml\n")
+    open(f'{OUT}/robots.txt', 'w').write(f"User-agent: *\nDisallow: /admin.html\nDisallow: /approva-locale.html\nDisallow: /approva-segnalazione.html\nDisallow: /consenso.html\nDisallow: /premio.html\nDisallow: /firma.html\nSitemap: {SITE}/sitemap.xml\n")
     print(len(prods), 'pagine prodotto,', len(index), 'pagine città')
 
 if __name__ == '__main__':

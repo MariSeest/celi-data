@@ -3,149 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Celì – Fai la spesa senza dubbi</title>
-<meta name="description" content="Celì è l'app gratuita per celiaci, intolleranti al lattosio, vegani, allergici e diabetici: inquadri il codice a barre e sai subito quanto fidarti.">
-<meta property="og:title" content="Celì – Fai la spesa senza dubbi">
-<meta property="og:description" content="L'app gratuita per celiaci e intolleranti: inquadri il codice a barre e sai subito quanto fidarti.">
-<meta property="og:image" content="https://celiapp.it/img/scan.jpg">
-<link rel="icon" href="img/icon.png">
-<style>
-/* VOICE: diretto e rassicurante, come un'amica che legge l'etichetta con te
-   IDEA: "Fai la spesa senza dubbi": il dubbio davanti allo scaffale, risolto in un gesto
-   PICTURE: telefoni con le schermate vere dell'app, sfondo bianco e fasce rosse
-   COLOUR/TYPE: rosso Celì #C8102E, bianco, nero; Space Grotesk per i titoli, Inter per il testo
-   LAYOUT: pagina a sezioni, colonna centrale 1100px, griglie che diventano una colonna sul telefono */
-:root{--red:#c8102e;--red-d:#9e0c24;--ink:#141414;--mut:#555;--line:#e6e6e6;--card:#f6f6f6;--max:1100px}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);background:#fff;font:17px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
-a{color:var(--red)}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 24px "Space Grotesk",sans-serif}
-.brand img{width:36px;height:36px;border-radius:9px}
-nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
-nav a:hover{color:var(--red)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:14px;background:var(--red);color:#fff!important;font-weight:700;text-decoration:none;border:0}
-.btn:hover{background:var(--red-d)}
-.btn.ghost{background:#fff;color:var(--red)!important;border:2px solid var(--red)}
-.hero{padding:64px 0 56px;background:linear-gradient(180deg,#fff 0%,#fff 60%,#fdf1f3 100%)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
-.kicker{display:inline-block;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
-.hero h1{font-size:clamp(42px,6.2vw,76px)}
-.hero p.lead{font-size:20px;color:var(--mut);margin:20px 0 28px;max-width:560px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.soon{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.soon span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;color:var(--mut);background:#fff}
-.phone{width:min(300px,100%);margin:0 auto;border-radius:44px;background:#141414;padding:12px;box-shadow:0 30px 70px rgba(20,20,20,.22)}
-.phone img{display:block;width:100%;border-radius:34px}
-section{padding:72px 0}
-.community{padding-top:0}
-.cbox{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid var(--red);border-radius:22px;padding:28px}
-.cbox h2{margin:0 0 6px}
-
-section h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:12px}
-.sub{color:var(--mut);font-size:19px;max-width:640px;margin:0 0 36px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.feat{background:var(--card);border-radius:20px;padding:24px}
-.feat h3{font-size:21px;margin:12px 0 8px}
-.feat p{margin:0;color:var(--mut);font-size:16px}
-.ico{width:46px;height:46px;border-radius:13px;background:var(--red);display:grid;place-items:center}
-.ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.shots{background:var(--red);color:#fff}
-.shots .sub{color:rgba(255,255,255,.88)}
-.shots .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
-.shots figure{margin:0;text-align:center}
-.shots .phone{box-shadow:0 24px 50px rgba(0,0,0,.3)}
-.shots figcaption{margin-top:16px;font-weight:600;font-size:17px}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.plan{border:2px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px}
-.plan.hl{border-color:var(--red)}
-.plan .price{font:700 34px "Space Grotesk",sans-serif}
-.plan .price small{font-size:16px;color:var(--mut);font-weight:500}
-.plan ul{margin:6px 0 0;padding-left:20px;color:var(--mut)}
-.tag{align-self:flex-start;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px}
-.tester{background:var(--card)}
-.tester .box{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;background:#fff;border-radius:24px;padding:32px;border:1px solid var(--line)}
-.note{font-size:14px;color:var(--mut)}
-.tester .box.onecol{grid-template-columns:minmax(0,1fr)}
-.tform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;align-items:start}
-.tform label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
-.tform input[type=email],.tform input:not([type]){font:inherit;font-weight:400;padding:12px 14px;border:1.5px solid #cfcfcf;border-radius:12px;background:#fff;color:var(--ink)}
-.tform input:focus{outline:3px solid rgba(200,16,46,.25);border-color:var(--red)}
-.tform fieldset{border:0;margin:0;padding:0;display:flex;gap:18px;align-items:center}
-.tform legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
-.tform .radio{flex-direction:row;align-items:center;gap:8px;font-weight:500}
-.tform .check{grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:14px;color:var(--mut)}
-.tform .check input{margin-top:3px;width:18px;height:18px;flex-shrink:0;accent-color:var(--red)}
-.tform .btn{grid-column:1/-1;justify-self:start;cursor:pointer;font:inherit;font-weight:700}
-.tform .opt{font-weight:400;color:var(--mut)}
-.tform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.tmsg{grid-column:1/-1;margin:0;font-weight:600;min-height:1.4em}
-.tmsg.err{color:var(--red)}
-@media (max-width:700px){.tform{grid-template-columns:minmax(0,1fr)}}
-
-footer{background:#141414;color:#d8d8d8;padding:40px 0;font-size:14px}
-footer a{color:#fff}
-footer .cols{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer p{margin:6px 0}
-@media (max-width:860px){
-  .hero .wrap,.tester .box{grid-template-columns:minmax(0,1fr)}
-  .grid,.plans{grid-template-columns:minmax(0,1fr)}
-  .shots .row{grid-template-columns:minmax(0,1fr);gap:40px}
-  nav a.hide-m,nav .hide-m{display:none}
-  section{padding:56px 0}
-}
-</style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<title>Celì – Scanner alimentare per ingredienti, allergeni e intolleranze</title>
+<meta name="description" content="Scansiona i prodotti e consulta ingredienti, allergeni, glutine, lattosio, zuccheri e carboidrati. Scopri Celì, l'app gratuita per una spesa consapevole.">
+<link rel="canonical" href="https://celiapp.it/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Celì">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Celì – La libertà di scegliere, la sicurezza di sapere">
+<meta property="og:description" content="Scanner alimentare gratuito: ingredienti, allergeni, glutine, lattosio, zuccheri e carboidrati, con un indice di affidabilità spiegato.">
+<meta property="og:url" content="https://celiapp.it/">
+<meta property="og:image" content="https://celiapp.it/img/celi-anteprima-social.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Celì, scanner alimentare: la libertà di scegliere, la sicurezza di sapere">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c8102e">
+<link rel="icon" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/sito.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://celiapp.it/#website", "name": "Celì", "alternateName": ["Celiapp", "Celì app", "Celi app"], "url": "https://celiapp.it/", "inLanguage": "it-IT", "publisher": {"@id": "https://celiapp.it/chi-sono/#persona"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Celì", "alternateName": "Celì – Scanner alimentare", "operatingSystem": "Android, iOS", "applicationCategory": "HealthApplication", "inLanguage": "it", "url": "https://celiapp.it/", "image": "https://celiapp.it/img/celi-anteprima-social.jpg", "description": "Scanner alimentare per ingredienti, allergeni e intolleranze: glutine, lattosio, 14 allergeni, vegano, zuccheri e carboidrati, con indice di affidabilità spiegato.", "author": {"@id": "https://celiapp.it/chi-sono/#persona"}, "offers": [{"@type": "Offer", "name": "Gratis", "price": "0", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Premium Fondatori (primi 200 iscritti)", "price": "0.99", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Premium", "price": "19.99", "priceCurrency": "EUR"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://celiapp.it/chi-sono/#persona", "name": "Maria Luisa Mele", "jobTitle": "Fondatrice e sviluppatrice di Celì", "url": "https://celiapp.it/chi-sono/", "sameAs": ["https://www.instagram.com/celiapp.it/", "https://t.me/celiapp_it"]}</script>
 </head>
 <body>
+<!-- celi:header -->
+<a class="skip" href="#main">Vai al contenuto</a>
 <header>
   <div class="wrap">
-    <a class="brand" href="#"><img src="img/icon.png" alt="">Celì</a>
+    <a class="brand" href="/"><img src="/img/icon.png" alt="" width="36" height="36">Celì</a>
     <nav aria-label="Menu principale">
-      <a class="hide-m" href="#funzioni">Funzioni</a>
-      <a class="hide-m" href="#app">L'app</a>
-      <a class="hide-m" href="#prezzi">Prezzi</a>
-      <a href="https://www.instagram.com/celiapp.it/" target="_blank" rel="noopener" aria-label="Celì su Instagram" style="display:inline-flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span class="hide-m">Instagram</span></a>
-      <a href="https://t.me/celiapp_it" target="_blank" rel="noopener" aria-label="Community di Celì su Telegram" style="display:inline-flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M21.5 4.5 2.8 11.7c-.8.3-.8 1.4 0 1.7l4.7 1.6 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.9 3.6c.6.4 1.4.1 1.6-.6l3.3-15.6c.2-.9-.7-1.6-1.6-1.4z"/><path d="m7.5 15 10-7.5"/></svg><span class="hide-m">Telegram</span></a>
-      <a class="btn" href="#tester">Diventa tester</a>
+      <a class="hide-m" href="/#funzioni">Funzionalità</a>
+      <details class="dd"><summary>Per chi è Celì</summary><div class="panel"><a href="/celiachia/">🌾 Celiachia</a><a href="/intolleranza-lattosio/">🥛 Intolleranza al lattosio</a><a href="/allergie-alimentari/">🥜 Allergie alimentari</a><a href="/alimentazione-vegana/">🌱 Alimentazione vegana</a><a href="/conteggio-carboidrati/">🩸 Diabete, zuccheri e carboidrati</a><a href="/famiglia/">👨‍👩‍👧‍👦 Famiglia</a></div></details>
+      <a class="hide-m" href="/scanner-alimentare/">Come funziona</a>
+      <a class="hide-m" href="/faq/">FAQ</a>
+      <a class="hide-m" href="/chi-sono/">Chi sono</a>
+      <a class="soc" href="https://www.instagram.com/celiapp.it/" target="_blank" rel="noopener" aria-label="Celì su Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a class="soc" href="https://t.me/celiapp_it" target="_blank" rel="noopener" aria-label="Community di Celì su Telegram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M21.5 4.5 2.8 11.7c-.8.3-.8 1.4 0 1.7l4.7 1.6 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.9 3.6c.6.4 1.4.1 1.6-.6l3.3-15.6c.2-.9-.7-1.6-1.6-1.4z"/><path d="m7.5 15 10-7.5"/></svg></a>
+      
+      <a class="btn" href="/#tester">Diventa tester</a>
+      <details class="mmenu"><summary aria-label="Apri il menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="panel"><a href="/#funzioni">Funzionalità</a><a href="/scanner-alimentare/">Come funziona</a><b>Per chi è Celì</b><a href="/celiachia/">🌾 Celiachia</a><a href="/intolleranza-lattosio/">🥛 Intolleranza al lattosio</a><a href="/allergie-alimentari/">🥜 Allergie alimentari</a><a href="/alimentazione-vegana/">🌱 Alimentazione vegana</a><a href="/conteggio-carboidrati/">🩸 Diabete, zuccheri e carboidrati</a><a href="/famiglia/">👨‍👩‍👧‍👦 Famiglia</a><b>Scopri</b><a href="/scanner-alimentare/">Scanner alimentare</a><a href="/indice-affidabilita/">Indice di affidabilità</a><a href="/richiami-alimentari/">Richiami alimentari</a><a href="/sicurezza-privacy/">Sicurezza e privacy</a><a href="/faq/">Domande frequenti</a><a href="/chi-sono/">Chi sono</a><a href="/#prezzi">Prezzi</a><b>Seguici</b><a href="https://www.instagram.com/celiapp.it/" target="_blank" rel="noopener">Instagram</a><a href="https://t.me/celiapp_it" target="_blank" rel="noopener">Community Telegram</a></div></details>
     </nav>
   </div>
 </header>
-
-<main>
+<!-- /celi:header -->
+<main id="main">
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="kicker">Presto su App Store e Google Play</span>
-      <h1>Fai la spesa senza dubbi.</h1>
-      <p class="lead">Celì è l'app gratuita per chi è celiaco, intollerante al lattosio, vegano, allergico o diabetico. Inquadri il codice a barre e sai subito quanto puoi fidarti di quel prodotto, e perché.</p>
+      <span class="kicker">Scanner alimentare · Presto su App Store e Google Play</span>
+      <h1>La libertà di scegliere, la sicurezza di sapere.</h1>
+      <p class="lead">Ogni persona ha esigenze alimentari diverse. Con Celì ti basta inquadrare il codice a barre per conoscere meglio ciò che acquisti e capire se un prodotto è compatibile con le tue esigenze e con quelle della tua famiglia.</p>
       <div class="cta">
-        <a class="btn" href="#tester">Provala prima di tutti</a>
-        <a class="btn ghost" href="#funzioni">Cosa fa</a>
+        <a class="btn" href="#tester">Diventa tester</a>
+        <a class="btn ghost" href="/scanner-alimentare/">Scopri come funziona</a>
       </div>
       <div class="soon" aria-label="Disponibilità">
-        <span>📱 iPhone e Android</span><span>🇮🇹 Pensata per l'Italia</span><span>✅ Gratis per sempre</span>
+        <span>📱 iPhone e Android</span><span>🇮🇹 Pensata per l'Italia</span><span>✅ Gratis per sempre</span><span>🔒 Senza registrazione</span>
       </div>
     </div>
-    <div class="phone"><img src="img/scan.jpg" alt="Schermata di Celì: scansione del codice a barre di un prodotto"></div>
+    <div class="phone"><picture><source srcset="/img/celi-scanner-alimentare.webp" type="image/webp"><img src="/img/scan.jpg" alt="Schermata di Celì: scansione del codice a barre di un prodotto" width="780" height="1688" fetchpriority="high"></picture></div>
   </div>
 </section>
 
+<section id="per-chi">
+  <div class="wrap">
+    <h2>Per chi è Celì</h2>
+    <div class="manifesto">
+      <p>C'è chi deve evitare un allergene, chi convive con un'intolleranza, chi segue un'alimentazione vegana, chi controlla i carboidrati e chi semplicemente vuole sapere cosa sta comprando. E c'è chi deve pensare a tutte queste esigenze insieme, ogni volta che fa la spesa per la famiglia.</p>
+      <p><strong>Celì nasce per questo. Una sola app, tante esigenze alimentari.</strong></p>
+    </div>
+    <div class="who" style="margin-top:28px"><a href="/celiachia/"><span class="em" aria-hidden="true">🌾</span><h3>Celiachia</h3><p>Informazioni sul glutine e prodotti erogabili con i buoni SSN.</p></a><a href="/intolleranza-lattosio/"><span class="em" aria-hidden="true">🥛</span><h3>Intolleranza al lattosio</h3><p>Lattosio dichiarato, nascosto o naturalmente assente.</p></a><a href="/allergie-alimentari/"><span class="em" aria-hidden="true">🥜</span><h3>Allergie alimentari</h3><p>I 14 allergeni da dichiarare, comprese le tracce.</p></a><a href="/alimentazione-vegana/"><span class="em" aria-hidden="true">🌱</span><h3>Alimentazione vegana</h3><p>Gli ingredienti di origine animale, anche quelli dal nome poco chiaro.</p></a><a href="/conteggio-carboidrati/"><span class="em" aria-hidden="true">🩸</span><h3>Diabete</h3><p>Zuccheri e carboidrati, e il conta carboidrati del pasto.</p></a><a href="/famiglia/"><span class="em" aria-hidden="true">👨‍👩‍👧‍👦</span><h3>Famiglia</h3><p>Profili ed esigenze diverse, in una sola spesa.</p></a><a href="/scanner-alimentare/"><span class="em" aria-hidden="true">🛒</span><h3>Spesa consapevole</h3><p>Conosci meglio i prodotti che compri ogni giorno.</p></a><a href="/famiglia/"><span class="em" aria-hidden="true">🍎</span><h3>Organizzazione quotidiana</h3><p>Dispensa, scadenze e lista della spesa condivisa.</p></a></div>
+  </div>
+</section>
 <section id="funzioni">
   <div class="wrap">
-    <h2>Tutto quello che ti serve davanti allo scaffale</h2>
-    <p class="sub">Un solo gesto per capire un'etichetta, e tutto il resto per vivere la celiachia e le intolleranze con più serenità.</p>
+    <h2>Funzionalità</h2>
+    <p class="sub">Un solo gesto per capire un'etichetta, e tutto il resto per organizzare la spesa di ogni giorno.</p>
     <div class="grid">
       <div class="feat">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14M7 5v14M11 5v14M15 5v14M19 5v14"/></svg></div>
-        <h3>Scansiona e capisci</h3>
-        <p>Indice di affidabilità per senza glutine, senza lattosio, vegano e i 14 allergeni, con i motivi spiegati uno per uno.</p>
+        <h3>Scanner alimentare intelligente</h3>
+        <p>Ingredienti, allergeni e valori nutrizionali, con un indice di affidabilità per le tue esigenze e i motivi spiegati uno per uno.</p>
       </div>
       <div class="feat">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
@@ -154,13 +90,13 @@ footer p{margin:6px 0}
       </div>
       <div class="feat">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
-        <h3>Locali vicino a te</h3>
-        <p>Ristoranti, pizzerie e bar con opzioni senza glutine, con le recensioni di chi ci ha mangiato.</p>
+        <h3>Locali e richiami alimentari</h3>
+        <p>Locali con opzioni senza glutine e recensioni della community. E un avviso se un prodotto che hai salvato viene richiamato dal Ministero della Salute.</p>
       </div>
       <div class="feat">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8h14M7 16h10"/></svg></div>
         <h3>Zuccheri e carboidrati</h3>
-        <p>Per chi ha il diabete: percentuale di zucchero di ogni prodotto e il conta carboidrati del pasto.</p>
+        <p>Zuccheri e carboidrati per 100 g di ogni prodotto e il conta carboidrati del pasto.</p>
       </div>
       <div class="feat">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l2 2 4-4"/></svg></div>
@@ -170,20 +106,38 @@ footer p{margin:6px 0}
       <div class="feat">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
         <h3>In viaggio e al ristorante</h3>
-        <p>Schede "sono celiaco" in 11 lingue, lettura dei menù e delle etichette in inglese, francese, spagnolo e tedesco.</p>
+        <p>Schede "sono celiaco" in 11 lingue, anche offline, e lettura di menù ed etichette in inglese, francese, spagnolo e tedesco.</p>
       </div>
     </div>
   </div>
 </section>
-
 <section id="app" class="shots">
   <div class="wrap">
-    <h2>Così funziona</h2>
+    <h2>Come funziona</h2>
     <p class="sub">Tre schermate, nessuna complicazione.</p>
     <div class="row">
-      <figure><div class="phone"><img src="img/scan.jpg" alt="Scansione del codice a barre" loading="lazy"></div><figcaption>1. Inquadri il codice a barre</figcaption></figure>
-      <figure><div class="phone"><img src="img/risultato.jpg" alt="Risultato con indice di affidabilità al 97 per cento per il senza glutine" loading="lazy"></div><figcaption>2. Vedi quanto fidarti, e perché</figcaption></figure>
-      <figure><div class="phone"><img src="img/registro.jpg" alt="Ricerca nel Registro nazionale degli alimenti senza glutine" loading="lazy"></div><figcaption>3. Trovi i prodotti del Registro</figcaption></figure>
+      <figure><div class="phone"><picture><source srcset="/img/celi-scanner-alimentare.webp" type="image/webp"><img src="/img/scan.jpg" alt="Scansione del codice a barre con Celì" width="780" height="1688" loading="lazy"></picture></div><figcaption>1. Inquadri il codice a barre</figcaption></figure>
+      <figure><div class="phone"><picture><source srcset="/img/celi-indice-affidabilita.webp" type="image/webp"><img src="/img/risultato.jpg" alt="Risultato con indice di affidabilità al 97 per cento per il senza glutine" width="780" height="1688" loading="lazy"></picture></div><figcaption>2. Vedi quanto fidarti, e perché</figcaption></figure>
+      <figure><div class="phone"><picture><source srcset="/img/celi-registro-nazionale.webp" type="image/webp"><img src="/img/registro.jpg" alt="Ricerca nel Registro nazionale degli alimenti senza glutine" width="780" height="1688" loading="lazy"></picture></div><figcaption>3. Trovi i prodotti del Registro</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="fiducia">
+  <div class="wrap">
+    <h2>Trasparenza e privacy</h2>
+    <p class="sub">Due promesse che guidano ogni scelta di Celì.</p>
+    <div class="two">
+      <div class="panel-box">
+        <h3>Un indice che si spiega</h3>
+        <p>La percentuale non è la probabilità che un prodotto sia sicuro: dice quanto le informazioni disponibili lo garantiscono. Sotto il numero trovi sempre le fonti e i motivi, uno per uno.</p>
+        <a class="more" href="/indice-affidabilita/">Come funziona l'indice</a>
+      </div>
+      <div class="panel-box">
+        <h3>I tuoi dati restano tuoi</h3>
+        <p>Nessuna registrazione nominativa. Intolleranze, profili familiari e buoni SSN restano sul telefono, le foto vengono lette sul dispositivo. Niente pubblicità profilata, nessuna vendita di dati.</p>
+        <a class="more" href="/sicurezza-privacy/">Sicurezza e privacy</a>
+      </div>
     </div>
   </div>
 </section>
@@ -213,6 +167,32 @@ footer p{margin:6px 0}
   </div>
 </section>
 
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2>Domande frequenti</h2>
+    <div class="faq" style="max-width:820px">
+      <details><summary>Celì è gratuita?</summary><p>Sì: scansione illimitata, punteggi, allergeni, Registro nazionale, buoni SSN e locali sono gratis per sempre. Premium aggiunge funzioni in più.</p></details>
+      <details><summary>Devo registrarmi?</summary><p>No. L'app crea un account anonimo, senza nome né email. Puoi collegare un'email solo se vuoi ritrovare i tuoi dati su un altro telefono.</p></details>
+      <details><summary>Da dove arrivano le informazioni?</summary><p>Da Open Food Facts, dal Registro nazionale degli alimenti senza glutine del Ministero della Salute e dai dati verificati dalla community.</p></details>
+      <details><summary>Celì è certificata dall'AIC?</summary><p>No: Celì non è affiliata né certificata dall'Associazione Italiana Celiachia. Riconosce il marchio Spiga Barrata quando è sul prodotto.</p></details>
+    </div>
+    <p style="margin-top:18px"><a class="more" href="/faq/">Tutte le domande</a></p>
+  </div>
+</section>
+
+<section id="fondatrice" style="padding-top:0">
+  <div class="wrap">
+    <div class="panel-box" style="display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div style="max-width:720px">
+        <span class="kicker" style="margin-bottom:6px">Dietro Celì</span>
+        <h3>Maria Luisa Mele, fondatrice e sviluppatrice</h3>
+        <p style="margin:8px 0 0">Mi occupo di cybersecurity, cloud e protezione dei dati. Con Celì porto lo stesso approccio, informazioni chiare e rischi valutati con cura, in un gesto di ogni giorno: fare la spesa.</p>
+      </div>
+      <a class="btn ghost" href="/chi-sono/">Perché ho creato Celì</a>
+    </div>
+  </div>
+</section>
+
 <section id="tester" class="tester">
   <div class="wrap">
     <div class="box onecol">
@@ -230,7 +210,7 @@ footer p{margin:6px 0}
         </fieldset>
         <label><span>Modello <span class="opt">(facoltativo)</span></span><input name="model" maxlength="60" placeholder="Es. Samsung A54, iPhone 13"></label>
         <label class="hp" aria-hidden="true">Sito web<input name="website" tabindex="-1" autocomplete="off"></label>
-        <label class="check"><input type="checkbox" name="consent" required><span>Ho letto l'<a href="privacy.html#tester" target="_blank">informativa privacy</a>: userai questi dati solo per invitarmi al test.</span></label>
+        <label class="check"><input type="checkbox" name="consent" required><span>Ho letto l'<a href="/privacy.html#tester" target="_blank">informativa privacy</a>: userai questi dati solo per invitarmi al test.</span></label>
         <button class="btn" type="submit">Candidati come tester</button>
         <p id="tmsg" class="tmsg" role="status" aria-live="polite"></p>
       </form>
@@ -251,22 +231,27 @@ footer p{margin:6px 0}
 </section>
 </main>
 
+<!-- celi:footer -->
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div>
-        <p><strong>Celì</strong> · <a href="mailto:supporto@celiapp.it">supporto@celiapp.it</a></p>
+      <div style="max-width:300px">
+        <p><strong>Celì</strong> · La libertà di scegliere, la sicurezza di sapere.</p>
+        <p><a href="mailto:supporto@celiapp.it">supporto@celiapp.it</a> · <a href="mailto:privacy@celiapp.it">privacy@celiapp.it</a></p>
         <p><a href="https://www.instagram.com/celiapp.it/" target="_blank" rel="noopener">Instagram @celiapp.it</a> · <a href="https://t.me/celiapp_it" target="_blank" rel="noopener">Telegram</a></p>
-        <p><a href="privacy.html">Privacy</a> · <a href="termini.html">Termini d'uso</a></p>
+        <p><a href="/privacy.html">Privacy</a> · <a href="/termini.html">Termini d'uso</a></p>
       </div>
-      <div style="max-width:620px">
-        <p>Informazioni indicative basate sulle etichette: non sono una garanzia né una certificazione. Controlla sempre la confezione. Celì non è affiliata né certificata dall'Associazione Italiana Celiachia.</p>
-        <p>Dati prodotti: Open Food Facts (ODbL) · Locali: © contributori OpenStreetMap (ODbL) · Registro nazionale: Ministero della Salute.</p>
-        <p>© 2026 Maria Luisa Mele. Nome, logo, grafica, testi e codice protetti dal diritto d'autore.</p>
-      </div>
+      <div><p><strong>Per chi è</strong></p><p class="links"><a href="/celiachia/">Celiachia</a><a href="/intolleranza-lattosio/">Intolleranza al lattosio</a><a href="/allergie-alimentari/">Allergie alimentari</a><a href="/alimentazione-vegana/">Alimentazione vegana</a><a href="/conteggio-carboidrati/">Diabete, zuccheri e carboidrati</a><a href="/famiglia/">Famiglia</a></p></div>
+      <div><p><strong>Scopri</strong></p><p class="links"><a href="/scanner-alimentare/">Scanner alimentare</a><a href="/indice-affidabilita/">Indice di affidabilità</a><a href="/richiami-alimentari/">Richiami alimentari</a><a href="/sicurezza-privacy/">Sicurezza e privacy</a><a href="/faq/">Domande frequenti</a><a href="/chi-sono/">Chi sono</a><a href="/locali/">Locali senza glutine</a></p></div>
+    </div>
+    <div style="margin-top:22px;max-width:900px">
+      <p>Informazioni indicative basate sulle etichette e sui dati disponibili: non sono una garanzia né una certificazione, e non sostituiscono il parere del medico o del dietista. Controlla sempre la confezione. Celì non è affiliata né certificata dall'Associazione Italiana Celiachia.</p>
+      <p>Dati prodotti: Open Food Facts (ODbL) · Locali: © contributori OpenStreetMap (ODbL) · Registro nazionale e richiami: Ministero della Salute.</p>
+      <p>© 2026 Maria Luisa Mele. Nome, logo, grafica, testi e codice protetti dal diritto d'autore.</p>
     </div>
   </div>
 </footer>
+<!-- /celi:footer -->
 <script>
 (function(){
   var f=document.getElementById('tform'), m=document.getElementById('tmsg');

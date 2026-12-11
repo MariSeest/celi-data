@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Firma email – Celì</title>
+<style>
+:root{color-scheme:light}
+body{margin:0;background:#f4f5f8;color:#16181d;font:15px/1.55 "Segoe UI",-apple-system,Roboto,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:24px;margin:0 0 6px}
+.card{background:#fff;border:1px solid #e3e5ea;border-radius:16px;padding:22px;margin:16px 0}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 18px;background:#c8102e;color:#fff;cursor:pointer}
+button.grey{background:#eef0f4;color:#16181d}
+ol{padding-left:20px}li{margin:6px 0}
+.mut{color:#5d6370;font-size:14px}
+#ok{display:none;color:#0b8a55;font-weight:700;margin-left:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>Firma email di Celì</h1>
+<p class="mut">Anteprima della firma. Premi "Copia la firma" e incollala nelle impostazioni di Gmail (istruzioni sotto).</p>
+
+<div class="card" id="firma-box">
+<!-- FIRMA: tabella con stili in linea, così Gmail, Outlook e Apple Mail la mostrano uguale -->
+<table id="firma" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#16181d">
+  <tr>
+    <td style="padding:0 14px 0 0;vertical-align:middle">
+      <a href="https://celiapp.it" style="text-decoration:none"><img src="https://celiapp.it/img/firma-logo.png" width="56" height="56" alt="Celì" style="display:block;width:56px;height:56px;border:0;border-radius:12px"></a>
+    </td>
+    <td style="padding:0 0 0 14px;border-left:3px solid #c8102e;vertical-align:middle">
+      <div style="font-size:16px;font-weight:bold;line-height:20px;color:#16181d">Maria Luisa Mele</div>
+      <div style="font-size:13px;line-height:18px;color:#c8102e;font-weight:bold">Fondatrice · Celì</div>
+      <div style="font-size:12px;line-height:17px;color:#5d6370">La libertà di scegliere, la sicurezza di sapere.</div>
+      <div style="font-size:12px;line-height:18px;padding-top:4px">
+        <a href="https://celiapp.it" style="color:#c8102e;text-decoration:none;font-weight:bold">celiapp.it</a>
+        <span style="color:#b0b4bc">&nbsp;·&nbsp;</span>
+        <a href="https://www.instagram.com/celiapp.it" style="color:#16181d;text-decoration:none">Instagram @celiapp.it</a>
+        <span style="color:#b0b4bc">&nbsp;·&nbsp;</span>
+        <a href="https://t.me/celiapp_it" style="color:#16181d;text-decoration:none">Telegram</a>
+      </div>
+    </td>
+  </tr>
+</table>
+</div>
+
+<button id="copy">Copia la firma</button><button class="grey" id="copyhtml" style="margin-left:8px">Copia il codice HTML</button><span id="ok">Copiata ✓</span>
+
+<div class="card">
+<b>Gmail dal computer</b>
+<ol>
+<li>Apri Gmail → ⚙️ in alto a destra → <b>Visualizza tutte le impostazioni</b>.</li>
+<li>Scheda <b>Generali</b> → sezione <b>Firma</b> → <b>Crea nuova</b> → nome "Celì".</li>
+<li>Clicca nel riquadro della firma e premi <b>Ctrl+V</b>: compare con logo e colori.</li>
+<li>Sotto, in <b>Impostazioni predefinite firma</b>, sceglila per i nuovi messaggi e per le risposte, se vuoi.</li>
+<li>In fondo alla pagina premi <b>Salva modifiche</b>.</li>
+</ol>
+<p class="mut">Gmail sul telefono non mostra le firme con immagini: usa quella del computer. Il logo è ospitato su celiapp.it, quindi resta leggero e non finisce come allegato.</p>
+</div>
+</main>
+<script>
+const box = document.getElementById('firma');
+const ok = () => { const o = document.getElementById('ok'); o.style.display = 'inline'; setTimeout(() => (o.style.display = 'none'), 2500); };
+document.getElementById('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([box.outerHTML], { type: 'text/html' }), 'text/plain': new Blob([box.innerText], { type: 'text/plain' }) })]);
+  } catch {
+    const r = document.createRange(); r.selectNode(box); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); getSelection().removeAllRanges();
+  }
+  ok();
+};
+document.getElementById('copyhtml').onclick = async () => { await navigator.clipboard.writeText(box.outerHTML); ok(); };
+</script>
+</body>
+</html>

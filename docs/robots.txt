@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /approva-locale.html
+Disallow: /approva-segnalazione.html
+Disallow: /consenso.html
+Disallow: /premio.html
+Disallow: /firma.html
+Sitemap: https://celiapp.it/sitemap.xml
