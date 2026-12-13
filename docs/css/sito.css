@@ -196,3 +196,32 @@ img{max-width:100%;height:auto}
 @keyframes sale{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes scansiona{0%{opacity:0;transform:translateY(-110px)}15%{opacity:1}50%{transform:translateY(55px)}85%{opacity:1}100%{opacity:0;transform:translateY(-110px)}}
+
+/* ---- stile 2026: come l'app. Fondo grigio chiarissimo nelle sezioni alterne, schede bianche con ombra morbida,
+   angoli più ampi, pulsanti a pillola. Stessi colori e caratteri di prima. ---- */
+:root{--soft:#f4f4f6;--card:#f4f4f6;--line:#e4e4e8;--sh:0 1px 2px rgba(20,20,20,.04),0 8px 24px rgba(20,20,20,.06);--sh2:0 2px 4px rgba(20,20,20,.05),0 16px 40px rgba(20,20,20,.10)}
+.btn{border-radius:999px;padding:12px 24px}
+.btn.ghost{border-width:1.5px}
+header{background:rgba(255,255,255,.9);border-bottom-color:transparent;box-shadow:0 1px 0 var(--line)}
+.hero{background:#fff;padding:72px 0 64px}
+#funzioni,#prezzi,.tester{background:var(--soft)}
+.feat,.plan,.who a,.infob,.panel-box,.tester .box{background:#fff;border:1px solid var(--line);box-shadow:var(--sh);border-radius:24px}
+.feat{padding:28px}
+.who a{border-width:1px}
+.who a:hover{border-color:var(--red);box-shadow:var(--sh2)}
+.plan{padding:28px}
+.plan.hl{border:2px solid var(--red);box-shadow:var(--sh2)}
+.ico{width:44px;height:44px;border-radius:12px;background:#fdf1f3;border:0}
+.cbox{border:1px solid var(--line);background:#fff;box-shadow:var(--sh);border-radius:24px}
+.faq details{border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:0 0 10px;background:#fff}
+.faq details[open]{box-shadow:var(--sh)}
+nav .dd .panel{border-radius:20px;box-shadow:var(--sh2)}
+.related a{background:#fff}
+.tform input[type=email],.tform input:not([type]){border:1px solid var(--line);border-radius:14px;background:#fff}
+.phero{background:var(--soft)}
+.cardcta{border-radius:24px}
+footer{background:#0e0e10}
+@media (prefers-reduced-motion:no-preference){
+  .who a,.plan,.feat{transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+  .feat:hover{box-shadow:var(--sh2)}
+}
