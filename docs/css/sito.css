@@ -1,34 +1,36 @@
 @font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/inter-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Space Grotesk";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/space-grotesk-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
 /* Celì – stile comune del sito. VOICE: diretto e rassicurante. COLOUR/TYPE: rosso #C8102E, bianco, nero; Space Grotesk titoli, Inter testo */
-:root{--red:#c8102e;--red-d:#9e0c24;--ink:#141414;--mut:#555;--line:#e6e6e6;--card:#f6f6f6;--max:1100px}
+:root{--ease:cubic-bezier(.22,1,.36,1);--red:#c8102e;--red-d:#9e0c24;--ink:#141414;--mut:#555;--line:#e6e6e6;--card:#f6f6f6;--max:1100px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);background:#fff;font:17px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h3{letter-spacing:-.01em}
+/* icone a linea: un solo set, tratto 1,5, colore del testo */
+.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
 a{color:var(--red)}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 24px "Space Grotesk",sans-serif}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 24px "Space Grotesk",sans-serif}
 .brand img{width:36px;height:36px;border-radius:9px}
 nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 nav a:hover{color:var(--red)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:14px;background:var(--red);color:#fff!important;font-weight:700;text-decoration:none;border:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:14px;background:var(--red);color:#fff!important;font-weight:600;text-decoration:none;border:0}
 .btn:hover{background:var(--red-d)}
 .btn.ghost{background:#fff;color:var(--red)!important;border:2px solid var(--red)}
 .hero{padding:64px 0 56px;background:linear-gradient(180deg,#fff 0%,#fff 60%,#fdf1f3 100%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
-.kicker{display:inline-block;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.kicker{display:inline-block;font-weight:600;font-size:15px;color:var(--red);margin-bottom:16px}
 .hero h1{font-size:clamp(42px,6.2vw,76px)}
-.hero p.lead{font-size:20px;color:var(--mut);margin:20px 0 28px;max-width:560px}
+.hero .slogan2{font-size:20px;font-weight:600;line-height:1.45;color:#333;margin:16px 0 0;max-width:560px}
+.hero p.lead{font-size:19px;color:var(--mut);margin:12px 0 28px;max-width:560px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.soon{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.soon span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;color:var(--mut);background:#fff}
+.soon{margin:20px 0 0;font-size:15px;color:var(--mut)}
 .phone{width:min(300px,100%);margin:0 auto;border-radius:44px;background:#141414;padding:12px;box-shadow:0 30px 70px rgba(20,20,20,.22)}
 .phone img{display:block;width:100%;height:auto;border-radius:34px}
 section{padding:72px 0}
@@ -42,8 +44,8 @@ section h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:12px}
 .feat{background:var(--card);border-radius:20px;padding:24px}
 .feat h3{font-size:21px;margin:12px 0 8px}
 .feat p{margin:0;color:var(--mut);font-size:16px}
-.ico{width:46px;height:46px;border-radius:13px;background:var(--red);display:grid;place-items:center}
-.ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico{width:40px;height:40px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--red)}
+.ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .shots{background:var(--red);color:#fff}
 .shots .sub{color:rgba(255,255,255,.88)}
 .shots .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
@@ -53,10 +55,10 @@ section h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:12px}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .plan{border:2px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px}
 .plan.hl{border-color:var(--red)}
-.plan .price{font:700 34px "Space Grotesk",sans-serif}
+.plan .price{font:500 34px "Space Grotesk",sans-serif}
 .plan .price small{font-size:16px;color:var(--mut);font-weight:500}
 .plan ul{margin:6px 0 0;padding-left:20px;color:var(--mut)}
-.tag{align-self:flex-start;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px}
+.tag{align-self:flex-start;background:var(--red);color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:4px 12px}
 .tester{background:var(--card)}
 .tester .box{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;background:#fff;border-radius:24px;padding:32px;border:1px solid var(--line)}
 .note{font-size:14px;color:var(--mut)}
@@ -70,7 +72,7 @@ section h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:12px}
 .tform .radio{flex-direction:row;align-items:center;gap:8px;font-weight:500}
 .tform .check{grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:14px;color:var(--mut)}
 .tform .check input{margin-top:3px;width:18px;height:18px;flex-shrink:0;accent-color:var(--red)}
-.tform .btn{grid-column:1/-1;justify-self:start;cursor:pointer;font:inherit;font-weight:700}
+.tform .btn{grid-column:1/-1;justify-self:start;cursor:pointer;font:inherit;font-weight:600}
 .tform .opt{font-weight:400;color:var(--mut)}
 .tform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .tmsg{grid-column:1/-1;margin:0;font-weight:600;min-height:1.4em}
@@ -104,14 +106,18 @@ nav .dd .panel a:hover{background:var(--card)}
 .mmenu summary::-webkit-details-marker{display:none}
 .mmenu .panel{position:absolute;left:0;right:0;top:64px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(20,20,20,.1);padding:10px 20px 18px;display:grid}
 .mmenu .panel a{padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
-.mmenu .panel b{padding:14px 0 4px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.mmenu .panel b{padding:16px 0 4px;font-size:14px;font-weight:600;color:var(--mut)}
+.mmenu .panel a .i,nav .dd .panel a .i{margin-right:10px;color:var(--mut)}
+nav .dd .panel a{display:flex;align-items:center}
 @media (max-width:860px){nav .dd{display:none}.mmenu{display:block}}
 
 /* ---- per chi è ---- */
 .who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .who a{display:block;background:var(--card);border-radius:18px;padding:20px;text-decoration:none;color:var(--ink);border:2px solid transparent;transition:border-color .15s}
 .who a:hover{border-color:var(--red)}
-.who .em{font-size:28px;line-height:1}
+.who .em{display:block;line-height:0;color:var(--red)}
+.who .em .i,.infob .em .i{width:28px;height:28px}
+.infob .em{display:block;line-height:0;color:var(--red)}
 .who h3{font-size:18px;margin:10px 0 6px}
 .who p{margin:0;color:var(--mut);font-size:15px;line-height:1.45}
 .manifesto{max-width:760px;font-size:19px;color:var(--mut)}
@@ -120,13 +126,13 @@ nav .dd .panel a:hover{background:var(--card)}
 .panel-box{background:var(--card);border-radius:22px;padding:28px}
 .panel-box h3{font-size:24px;margin-bottom:10px}
 .panel-box p{color:var(--mut);margin:0 0 14px}
-.more{font-weight:700;text-decoration:none}
+.more{font-weight:600;text-decoration:none}
 .more::after{content:" →"}
 @media (max-width:860px){.who,.two{grid-template-columns:minmax(0,1fr)}}
 
 /* ---- FAQ ---- */
 .faq details{border-bottom:1px solid var(--line);padding:16px 0}
-.faq summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";color:var(--red);font-size:24px;line-height:1}
 .faq details[open] summary::after{content:"–"}
@@ -147,7 +153,7 @@ nav .dd .panel a:hover{background:var(--card)}
 .art ul{padding-left:22px}.art li{margin:6px 0}
 .art table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}
 .art th,.art td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
-.art th{font-weight:700;background:var(--card)}
+.art th{font-weight:600;background:var(--card)}
 .side{position:sticky;top:88px;align-self:start;display:grid;gap:16px}
 .side .phone{width:min(240px,100%)}
 .cardcta{background:var(--red);color:#fff;border-radius:20px;padding:22px}
@@ -155,7 +161,7 @@ nav .dd .panel a:hover{background:var(--card)}
 .cardcta .btn{background:#fff;color:var(--red)!important}
 .callout{border-left:4px solid var(--red);background:#fdf1f3;border-radius:0 14px 14px 0;padding:14px 18px;margin:18px 0}
 .callout p{margin:0}
-.lv{display:inline-grid;place-items:center;min-width:34px;height:26px;border-radius:8px;color:#fff;font-weight:700;font-size:14px;padding:0 8px}
+.lv{display:inline-grid;place-items:center;min-width:34px;height:26px;border-radius:8px;color:#fff;font-weight:600;font-size:14px;padding:0 8px}
 .related{display:flex;gap:10px;flex-wrap:wrap}
 .related a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink)}
 .related a:hover{border-color:var(--red);color:var(--red)}
@@ -173,26 +179,18 @@ img{max-width:100%;height:auto}
 .infob h3{font-size:17px;margin:8px 0 6px}.infob p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.45}
 .who .infob a{display:inline;padding:0;background:none;border:0;color:var(--red)}
 /* ---- animazioni (attive solo con JS e senza "riduci movimento") ---- */
-.anim .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease var(--d,0ms),transform .6s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.anim .rv{opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease) var(--d,0ms),transform .5s var(--ease) var(--d,0ms)}
 .anim .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:no-preference){
-  .hero h1,.hero .kicker,.hero .lead,.hero .cta,.hero .soon{animation:sale .8s cubic-bezier(.2,.7,.2,1) both}
-  .hero .kicker{animation-delay:.05s}.hero h1{animation-delay:.12s}.hero .lead{animation-delay:.24s}.hero .cta{animation-delay:.36s}.hero .soon{animation-delay:.48s}
-  .hero .phone{animation:entra 1s cubic-bezier(.2,.7,.2,1) .2s both,galleggia 6s ease-in-out 1.2s infinite}
+  .hero h1,.hero .kicker,.hero .slogan2,.hero .lead,.hero .cta,.hero .soon{animation:sale .6s var(--ease) both}
+  .hero .kicker{animation-delay:0s}.hero h1{animation-delay:.06s}.hero .slogan2{animation-delay:.12s}.hero .lead{animation-delay:.18s}.hero .cta{animation-delay:.24s}.hero .soon{animation-delay:.3s}
+  .hero .phone{animation:entra .7s var(--ease) .15s both}
   .hero .phone{position:relative;overflow:hidden}
-  .hero .phone::after{content:"";position:absolute;left:14%;right:14%;top:58%;height:3px;border-radius:3px;background:#ff2d4b;box-shadow:0 0 14px 3px rgba(255,45,75,.55);animation:scansiona 2.6s ease-in-out 1.4s infinite;opacity:0}
-  .feat,.who a,.plan,.panel-box,.infob{transition:transform .25s ease,box-shadow .25s ease,border-color .15s}
-  .feat:hover,.plan:hover,.infob:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,20,20,.08)}
-  .who a:hover{transform:translateY(-4px)}
-  .feat:hover .ico{transform:rotate(-6deg) scale(1.08)}
-  .ico{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
-  .btn{transition:background .2s,transform .15s}.btn:hover{transform:translateY(-2px)}.btn:active{transform:none}
-  .shots figure .phone{transition:transform .35s ease}.shots figure:hover .phone{transform:translateY(-8px) rotate(-1deg)}
-  .more::after{display:inline-block;transition:transform .2s}.more:hover::after{transform:translateX(4px)}
-  .lv{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+  .hero .phone::after{content:"";position:absolute;left:14%;right:14%;top:58%;height:3px;border-radius:3px;background:#ff2d4b;box-shadow:0 0 8px 1px rgba(255,45,75,.4);animation:scansiona 2.6s ease-in-out 1.4s infinite;opacity:0}
+  .who a,.plan{transition:border-color .2s var(--ease)}
+  .btn{transition:background-color .2s var(--ease),transform .15s var(--ease)}.btn:active{transform:scale(.98)}
+  .more::after{display:inline-block;transition:transform .2s var(--ease)}.more:hover::after{transform:translateX(3px)}
 }
-@keyframes sale{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes entra{from{opacity:0;transform:translateY(40px) rotate(3deg)}to{opacity:1;transform:none}}
-@keyframes galleggia{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes sale{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes scansiona{0%{opacity:0;transform:translateY(-110px)}15%{opacity:1}50%{transform:translateY(55px)}85%{opacity:1}100%{opacity:0;transform:translateY(-110px)}}
-@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}

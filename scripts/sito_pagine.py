@@ -17,13 +17,17 @@ SITO_FONDATRICE = ''
 CAFFE = ''
 TURNSTILE_SITEKEY = ''   # chiave pubblica del widget Cloudflare Turnstile (Cloudflare → Turnstile → Add widget): attiva l'antibot del modulo tester             # es. 'https://buymeacoffee.com/celiapp' : compare in homepage, piè di pagina e "Chi sono" quando è compilato   # es. 'https://luisamele.it' : compare nella pagina "Chi sono" quando è online
 
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(__file__))
+from icone import svg
+
 ESIGENZE = [
-    ('celiachia', '🌾', 'Celiachia', 'Glutine, Registro nazionale e buoni SSN.'),
-    ('intolleranza-lattosio', '🥛', 'Intolleranza al lattosio', 'Lattosio dichiarato, nascosto o naturalmente assente.'),
-    ('allergie-alimentari', '🥜', 'Allergie alimentari', 'I 14 allergeni, comprese le tracce.'),
-    ('alimentazione-vegana', '🌱', 'Alimentazione vegana', 'Ingredienti di origine animale, anche quelli dal nome poco chiaro.'),
-    ('conteggio-carboidrati', '🩸', 'Diabete, zuccheri e carboidrati', 'Zuccheri per 100 g e conta carboidrati del pasto.'),
-    ('famiglia', '👨‍👩‍👧‍👦', 'Famiglia', 'Un profilo per ognuno, una sola spesa.'),
+    ('celiachia', 'wheat', 'Celiachia', 'Glutine, Registro nazionale e buoni SSN.'),
+    ('intolleranza-lattosio', 'milk', 'Intolleranza al lattosio', 'Lattosio dichiarato, nascosto o naturalmente assente.'),
+    ('allergie-alimentari', 'nut', 'Allergie alimentari', 'I 14 allergeni, comprese le tracce.'),
+    ('alimentazione-vegana', 'leaf', 'Alimentazione vegana', 'Ingredienti di origine animale, anche quelli dal nome poco chiaro.'),
+    ('conteggio-carboidrati', 'droplet', 'Diabete, zuccheri e carboidrati', 'Zuccheri per 100 g e conta carboidrati del pasto.'),
+    ('famiglia', 'users', 'Famiglia', 'Un profilo per ognuno, una sola spesa.'),
 ]
 SCOPRI = [
     ('scanner-alimentare', 'Scanner alimentare'),
@@ -42,9 +46,9 @@ LI = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="
 
 
 def header():
-    dd = ''.join(f'<a href="/{s}/">{em} {E(n)}</a>' for s, em, n, _ in ESIGENZE)
+    dd = ''.join(f'<a href="/{s}/">{svg(em)}{E(n)}</a>' for s, em, n, _ in ESIGENZE)
     mob = ('<a href="/#funzioni">Funzionalità</a><a href="/scanner-alimentare/">Come funziona</a><a href="/locali/">Locali senza glutine</a>'
-           '<b>Per chi è Celì</b>' + ''.join(f'<a href="/{s}/">{em} {E(n)}</a>' for s, em, n, _ in ESIGENZE) +
+           '<b>Per chi è Celì</b>' + ''.join(f'<a href="/{s}/">{svg(em)}{E(n)}</a>' for s, em, n, _ in ESIGENZE) +
            '<b>Scopri</b>' + ''.join(f'<a href="/{s}/">{E(n)}</a>' for s, n in SCOPRI) +
            '<a href="/#prezzi">Prezzi</a><b>Seguici</b><a href="https://www.instagram.com/celiapp.it/" target="_blank" rel="noopener">Instagram</a><a href="https://t.me/celiapp_it" target="_blank" rel="noopener">Community Telegram</a>' +
            (f'<a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>' if LINKEDIN else ''))
@@ -93,7 +97,7 @@ def footer():
     <div style="margin-top:22px;max-width:900px">
       <p>Informazioni indicative basate sulle etichette e sui dati disponibili: non sono una garanzia né una certificazione, e non sostituiscono il parere del medico o del dietista. Controlla sempre la confezione. Celì non è affiliata né certificata dall'Associazione Italiana Celiachia.</p>
       <p>Dati prodotti: Open Food Facts (ODbL) · Locali: © contributori OpenStreetMap (ODbL) · Registro nazionale e richiami: Ministero della Salute.</p>
-      <p>🛡️ Il sito è sottoposto a controlli periodici delle vulnerabilità di sicurezza informatica e il suo codice viene aggiornato regolarmente. Hai trovato un problema di sicurezza? <a href="/sicurezza-privacy/#vulnerabilita">Segnalalo</a> · <a href="/.well-known/security.txt">security.txt</a></p>
+      <p>Il sito è sottoposto a controlli periodici delle vulnerabilità di sicurezza informatica e il suo codice viene aggiornato regolarmente. Hai trovato un problema di sicurezza? <a href="/sicurezza-privacy/#vulnerabilita">Segnalalo</a> · <a href="/.well-known/security.txt">security.txt</a></p>
       <p>© 2026 Maria Luisa Mele. Nome, logo, grafica, testi e codice protetti dal diritto d'autore.</p>
     </div>
   </div>
@@ -102,7 +106,7 @@ def footer():
 
 
 def caffe_btn():
-    return f'<p><a href="{CAFFE}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#ffdd00;color:#141414;font-weight:700;text-decoration:none;border-radius:12px;padding:9px 14px">☕ Offrimi un caffè</a></p>'
+    return f'<p><a href="{CAFFE}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#ffdd00;color:#141414;font-weight:600;text-decoration:none;border-radius:12px;padding:9px 14px">{svg('cup')}Offrimi un caffè</a></p>'
 
 
 def caffe_section():
@@ -112,10 +116,10 @@ def caffe_section():
   <div class="wrap">
     <div class="panel-box" style="display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap">
       <div style="max-width:720px">
-        <h3>Ti piace Celì? Offrimi un caffè ☕</h3>
+        <h3>Ti piace Celì? Offrimi un caffè</h3>
         <p style="margin:8px 0 0">Celì è gratuita e senza pubblicità, e la sviluppo da sola nel tempo libero. Un caffè aiuta a coprire i costi e a tenerla così. È facoltativo: l'app resta gratis per tutti.</p>
       </div>
-      <a class="btn" href="{CAFFE}" target="_blank" rel="noopener" style="background:#ffdd00;color:#141414!important">☕ Offrimi un caffè</a>
+      <a class="btn" href="{CAFFE}" target="_blank" rel="noopener" style="background:#ffdd00;color:#141414!important">{svg('cup')}Offrimi un caffè</a>
     </div>
   </div>
 </section>
@@ -574,15 +578,15 @@ _ES = """
 PAGES['indice-affidabilita']['body'] += S('Tre esempi pratici', _ES.replace('{E}', lv('E', '✕')).replace('{C}', lv('C', '~')).replace('{D}', lv('D', '!'))) + fonti('off', 'min', 'r1169', 'r828', 'r1924', 'ciqual')
 
 INFO = [
-    ('📱', 'Resta sul telefono', 'Intolleranze e profilo, profili della famiglia, buoni SSN, diario, pasti del conta carboidrati, foto di ingredienti, menù e scontrini (lette sul dispositivo).'),
-    ('☁️', 'Arriva ai server di Celì', 'Identificativo anonimo, codici a barre cercati, prodotti salvati, liste condivise, prodotti e recensioni che pubblichi, email solo se la colleghi. Database in Unione Europea.'),
-    ('🤝', 'Passa a fornitori esterni', "Notifiche push (Expo), abbonamenti (RevenueCat, Apple, Google), email (Resend), codici a barre non trovati (Open Food Facts), protezione del sito dagli attacchi (Cloudflare). Elenco completo nell'informativa."),
-    ('🗑️', 'Si cancella', 'Da Altro → Privacy e dati → Elimina i miei dati: account e dati collegati vengono eliminati. Restano, senza legame con te, i contenuti pubblici come i prodotti aggiunti.'),
-    ('📶', 'Serve la connessione', 'Per cercare un prodotto nuovo, i locali, le notifiche e la lista condivisa. Offline funzionano le schede già aperte, la lettura delle foto, le schede viaggio e, con Premium, il catalogo scaricato.'),
+    ('smartphone', 'Resta sul telefono', 'Intolleranze e profilo, profili della famiglia, buoni SSN, diario, pasti del conta carboidrati, foto di ingredienti, menù e scontrini (lette sul dispositivo).'),
+    ('cloud', 'Arriva ai server di Celì', 'Identificativo anonimo, codici a barre cercati, prodotti salvati, liste condivise, prodotti e recensioni che pubblichi, email solo se la colleghi. Database in Unione Europea.'),
+    ('handshake', 'Passa a fornitori esterni', "Notifiche push (Expo), abbonamenti (RevenueCat, Apple, Google), email (Resend), codici a barre non trovati (Open Food Facts), protezione del sito dagli attacchi (Cloudflare). Elenco completo nell'informativa."),
+    ('trash', 'Si cancella', 'Da Altro → Privacy e dati → Elimina i miei dati: account e dati collegati vengono eliminati. Restano, senza legame con te, i contenuti pubblici come i prodotti aggiunti.'),
+    ('wifi', 'Serve la connessione', 'Per cercare un prodotto nuovo, i locali, le notifiche e la lista condivisa. Offline funzionano le schede già aperte, la lettura delle foto, le schede viaggio e, con Premium, il catalogo scaricato.'),
 ]
 PAGES['sicurezza-privacy']['body'] = (
     S("I tuoi dati in un colpo d'occhio", '<div class="who infog">' + ''.join(
-        f'<div class="infob"><span class="em" aria-hidden="true">{e}</span><h3>{E(h)}</h3><p>{E(d)}</p></div>' for e, h, d in INFO) + '</div>')
+        f'<div class="infob"><span class="em">{svg(e)}</span><h3>{E(h)}</h3><p>{E(d)}</p></div>' for e, h, d in INFO) + '</div>')
     + PAGES['sicurezza-privacy']['body']
     + S('Perché ci tengo così tanto', """<p>Nel mio lavoro mi occupo di cybersecurity e protezione dei dati: valuto rischi, verifico controlli e aiuto le organizzazioni ad adeguarsi a norme come il GDPR. Ho progettato Celì con lo stesso metodo. Prima di raccogliere un dato mi chiedo se serve davvero; se serve, lo tengo sul telefono quando possibile; se deve arrivare al server, lo proteggo con regole di accesso e lo conservo solo per il tempo necessario.</p><p>— Maria Luisa Mele, <a href="/chi-sono/">fondatrice di Celì</a></p>""")
     + fonti('gdpr', 'garante'))
@@ -700,12 +704,12 @@ def _mail(oggetto):
 
 
 COLLAB = [
-    ('🤝', 'Associazioni e community', 'Associazioni di pazienti, gruppi di celiaci, allergici, intolleranti, vegani e persone con diabete: per far conoscere Celì, raccogliere segnalazioni e migliorare insieme le informazioni.', 'Associazione'),
-    ('🩺', 'Dietisti, nutrizionisti e medici', 'Revisione dei contenuti del blog e delle pagine che parlano di salute, suggerimenti sulle regole di valutazione, materiali per i pazienti.', 'Professionista sanitario'),
-    ('🍝', 'Ristoranti e locali', 'Locali con opzioni senza glutine o per altre esigenze: per comparire con dati corretti, orari e contatti aggiornati.', 'Locale'),
-    ('🏭', 'Produttori e distribuzione', 'Schede prodotto complete e aggiornate: ingredienti, allergeni, certificazioni e valori nutrizionali, direttamente dalla fonte.', 'Produttore'),
-    ('📰', 'Stampa, blog e creator', 'Articoli, interviste, recensioni dell\'app e contenuti sui social. Puoi usare i materiali qui sotto.', 'Stampa'),
-    ('🎓', 'Università e progetti di ricerca', 'Tesi, progetti su alimentazione, accessibilità, privacy e tecnologie inclusive, iniziative sull\'innovazione digitale.', 'Università'),
+    ('handshake', 'Associazioni e community', 'Associazioni di pazienti, gruppi di celiaci, allergici, intolleranti, vegani e persone con diabete: per far conoscere Celì, raccogliere segnalazioni e migliorare insieme le informazioni.', 'Associazione'),
+    ('stethoscope', 'Dietisti, nutrizionisti e medici', 'Revisione dei contenuti del blog e delle pagine che parlano di salute, suggerimenti sulle regole di valutazione, materiali per i pazienti.', 'Professionista sanitario'),
+    ('utensils', 'Ristoranti e locali', 'Locali con opzioni senza glutine o per altre esigenze: per comparire con dati corretti, orari e contatti aggiornati.', 'Locale'),
+    ('factory', 'Produttori e distribuzione', 'Schede prodotto complete e aggiornate: ingredienti, allergeni, certificazioni e valori nutrizionali, direttamente dalla fonte.', 'Produttore'),
+    ('news', 'Stampa, blog e creator', 'Articoli, interviste, recensioni dell\'app e contenuti sui social. Puoi usare i materiali qui sotto.', 'Stampa'),
+    ('graduation', 'Università e progetti di ricerca', 'Tesi, progetti su alimentazione, accessibilità, privacy e tecnologie inclusive, iniziative sull\'innovazione digitale.', 'Università'),
 ]
 PAGES['cookie'] = dict(
     title='Cookie policy – Celì',
@@ -738,7 +742,7 @@ PAGES['collaborazioni'] = dict(
     lead="Celì cresce grazie a chi conosce davvero le esigenze alimentari. Se rappresenti un'associazione, sei un professionista, gestisci un locale, produci alimenti o racconti il cibo e la tecnologia, scrivimi.",
     crumb='Collaborazioni',
     body=S('Con chi collaboro', '<div class="who infog">' + ''.join(
-        f'<div class="infob"><span class="em" aria-hidden="true">{e}</span><h3>{E(h)}</h3><p>{E(d)}</p><p style="margin-top:10px"><a class="more" href="{_mail(o)}">Scrivimi</a></p></div>' for e, h, d, o in COLLAB) + '</div>') +
+        f'<div class="infob"><span class="em">{svg(e)}</span><h3>{E(h)}</h3><p>{E(d)}</p><p style="margin-top:10px"><a class="more" href="{_mail(o)}">Scrivimi</a></p></div>' for e, h, d, o in COLLAB) + '</div>') +
     S('Le regole che non cambiano', """<ul>
 <li><strong>I punteggi non si comprano.</strong> Nessuna collaborazione, sponsorizzazione o accordo commerciale può cambiare l'indice di affidabilità di un prodotto o la posizione di un locale. Le regole sono pubbliche nella pagina sull'<a href="/indice-affidabilita/">indice di affidabilità</a>.</li>
 <li><strong>I dati dei produttori sono benvenuti, ma verificabili:</strong> valgono le stesse regole di tutte le altre fonti, e l'etichetta resta il riferimento.</li>
