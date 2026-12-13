@@ -638,6 +638,48 @@ const secPill = (s) => !s ? '<span class="pill">libero</span>'
   : s.fino > Date.now() ? `<span class="pill warn">bloccato fino alle ${new Date(s.fino).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}</span>` : '<span class="pill">libero</span>';
 const quando = (ts) => ts ? new Date(ts).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—';
 
+// Statistiche dell'honeypot: barre orizzontali semplici, nessuna libreria
+const hpBarre = (righe, etichetta, max = Math.max(1, ...righe.map((r) => r.n))) => righe.length
+  ? righe.map((r) => `<div style="margin:8px 0"><div class="row" style="justify-content:space-between;gap:10px"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${etichetta(r)}</span>
+      <span class="mut" style="white-space:nowrap"><b style="color:var(--ink)">${r.n}</b> · ${r.ip} IP</span></div><div class="bar"><i style="width:${r.n / max * 100}%;background:var(--red)"></i></div></div>`).join('')
+  : '<p class="mut">Niente nel periodo.</p>';
+function secHoneypot(hp) {
+  const t = hp.tot || {}, ip = hp.ip || {};
+  if (!t.n) return `<h2>Honeypot</h2><p class="mut">Nessuno è atterrato sull'esca negli ultimi ${hp.giorni === 1 ? 'giorno' : hp.giorni + ' giorni'}.</p>`;
+  // un giorno per colonna, anche quelli senza visite
+  const mappa = Object.fromEntries((hp.perGiorno || []).map((g) => [g.giorno, g]));
+  const giorni = [];
+  for (let i = hp.giorni - 1; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5); const k = d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' }); giorni.push({ k, d, g: mappa[k] || { n: 0, ip: 0 } }); }
+  const max = Math.max(1, ...giorni.map((x) => x.g.n));
+  const colonne = hp.giorni > 1 ? `<div style="display:flex;align-items:flex-end;gap:3px;height:90px;margin:14px 0 4px" role="img" aria-label="Visite al giorno">${giorni.map((x) =>
+      `<div title="${x.d.toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' })}: ${x.g.n} visite da ${x.g.ip} IP" style="flex:1;min-width:2px;border-radius:4px 4px 0 0;background:${x.g.n ? 'var(--red)' : 'var(--chip)'};height:${x.g.n ? Math.max(6, x.g.n / max * 100) : 3}%"></div>`).join('')}</div>
+    <div class="row mut" style="justify-content:space-between;font-size:12px"><span>${giorni[0].d.toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' })}</span><span>oggi</span></div>` : '';
+  const testa = (x) => `<code>${esc(x.ip)}</code> ${esc(x.paese || '')}`;
+  return `<h2>Honeypot</h2>
+    <p class="mut">L'esca è <code>/area-riservata/</code> (indicata come vietata in robots.txt, quindi la apre solo chi legge robots.txt per curiosare) più i finti pannelli <code>/wp-admin</code>, <code>/admin</code>, <code>/phpmyadmin</code>… Chi ci arriva vede la pagina del miele e la visita conta come evento sospetto. I motori di ricerca noti non vengono contati.</p>
+    <div class="row" style="flex-wrap:wrap;gap:10px;margin:10px 0">
+      <span class="pill">Visite: <b>${t.n}</b></span><span class="pill">IP diversi: <b>${t.ip}</b></span>
+      <span class="pill">Tornati più volte: <b>${ip.ripetuti || 0}</b></span>
+      <span class="pill warn">Poi bloccati: <b>${ip.bloccatiPoi || 0}</b></span>
+      <span class="pill" style="background:#d7263d;color:#fff">Malevoli: <b>${ip.malevoli || 0}</b></span>
+      <span class="pill ok">Solo l'esca, nient'altro: <b>${ip.soloMiele || 0}</b></span></div>
+    ${colonne}
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 28px;margin-top:14px">
+      <div><h3 style="margin:0 0 4px">Dove sono atterrati</h3>${hpBarre(hp.percorsi || [], (r) => `<code>${esc(r.p || '/')}</code>`)}</div>
+      <div><h3 style="margin:0 0 4px">Con cosa</h3>${hpBarre(hp.strumenti || [], (r) => esc(r.s))}</div>
+      <div><h3 style="margin:0 0 4px">Da dove</h3>${hpBarre(hp.paesi || [], (r) => esc(r.paese))}</div>
+      <div><h3 style="margin:0 0 4px">Reti</h3>${hpBarre(hp.reti || [], (r) => esc(r.asn))}</div>
+    </div>
+    <h3 style="margin:18px 0 6px">IP più assidui</h3>
+    <table><tr><th>IP</th><th>Visite</th><th>Altro di sospetto</th><th>Ultima</th><th>Stato</th><th></th></tr>
+      ${(ip.top || []).map((x) => `<tr><td style="white-space:nowrap">${testa({ ip: x.ip })}</td><td>${x.n}${x.blocchi ? `<div class="mut">${x.blocchi} blocchi</div>` : ''}</td>
+        <td>${x.altri ? `${x.altri} eventi` : '<span class="mut">no</span>'}</td><td>${quando(x.ultimo)}</td><td>${secPill(x.stato)}</td>
+        <td style="white-space:nowrap">${x.stato?.tipo !== 'malevolo' ? `<button class="red" data-sa="malevolo" data-ip="${esc(x.ip)}">Malevolo</button>` : `<button class="green" data-sa="sblocca" data-ip="${esc(x.ip)}">Sblocca</button>`}</td></tr>`).join('')}</table>
+    <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Ultime ${(hp.ultime || []).length} visite</summary>
+      <table style="font-size:13px;margin-top:8px"><tr><th>Quando</th><th>IP</th><th>Percorso</th><th>Browser / strumento</th></tr>
+      ${(hp.ultime || []).map((v) => `<tr><td style="white-space:nowrap">${quando(v.ts)}</td><td style="white-space:nowrap">${testa(v)}<div class="mut">${esc(v.asn || '')}</div></td><td><code>${esc(v.percorso)}</code></td><td class="mut" style="max-width:320px;word-break:break-all">${esc(v.ua || '—')}</td></tr>`).join('')}</table></details>`;
+}
+
 T.sec = async (el, giorni = 7) => {
   loading(el);
   let d;
@@ -662,6 +704,7 @@ T.sec = async (el, giorni = 7) => {
       <div class="row" style="flex-wrap:wrap;gap:8px"><input id="sec-ip" placeholder="IP da bloccare o sbloccare" style="max-width:260px">
         <button class="red" id="sec-mal">Segna malevolo</button><button class="grey" id="sec-blk">Blocca 1 ora</button><button class="green" id="sec-sbl">Sblocca</button>
         <select id="sec-gg" style="width:auto;margin-left:auto">${[1, 7, 30].map((g) => `<option value="${g}"${g === giorni ? ' selected' : ''}>ultimi ${g === 1 ? '1 giorno' : g + ' giorni'}</option>`).join('')}</select></div></div>
+    <div class="card" id="sec-hp"><h2>Honeypot</h2><p class="mut">Carico le visite all'esca…</p></div>
     <div class="card" id="sec-tg"><h2>Avvisi su Telegram</h2><p class="mut">Controllo il collegamento…</p></div>
     <div class="card"><h2>IP con attività sospetta (${ips.length})</h2>
       ${ips.length ? `<table><tr><th>IP</th><th>Da dove</th><th>Eventi</th><th>Motivi</th><th>Ultimo</th><th>Stato</th><th></th></tr>
@@ -679,6 +722,9 @@ T.sec = async (el, giorni = 7) => {
     if (!confirm(testi[azione])) return;
     try { await secApi(azione, { metodo: 'POST', corpo: { ip, ...extra } }); toast('Fatto ✓'); T.sec(el, giorni); } catch (e) { toast(e.message); }
   };
+  // Honeypot: chi atterra sull'esca (/area-riservata/ in robots.txt e i finti pannelli /wp-admin, /admin, /phpmyadmin…)
+  secApi('honeypot', { query: `?giorni=${giorni}` }).then((hp) => { $('sec-hp').innerHTML = secHoneypot(hp); })
+    .catch((e) => { $('sec-hp').innerHTML = `<h2>Honeypot</h2><p class="mut">${e.message === 'azione sconosciuta' ? 'Pubblica la nuova versione del guardiano (<code>npx wrangler deploy</code> nella cartella cloudflare) per vedere queste statistiche.' : 'Non disponibile: ' + esc(e.message)}</p>`; });
   // Telegram: stato del collegamento, pulsanti collega e prova
   secApi('telegram').then((tgs) => {
     $('sec-tg').innerHTML = `<h2>Avvisi su Telegram</h2>

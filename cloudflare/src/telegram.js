@@ -63,6 +63,7 @@ export async function riepilogo(env) {
   const { results: percorsi } = await env.DB.prepare("select percorso, count(*) n from eventi where ts > ? and percorso not in ('-') and motivo in ('percorso da scanner','honeypot') group by percorso order by n desc limit 6").bind(da).all();
   const { results: paesi } = await env.DB.prepare("select paese, count(distinct ip) n from eventi where ts > ? and paese is not null group by paese order by n desc limit 5").bind(da).all();
   const { results: pannello } = await env.DB.prepare("select ts, ip, paese, motivo, percorso from eventi where ts > ? and motivo like 'pannello%' and motivo not like 'pannello: %' order by ts desc limit 10").bind(da).all();
+  const miele = await env.DB.prepare("select count(*) n, count(distinct ip) ip from eventi where ts > ? and motivo = 'honeypot'").bind(da).first();
   const lista = await env.BLOCCHI.list({ prefix: 'ip:' });
   let mal = 0, bloc = 0, cons = 0;
   for (const k of lista.keys) {
@@ -73,6 +74,7 @@ export async function riepilogo(env) {
     `🛡️ <b>Sicurezza di celiapp.it – ultime 24 ore</b>`,
     `Eventi sospetti: <b>${tot?.n || 0}</b> da <b>${tot?.ip || 0}</b> IP · blocchi automatici: <b>${blocchi?.n || 0}</b>`,
     `Ora: ${bloc} bloccati · ${mal} malevoli · ${cons} consentiti`,
+    `🍯 Honeypot: <b>${miele?.n || 0}</b> visite da <b>${miele?.ip || 0}</b> IP`,
   ];
   if (pannello?.length) righe.push('', '🔐 <b>Pannello</b>', ...pannello.map((p) => `• ${ora(p.ts)} · ${h(p.motivo.replace('pannello ', ''))} · <code>${h(p.ip)}</code> ${bandiera(p.paese)}${p.percorso && p.percorso !== '-' ? ' · ' + h(p.percorso) : ''}`));
   if (motivi?.length) righe.push('', '<b>Motivi</b>', ...motivi.map((m) => `• ${h(m.motivo)}: ${m.n}`));

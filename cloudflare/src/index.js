@@ -242,6 +242,40 @@ async function gestisciApi(req, env, url, ipMio) {
     const oggi = await env.DB.prepare('select count(*) as n, count(distinct ip) as ip from eventi where ts > ?').bind(Date.now() - 864e5).first();
     return J({ tuo_ip: ipMio, oggi, ips: ips.map((r, i) => ({ ...r, stato: stati[i] })).concat(extra) });
   }
+  // Honeypot: chi atterra sulla pagina del miele (/area-riservata/ e i finti pannelli di accesso)
+  if (azione === 'honeypot') {
+    const giorni = Math.min(30, Math.max(1, Number(url.searchParams.get('giorni')) || 7));
+    const da = Date.now() - giorni * 864e5;
+    const q = (sql) => env.DB.prepare(sql).bind(da).all().then((r) => r.results || []);
+    const HP = "from eventi where ts > ? and motivo = 'honeypot'";
+    const [tot, perGiorno, percorsi, paesi, reti, strumenti, ultime, ipList] = await Promise.all([
+      env.DB.prepare(`select count(*) n, count(distinct ip) ip, min(ts) primo, max(ts) ultimo ${HP}`).bind(da).first(),
+      q(`select strftime('%Y-%m-%d', ts / 1000, 'unixepoch', '+1 hour') giorno, count(*) n, count(distinct ip) ip ${HP} group by giorno order by giorno`),
+      q(`select case when percorso like '/area-riservata%' then '/area-riservata/ (esca in robots.txt)' else rtrim(lower(case when instr(percorso, '?') > 0 then substr(percorso, 1, instr(percorso, '?') - 1) else percorso end), '/') end p, count(*) n, count(distinct ip) ip ${HP} group by p order by n desc limit 12`),
+      q(`select coalesce(paese, '?') paese, count(*) n, count(distinct ip) ip ${HP} group by paese order by ip desc, n desc limit 10`),
+      q(`select coalesce(asn, 'sconosciuto') asn, count(distinct ip) ip, count(*) n ${HP} group by asn order by ip desc, n desc limit 10`),
+      q(`select case
+          when ua = '' or ua is null then 'nessun browser dichiarato'
+          when lower(ua) glob '*python*' then 'Python' when lower(ua) glob '*go-http*' then 'Go (script)'
+          when lower(ua) glob '*curl*' then 'curl' when lower(ua) glob '*wget*' then 'wget'
+          when lower(ua) glob '*zgrab*' or lower(ua) glob '*nuclei*' or lower(ua) glob '*masscan*' or lower(ua) glob '*nmap*' or lower(ua) glob '*wpscan*' or lower(ua) glob '*sqlmap*' then 'scanner di vulnerabilità'
+          when lower(ua) glob '*bot*' or lower(ua) glob '*crawl*' or lower(ua) glob '*spider*' then 'altri bot'
+          when lower(ua) glob '*mobile*' then 'browser da telefono'
+          else 'browser da computer' end s, count(*) n, count(distinct ip) ip ${HP} group by s order by n desc`),
+      q(`select ts, ip, paese, asn, percorso, ua ${HP} order by ts desc limit 40`),
+      q(`select ip, count(*) n, max(ts) ultimo,
+          (select count(*) from eventi e2 where e2.ip = eventi.ip and e2.motivo = 'BLOCCATO 5 MINUTI' and e2.ts > ?1) blocchi,
+          (select count(*) from eventi e3 where e3.ip = eventi.ip and e3.motivo <> 'honeypot' and e3.motivo not like 'pannello%' and e3.motivo <> 'BLOCCATO 5 MINUTI' and e3.ts > ?1) altri
+        from eventi where ts > ?1 and motivo = 'honeypot' group by ip order by n desc limit 300`),
+    ]);
+    const stati = await Promise.all(ipList.map((r) => statoIp(env, r.ip)));
+    const ripetuti = ipList.filter((r) => r.n > 1).length;
+    const bloccatiPoi = ipList.filter((r) => r.blocchi > 0).length;
+    const malevoli = stati.filter((s) => s?.tipo === 'malevolo').length;
+    const soloMiele = ipList.filter((r) => !r.altri).length;   // hanno toccato solo l'esca, nient'altro di sospetto
+    return J({ giorni, tot, perGiorno, percorsi, paesi, reti, strumenti, ultime,
+      ip: { ripetuti, bloccatiPoi, malevoli, soloMiele, top: ipList.slice(0, 15).map((r, i) => ({ ...r, stato: stati[i] })) } });
+  }
   if (azione === 'dettaglio') {
     const ip = url.searchParams.get('ip');
     if (!ipValido(ip)) return J({ error: 'IP non valido' }, 400);
