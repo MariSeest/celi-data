@@ -177,7 +177,7 @@ def page(slug, title, desc, h1, lead, body, img='celi-scanner-alimentare', alt='
 <meta name="theme-color" content="#c8102e">
 <link rel="icon" href="/img/icon.png">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/sito.css?v=4">
+<link rel="stylesheet" href="/css/sito.css?v=5">
 <script src="/js/sito.js?v=1" defer></script>
 {scripts}
 </head>
@@ -476,7 +476,7 @@ FAQ = [
     ('Domande generali', [
         ('Cos\'è Celì?', "Un'app italiana per la spesa consapevole: inquadri il codice a barre di un prodotto e vedi ingredienti, allergeni, glutine, lattosio, zuccheri e quanto puoi fidarti delle informazioni, in base alle esigenze che hai scelto."),
         ('A chi si rivolge?', 'A chi è celiaco, intollerante al lattosio, allergico, vegano o ha il diabete, alle famiglie con esigenze diverse e a chiunque voglia sapere cosa compra.'),
-        ('Celì è gratuita?', 'Sì. Scansione illimitata, punteggi, allergeni, Registro nazionale, buoni SSN e locali sono gratis per sempre. Premium aggiunge funzioni in più: i primi 200 iscritti lo pagano 0,99 € l\'anno per sempre, poi costerà 19,99 € l\'anno.'),
+        ('Celì è gratuita?', 'Sì. Scansione illimitata, punteggi, allergeni, Registro nazionale, buoni SSN e locali sono gratis per sempre. Premium aggiunge funzioni in più: i primi 200 iscritti lo pagano 0,99 € l\'anno per sempre, poi costerà 19,99 € l\'anno (1,67 € al mese) oppure 2,49 € al mese con l\'abbonamento mensile.'),
         ('È disponibile per Android e iPhone?', 'Sì, uscirà su Google Play e App Store. Durante il test puoi candidarti come tester dal sito.'),
         ('Devo registrarmi?', "No. L'app crea un account anonimo, senza nome né email. Puoi collegare un'email se vuoi ritrovare i tuoi dati su un altro telefono o pubblicare recensioni."),
         ('Funziona senza internet?', "In parte. Le ultime schede aperte, la lettura delle foto delle etichette e le schede viaggio funzionano anche offline. Con Premium puoi scaricare il catalogo per consultarlo senza connessione."),
@@ -897,7 +897,7 @@ def honeypot_page():
 <meta name="robots" content="noindex, nofollow">
 <title>Bravo, hai trovato l'honeypot – Celì</title>
 <link rel="icon" href="/img/icon.png">
-<link rel="stylesheet" href="/css/sito.css?v=4">
+<link rel="stylesheet" href="/css/sito.css?v=5">
 <style>
 .miele{{min-height:calc(100vh - 64px);display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#fff7df 0%,#fff 60%);padding:40px 20px}}
 .miele main{{max-width:620px;text-align:center}}
