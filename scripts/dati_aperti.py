@@ -59,7 +59,7 @@ def report(anno):
     pagina = f'''<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Report {anno} sui dati – Celì</title><meta name="description" content="Copertura del catalogo, prodotti non trovati, segnalazioni e Registro nazionale: i numeri di Celì nel {anno}.">
-<link rel="stylesheet" href="/css/sito.css?v=7"></head><body>
+<link rel="stylesheet" href="/css/sito.css?v=8"></head><body>
 <section class="phero"><div class="wrap"><p class="crumbs"><a href="/">Celì</a> › Report {anno}</p><h1>Il {anno} di Celì in numeri</h1>
 <p class="lead">Quanti prodotti trovate, quanti mancano e cosa ha segnalato la community. Dati aggregati, senza informazioni sulle singole persone.</p></div></section>
 <div class="wrap" style="padding:48px 20px"><table class="art" style="display:table;width:100%;max-width:760px">{tab}</table>

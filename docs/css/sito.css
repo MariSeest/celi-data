@@ -180,23 +180,6 @@ img{max-width:100%;height:auto}
 .infob{background:var(--card);border-radius:18px;padding:18px}
 .infob h3{font-size:17px;margin:8px 0 6px}.infob p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.45}
 .who .infob a{display:inline;padding:0;background:none;border:0;color:var(--red)}
-/* ---- animazioni (attive solo con JS e senza "riduci movimento") ---- */
-.anim .rv{opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease) var(--d,0ms),transform .5s var(--ease) var(--d,0ms)}
-.anim .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:no-preference){
-  .hero h1,.hero .kicker,.hero .slogan2,.hero .lead,.hero .cta,.hero .soon{animation:sale .6s var(--ease) both}
-  .hero .kicker{animation-delay:0s}.hero h1{animation-delay:.06s}.hero .slogan2{animation-delay:.12s}.hero .lead{animation-delay:.18s}.hero .cta{animation-delay:.24s}.hero .soon{animation-delay:.3s}
-  .hero .phone{animation:entra .7s var(--ease) .15s both}
-  .hero .phone{position:relative;overflow:hidden}
-  .hero .phone::after{content:"";position:absolute;left:14%;right:14%;top:58%;height:3px;border-radius:3px;background:#ff2d4b;box-shadow:0 0 8px 1px rgba(255,45,75,.4);animation:scansiona 2.6s ease-in-out 1.4s infinite;opacity:0}
-  .who a,.plan{transition:border-color .2s var(--ease)}
-  .btn{transition:background-color .2s var(--ease),transform .15s var(--ease)}.btn:active{transform:scale(.98)}
-  .more::after{display:inline-block;transition:transform .2s var(--ease)}.more:hover::after{transform:translateX(3px)}
-}
-@keyframes sale{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes scansiona{0%{opacity:0;transform:translateY(-110px)}15%{opacity:1}50%{transform:translateY(55px)}85%{opacity:1}100%{opacity:0;transform:translateY(-110px)}}
-
 /* ---- stile 2026: come l'app. Fondo grigio chiarissimo nelle sezioni alterne, schede bianche con ombra morbida,
    angoli più ampi, pulsanti a pillola. Stessi colori e caratteri di prima. ---- */
 :root{--soft:#f4f4f6;--card:#f4f4f6;--line:#e4e4e8;--sh:0 1px 2px rgba(20,20,20,.04),0 8px 24px rgba(20,20,20,.06);--sh2:0 2px 4px rgba(20,20,20,.05),0 16px 40px rgba(20,20,20,.10)}
@@ -221,10 +204,6 @@ nav .dd .panel{border-radius:20px;box-shadow:var(--sh2)}
 .phero{background:var(--soft)}
 .cardcta{border-radius:24px}
 footer{background:#0e0e10}
-@media (prefers-reduced-motion:no-preference){
-  .who a,.plan,.feat{transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
-  .feat:hover{box-shadow:var(--sh2)}
-}
 
 /* ---- stile Apple: titoli grandi e centrati, molto spazio, prodotto protagonista, animazioni legate allo scorrimento ---- */
 header{background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
@@ -250,7 +229,7 @@ section h2{font-size:clamp(40px,6vw,76px);text-align:center;margin:0 auto 16px;m
 /* frase che si "accende" parola per parola mentre scorri */
 .statement{padding:140px 0}
 .parole{font:600 clamp(32px,5vw,64px)/1.12 "Space Grotesk",Inter,sans-serif;letter-spacing:-.03em;max-width:1000px;margin:0 auto;text-align:center;color:#1d1d1f}
-.anim .parole .w{opacity:.18;transition:opacity .25s linear}
+.anim .parole .w{opacity:.18}
 .anim .parole .w.on{opacity:1}
 .parole .w.rosso{color:var(--red)}
 /* "Come funziona": tre telefoni che si aprono a ventaglio */
@@ -266,14 +245,6 @@ section h2{font-size:clamp(40px,6vw,76px);text-align:center;margin:0 auto 16px;m
 .feat,.plan,.who a,.infob,.panel-box,.tester .box,.cbox{border-radius:28px;border-color:transparent}
 #funzioni .feat{padding:32px;min-height:220px}
 .feat h3{font-size:24px}
-@media (prefers-reduced-motion:no-preference){
-  .feat,.who a,.plan,.panel-box{transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-  .feat:hover,.who a:hover,.plan:hover,.panel-box:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 24px 60px rgba(20,20,20,.12)}
-  .anim .rv{opacity:0;transform:translateY(40px) scale(.98);filter:blur(6px);transition:opacity .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms),filter .9s var(--ease) var(--d,0ms)}
-  .anim .rv.in{opacity:1;transform:none;filter:none}
-  .hero h1,.hero .kicker,.hero .slogan2,.hero .lead,.hero .cta,.hero .soon{animation-duration:1s}
-  .hero .stage .phone{animation:entra 1.2s var(--ease) .3s both}
-}
 @media (max-width:860px){
   .hero{padding-top:64px}
   section{padding:80px 0}
@@ -281,3 +252,63 @@ section h2{font-size:clamp(40px,6vw,76px);text-align:center;margin:0 auto 16px;m
   .shots figure:nth-child(1),.shots figure:nth-child(3){transform:none}
   .shots figcaption{opacity:1}
 }
+
+/* ---- movimento (motion design, archetipo "Premium": elegante, nessun rimbalzo) ----
+   Entrate in decelerazione, uscite in accelerazione, al massimo due proprietà animate per elemento,
+   cascata sotto i 400 ms, durata che cresce con la distanza. Tutto spento con "riduci movimento". */
+:root{
+  --m-out:cubic-bezier(.33,1,.68,1);   /* entrate: ease-out-cubic */
+  --m-in:cubic-bezier(.32,0,.67,0);    /* uscite: ease-in-cubic */
+  --m-std:cubic-bezier(.4,0,.2,1);     /* cambi di stato */
+  --t-hover:100ms;--t-press:120ms;--t-rel:250ms;--t-card:450ms;--t-scena:900ms
+}
+@media (prefers-reduced-motion:no-preference){
+  /* comparsa delle schede: 20 px sotto, poi l'ombra (+50 ms) e il contenuto quando la scheda è quasi ferma */
+  .anim .rv{opacity:0;transform:translateY(20px);transition:opacity var(--t-card) var(--m-out) var(--d,0ms),transform var(--t-card) var(--m-out) var(--d,0ms)}
+  .anim .rv.in{opacity:1;transform:none}
+  .anim :is(.feat,.plan,.panel-box,.infob,.cbox).rv{box-shadow:none}
+  .anim :is(.feat,.plan,.panel-box,.infob,.cbox).rv.in{box-shadow:var(--sh);transition:opacity var(--t-card) var(--m-out) var(--d,0ms),transform var(--t-card) var(--m-out) var(--d,0ms),box-shadow 300ms var(--m-std) calc(var(--d,0ms) + 50ms)}
+  .anim :is(.feat,.plan,.panel-box).rv > *{opacity:0}
+  .anim :is(.feat,.plan,.panel-box).rv.in > *{opacity:1;transition:opacity 300ms var(--m-out) calc(var(--d,0ms) + 250ms)}
+  .anim .plan.hl.rv.in{box-shadow:var(--sh2)}
+
+  /* hero: testo a cascata (70 ms), poi il telefono come rivelazione di scena */
+  .hero h1,.hero .kicker,.hero .slogan2,.hero .lead,.hero .cta,.hero .soon{animation:m-sale 600ms var(--m-out) both}
+  .hero .kicker{animation-delay:0ms}.hero h1{animation-delay:70ms}.hero .slogan2{animation-delay:140ms}
+  .hero .lead{animation-delay:210ms}.hero .cta{animation-delay:280ms}.hero .soon{animation-delay:350ms}
+  .hero .stage .phone,.hero .phone{animation:m-scena var(--t-scena) var(--m-out) 300ms both}
+  .hero .phone{position:relative;overflow:hidden}
+  .hero .phone::after{content:"";position:absolute;left:14%;right:14%;top:58%;height:3px;border-radius:3px;background:#ff2d4b;box-shadow:0 0 8px 1px rgba(255,45,75,.4);animation:scansiona 2.8s var(--m-std) 1.6s infinite;opacity:0}
+
+  /* frase parola per parola: niente lineare */
+  .anim .parole .w{transition:opacity 200ms var(--m-std)}
+
+  /* passaggio del mouse: entra in meno di 100 ms, esce più veloce; due proprietà */
+  .feat,.who a,.plan,.panel-box{transition:transform 70ms var(--m-in),box-shadow 70ms var(--m-in)}
+  .feat:hover,.who a:hover,.plan:hover,.panel-box:hover{transform:translateY(-4px);box-shadow:0 20px 48px rgba(20,20,20,.12);transition-duration:var(--t-hover);transition-timing-function:var(--m-out)}
+  .who a{transition:transform 70ms var(--m-in),box-shadow 70ms var(--m-in),border-color 70ms var(--m-in)}
+  .more::after{display:inline-block;transition:transform 70ms var(--m-in)}
+  .more:hover::after{transform:translateX(3px);transition:transform var(--t-hover) var(--m-out)}
+
+  /* pulsanti: pressione 120 ms a 0,97, rilascio 250 ms */
+  .btn{transition:background-color var(--t-hover) var(--m-std),transform var(--t-rel) var(--m-out)}
+  .btn:active{transform:scale(.97);transition-duration:var(--t-hover),var(--t-press)}
+
+  /* intestazione: ombra quando si scorre */
+  header{transition:box-shadow 200ms var(--m-std)}
+  header.su{box-shadow:0 1px 0 var(--line),0 8px 24px rgba(20,20,20,.06)}
+
+  /* menu a tendina e domande frequenti: si aprono scendendo di pochi pixel */
+  nav .dd[open] .panel{animation:m-tendina 200ms var(--m-out) both}
+  .faq details[open] > :not(summary){animation:m-apri 300ms var(--m-out) both}
+
+  /* modulo tester: errore con scossa orizzontale (nessun rimbalzo), conferma che sale */
+  .m-scossa{animation:m-scossa 360ms var(--m-std)}
+  .tmsg.m-ok{animation:m-sale 350ms var(--m-out) both;color:#1f7a3a}
+}
+@keyframes m-sale{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes m-scena{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes m-tendina{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes m-apri{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes m-scossa{0%,100%{transform:none}20%{transform:translateX(-12px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(3px)}}
+@keyframes scansiona{0%{opacity:0;transform:translateY(-110px)}15%{opacity:1}50%{transform:translateY(55px)}85%{opacity:1}100%{opacity:0;transform:translateY(-110px)}}

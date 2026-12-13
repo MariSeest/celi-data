@@ -177,8 +177,8 @@ def page(slug, title, desc, h1, lead, body, img='celi-scanner-alimentare', alt='
 <meta name="theme-color" content="#c8102e">
 <link rel="icon" href="/img/icon.png">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/sito.css?v=7">
-<script src="/js/sito.js?v=2" defer></script>
+<link rel="stylesheet" href="/css/sito.css?v=8">
+<script src="/js/sito.js?v=3" defer></script>
 {scripts}
 </head>
 <body>
@@ -897,7 +897,7 @@ def honeypot_page():
 <meta name="robots" content="noindex, nofollow">
 <title>Bravo, hai trovato l'honeypot – Celì</title>
 <link rel="icon" href="/img/icon.png">
-<link rel="stylesheet" href="/css/sito.css?v=7">
+<link rel="stylesheet" href="/css/sito.css?v=8">
 <style>
 .miele{{min-height:calc(100vh - 64px);display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#fff7df 0%,#fff 60%);padding:40px 20px}}
 .miele main{{max-width:620px;text-align:center}}
