@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<!-- celi:sicurezza -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://celiapp.it https://phwongvzznvsykgkfqym.supabase.co; font-src 'self'; connect-src 'self' https://phwongvzznvsykgkfqym.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- /celi:sicurezza -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API pubblica del Registro senza glutine – Celì</title>
+<meta name="description" content="Il Registro nazionale dei prodotti senza glutine erogabili in formato JSON, aggiornato ogni settimana, gratis e senza chiave.">
+<link rel="stylesheet" href="/css/sito.css?v=7">
+</head>
+<body>
+<section class="phero"><div class="wrap">
+  <p class="crumbs"><a href="/">Celì</a> › API</p>
+  <h1>API pubblica del Registro senza glutine</h1>
+  <p class="lead">Il Registro nazionale del Ministero della Salute in formato JSON, aggiornato ogni lunedì. Gratis, senza chiave e senza limiti di uso ragionevole.</p>
+</div></section>
+<div class="wrap art" style="display:block">
+  <section>
+    <h2>File disponibili</h2>
+    <table>
+      <tr><th>Indirizzo</th><th>Contenuto</th></tr>
+      <tr><td><a href="/api/registro.json">/api/registro.json</a></td><td>Tutti i prodotti erogabili: id, nome, impresa, codice, data dell'elenco</td></tr>
+      <tr><td><a href="/api/registro-variazioni.json">/api/registro-variazioni.json</a></td><td>Prodotti entrati e usciti dal Registro, dal più recente</td></tr>
+    </table>
+    <h2>Licenza e limiti</h2>
+    <p>I dati sono pubblicati dal Ministero della Salute; l'elaborazione è di Celì, con licenza CC BY 4.0: puoi riusarli anche per scopi commerciali citando "Celì – celiapp.it". Il Registro dice se un prodotto è erogabile con il buono, non sostituisce l'etichetta.</p>
+    <p>Per domande scrivi a <a href="mailto:supporto@celiapp.it">supporto@celiapp.it</a>.</p>
+  </section>
+</div>
+</body>
+</html>

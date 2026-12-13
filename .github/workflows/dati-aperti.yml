@@ -1,0 +1,53 @@
+# Dati aperti di Celì: API pubblica del Registro (ogni lunedì), restituzione a Open Food Facts (il 1° del mese)
+# e report annuale (a mano, da Actions → Dati aperti → Run workflow). Gratis su GitHub Actions.
+name: Dati aperti
+
+on:
+  schedule:
+    - cron: '30 6 * * 1'   # lunedì: API del Registro
+    - cron: '0 7 1 * *'    # 1° del mese: Open Food Facts
+  workflow_dispatch:
+    inputs:
+      cosa:
+        description: 'api, off oppure report'
+        default: 'report'
+      anno:
+        description: 'Anno del report'
+        default: '2026'
+
+permissions:
+  contents: write
+
+jobs:
+  dati:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: Esegui
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          OFF_USER: ${{ secrets.OFF_USER }}
+          OFF_PASSWORD: ${{ secrets.OFF_PASSWORD }}
+          EVENTO: ${{ github.event_name }}
+          PIANO: ${{ github.event.schedule }}
+          COSA: ${{ github.event.inputs.cosa }}
+          ANNO: ${{ github.event.inputs.anno }}
+        run: |
+          if [ "$EVENTO" = "schedule" ]; then
+            if [ "$PIANO" = "0 7 1 * *" ]; then COSA=off; else COSA=api; fi
+          fi
+          case "$COSA" in api|off|report) ;; *) echo "Scelta non valida"; exit 1;; esac
+          case "$ANNO" in ''|*[!0-9]*) ANNO=2026;; esac
+          if [ "$COSA" = "report" ]; then python scripts/dati_aperti.py report "$ANNO"; else python scripts/dati_aperti.py "$COSA"; fi
+      - name: Pubblica i file
+        run: |
+          git config user.name "celi-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/api docs/report 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nessun file cambiato"; else git commit -m "Dati aperti aggiornati" && git push; fi
