@@ -1,0 +1,43 @@
+# Ogni martedì alle 5 (ora italiana), dopo il catalogo del lunedì: cerca online gli ingredienti dei prodotti
+# che non li hanno (Open Food Facts in tempo reale, oppure la foto dell'etichetta letta con Tesseract).
+# Le proposte restano "da verificare" finché una persona con la confezione davanti non conferma.
+# Gratis: repository pubblico, minuti illimitati su GitHub Actions.
+name: Ingredienti mancanti
+
+on:
+  schedule:
+    - cron: '0 4 * * 2'
+  workflow_dispatch:
+    inputs:
+      max:
+        description: 'Quanti prodotti controllare'
+        default: '1500'
+
+permissions:
+  contents: read
+
+jobs:
+  ingredienti:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+
+      - name: Installa Tesseract (lettura delle foto) e le librerie
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ita tesseract-ocr-eng tesseract-ocr-fra tesseract-ocr-deu tesseract-ocr-spa
+          pip install requests
+
+      - name: Cerca gli ingredienti
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          MAX: ${{ github.event.inputs.max || '1500' }}
+        run: |
+          case "$MAX" in ''|*[!0-9]*) MAX=1500;; esac
+          python scripts/ingredienti_mancanti.py --max "$MAX"
