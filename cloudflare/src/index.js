@@ -48,9 +48,42 @@ export default {
   // ogni notte: pulizia degli eventi più vecchi di 30 giorni · ogni mattina: riepilogo su Telegram
   async scheduled(ev, env) {
     if (ev.cron === '30 6 * * *') return riepilogo(env);
+    if (ev.cron === '*/15 * * * *') return controllaOnline(env);
     await env.DB.prepare('delete from eventi where ts < ?').bind(Date.now() - CONSERVA_GIORNI * 864e5).run();
   },
 };
+
+// Controllo che sito e server siano raggiungibili, ogni 15 minuti. Avviso su Telegram dopo 2 controlli falliti di fila
+// (così un singolo intoppo di rete non ti sveglia) e di nuovo quando torna tutto a posto. Scrive su KV solo quando qualcosa va storto.
+const CONTROLLI = [
+  { nome: 'Sito celiapp.it', url: 'https://celiapp.it/', ok: (r, t) => r.ok && t.includes('Cel') },
+  { nome: 'Server dell\'app (Supabase)', url: SUPA + '/auth/v1/health', headers: { apikey: SUPA_KEY }, ok: (r) => r.ok },
+  { nome: 'Database dell\'app', url: SUPA + '/rest/v1/rpc/domande_lista', metodo: 'POST', headers: { apikey: SUPA_KEY, 'content-type': 'application/json' }, corpo: '{}', ok: (r) => r.ok },
+];
+async function controllaOnline(env) {
+  for (const c of CONTROLLI) {
+    const t0 = Date.now(); let esito = 'ok', dettaglio = '';
+    try {
+      const r = await fetch(c.url, { method: c.metodo || 'GET', headers: { 'user-agent': 'celi-guardiano-controllo', 'x-celi-scan': env.SCAN_KEY || '', ...(c.headers || {}) }, body: c.corpo, signal: AbortSignal.timeout(10000), redirect: 'follow' });
+      const testo = c.url.endsWith('/') ? await r.text() : '';
+      if (!c.ok(r, testo)) { esito = 'ko'; dettaglio = 'risposta ' + r.status; }
+    } catch (e) { esito = 'ko'; dettaglio = e?.name === 'TimeoutError' ? 'nessuna risposta in 10 secondi' : 'non raggiungibile'; }
+    const ms = Date.now() - t0, k = 'up:' + c.nome;
+    const prima = await env.BLOCCHI.get(k, 'json').catch(() => null);   // { falliti, avvisato, dal }
+    if (esito === 'ok') {
+      if (prima) {
+        await env.BLOCCHI.delete(k);
+        if (prima.avvisato) await invia(env, `✅ <b>${h(c.nome)} è tornato raggiungibile</b>\nEra giù da ${Math.max(1, Math.round((Date.now() - prima.dal) / 60000))} minuti · risposta in ${ms} ms`).catch(() => {});
+      }
+      continue;
+    }
+    const stato = { falliti: (prima?.falliti || 0) + 1, avvisato: prima?.avvisato || false, dal: prima?.dal || Date.now() };
+    if (stato.falliti >= 2 && !stato.avvisato) {
+      stato.avvisato = await invia(env, `🔴 <b>${h(c.nome)} non risponde</b>\nMotivo: ${h(dettaglio)}\nControllato 2 volte in 15 minuti. Ti scrivo quando torna raggiungibile.\n${h(c.url)}`).catch(() => false);
+    }
+    await env.BLOCCHI.put(k, JSON.stringify(stato), { expirationTtl: 7 * 86400 });
+  }
+}
 
 async function guardia(req, env, ctx) {
     const url = new URL(req.url);

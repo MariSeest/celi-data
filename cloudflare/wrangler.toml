@@ -20,7 +20,7 @@ database_id = "3dbfb74d-a907-4dc5-8240-e3f0716f609c"
 
 # Orari in UTC: pulizia notturna alle 3:17, riepilogo su Telegram alle 6:30 (7:30 in Italia, 8:30 con l'ora legale)
 [triggers]
-crons = ["17 3 * * *", "30 6 * * *"]
+crons = ["17 3 * * *", "30 6 * * *", "*/15 * * * *"]
 
 # Conteggio preciso delle raffiche: 40 richieste in 10 secondi dallo stesso IP
 [[ratelimits]]
