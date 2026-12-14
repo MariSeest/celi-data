@@ -11,7 +11,7 @@ on:
     inputs:
       max:
         description: 'Quanti prodotti controllare'
-        default: '1500'
+        default: '5000'
 
 permissions:
   contents: read
@@ -19,7 +19,7 @@ permissions:
 jobs:
   ingredienti:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
@@ -37,7 +37,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-          MAX: ${{ github.event.inputs.max || '1500' }}
+          MAX: ${{ github.event.inputs.max || '5000' }}
         run: |
-          case "$MAX" in ''|*[!0-9]*) MAX=1500;; esac
+          case "$MAX" in ''|*[!0-9]*) MAX=5000;; esac
           python scripts/ingredienti_mancanti.py --max "$MAX"

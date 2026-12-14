@@ -100,13 +100,22 @@ def da_cercare(n):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--max', type=int, default=1500)
+    ap.add_argument('--max', type=int, default=5000)
+    ap.add_argument('--minuti', type=int, default=270)
     a = ap.parse_args()
+    try:
+        n = supa('POST', 'rpc/proponi_stesso_prodotto', json={'p_max': 20000})
+        print(n, 'proposte prese da un altro formato dello stesso prodotto')
+    except Exception as e:
+        print('stesso prodotto: salto,', str(e)[:120])
     lista = da_cercare(a.max)
+    fine = time.time() + a.minuti * 60   # si ferma da solo prima del limite di GitHub: il resto la settimana dopo
     print(len(lista), 'prodotti senza ingredienti da cercare')
     limite = time.time() - MAX_ANNI * 365 * 86400
     trovati = foto = 0
     for i, row in enumerate(lista):
+        if time.time() > fine:
+            print('Tempo finito dopo', i, 'prodotti: gli altri alla prossima esecuzione'); break
         ean = row['ean']
         try:
             time.sleep(PAUSA)
