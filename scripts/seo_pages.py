@@ -145,7 +145,8 @@ def main():
     # ---- Categorie: "Pasta senza glutine", "Biscotti senza lattosio"… (solo dove ci sono almeno 6 prodotti) ----
     n_cat = categorie(urls)
     # ---- Locali per città ----
-    venues = get_all('venues', 'name,kind,address,gf,source,lat,lng', '&order=name')
+    # Solo locali da fonti pubbliche (OpenStreetMap, elenchi pubblici): quelli aggiunti dagli utenti e dalla titolare restano nell'app
+    venues = get_all('venues', 'name,kind,address,gf,source,lat,lng', '&source=neq.utente&order=name')
     by_city = {}
     for v in venues:
         city = (v.get('address') or '').split(',')[-1].strip()
