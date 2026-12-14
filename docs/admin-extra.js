@@ -45,10 +45,10 @@ window.celi.homeExtra = async () => {
 
 // Contatori aggiuntivi nel menu (ogni minuto)
 async function moreCounts() {
-  const [pq, bugs, todos] = await Promise.all([quiet('admin_products_queue', undefined, null), quiet('admin_bugs', { p_status: 'aperte' }, []),
-    sb.from('admin_todos').select('due').eq('done', false).lte('due', romeToday()).then((r) => r.data || [])]);
+  const [pq, bugs, todos, corr] = await Promise.all([quiet('admin_products_queue', undefined, null), quiet('admin_bugs', { p_status: 'aperte' }, []),
+    sb.from('admin_todos').select('due').eq('done', false).lte('due', romeToday()).then((r) => r.data || []), quiet('admin_correzioni', { p_stato: 'in_attesa' }, [])]);
   const set = (k, n) => { const b = $('b-' + k); if (b) b.textContent = n || ''; };
-  set('prod', (pq?.prodotti?.length || 0) + (pq?.punteggi?.length || 0));
+  set('prod', (pq?.prodotti?.length || 0) + (pq?.punteggi?.length || 0) + (corr?.length || 0));
   set('bug', bugs.filter((b) => b.status === 'Ricevuta, in verifica').length);
   set('todo', todos.length);
 }
@@ -123,17 +123,46 @@ function bindEditor(el, after) {
     const p = await edValues();
     if (!/^\d{8,14}$/.test(p.ean) || !p.name) return toast('Servono EAN e nome');
     if (!p.ingredients.length && !confirm('Nessun ingrediente: il punteggio sarà "?". Salvare comunque?')) return;
-    await rpc('admin_product_save', { p }); toast('Prodotto pubblicato'); after();
+    await rpc('admin_product_save', { p });
+    // la scheda salvata qui diventa quella valida: tolgo le vecchie correzioni su nome, ingredienti ed etichetta
+    await quiet('admin_azzera_correzioni', { p_ean: p.ean }, null);
+    toast('Prodotto pubblicato'); after();
   };
   const rej = el.querySelector('#ed-rej');
   if (rej) rej.onclick = async () => { if (!confirm('Rifiutare e togliere questo prodotto?')) return; await rpc('admin_product_reject', { p_ean: $('ed-ean').value.trim() }); toast('Prodotto rifiutato'); after(); };
 }
+// Correzioni dei dati proposte dagli utenti: si possono modificare prima di approvarle
+const CAMPI_CORR = { name: 'Nome', brand: 'Marca', ingredients: 'Ingredienti', traces: 'Tracce', claim_sg: 'Scritta "senza glutine"', spiga: 'Spiga barrata',
+  claim_lf: 'Scritta "senza lattosio"', claim_mf: 'Scritta "senza latte"', claim_vegan: 'Scritta "vegano"', energy_kcal: 'Energia (kcal/100 g)', fat: 'Grassi (g/100 g)',
+  saturated_fat: 'di cui saturi', carbs: 'Carboidrati', sugars: 'di cui zuccheri', fiber: 'Fibre', proteins: 'Proteine', salt: 'Sale' };
+const SINO_CORR = ['claim_sg', 'spiga', 'claim_lf', 'claim_mf', 'claim_vegan'];
+function campoCorr(id, k, val) {
+  const name = `c-${id}-${k}`;
+  if (SINO_CORR.includes(k)) return `<select data-k="${k}" id="${name}"><option value="si" ${val === 'si' ? 'selected' : ''}>Sì</option><option value="no" ${val === 'no' ? 'selected' : ''}>No</option></select>`;
+  if (k === 'ingredients') return `<textarea data-k="${k}" id="${name}" rows="4">${esc(val || '')}</textarea>`;
+  return `<input data-k="${k}" id="${name}" value="${esc(val || '')}">`;
+}
+function bloccoCorrezioni(list) {
+  const sino = (x) => (x === 'si' ? 'Sì' : x === 'no' ? 'No' : x);
+  return `<div class="card"><h2>Correzioni dei dati proposte dagli utenti (${list.length})</h2>
+    <p class="mut">Nella colonna di destra puoi modificare i valori prima di approvare: viene pubblicato quello che c'è scritto lì. I dati approvati prevalgono su catalogo e Open Food Facts.</p>
+    ${list.map((r) => `<div class="corr" data-id="${r.id}" style="border-top:1px solid var(--line);padding:10px 0">
+      <div class="row" style="justify-content:space-between"><div><b>${esc(r.name || 'Prodotto')}</b> ${r.brand ? '· ' + esc(r.brand) : ''} <span class="mut">EAN ${esc(r.ean)}</span></div><span class="mut">${dt(r.created_at)}</span></div>
+      <div class="mut">Da ${esc(r.nick || 'utente senza nickname')} · correzioni approvate prima: ${r.approvate_prima} · rifiutate: ${r.rifiutate_prima}</div>
+      ${r.nota ? `<blockquote>${esc(r.nota)}</blockquote>` : ''}
+      <table style="width:100%;border-collapse:collapse;margin:6px 0"><tr><th style="text-align:left">Campo</th><th style="text-align:left">Ora nell'app</th><th style="text-align:left">Da pubblicare (modificabile)</th></tr>
+      ${Object.entries(r.proposto || {}).map(([k, v]) => `<tr style="vertical-align:top"><td><b>${esc(CAMPI_CORR[k] || k)}</b></td><td class="mut" style="max-width:280px">${esc(sino(r.attuale?.[k] ?? '—') || '—')}</td><td>${campoCorr(r.id, k, v)}</td></tr>`).join('')}
+      </table>
+      <div class="row"><button class="green" data-ok="${r.id}">Approva e pubblica</button><button class="red" data-no="${r.id}">Rifiuta</button><button class="grey" data-open="${esc(r.ean)}">Apri la scheda completa</button></div>
+    </div>`).join('') || '<p class="mut">Nessuna correzione in attesa 🎉</p>'}</div>`;
+}
 T.prod = async (el) => {
   loading(el);
-  const q = await rpc('admin_products_queue');
+  const [q, corr] = await Promise.all([rpc('admin_products_queue'), quiet('admin_correzioni', { p_stato: 'in_attesa' }, [])]);
   const pre = window.celi.prodEan; window.celi.prodEan = null;
   el.innerHTML = `<div class="card"><h2>Cerca o aggiungi un prodotto</h2><div class="row"><input id="pq" placeholder="Codice EAN" inputmode="numeric" style="flex:1" value="${esc(pre || '')}"><button id="pq-go">Apri scheda</button></div></div>
     <div id="pq-ed"></div>
+    ${bloccoCorrezioni(corr || [])}
     <div class="card"><h2>Punteggi segnalati (${q.punteggi.length})</h2>${q.punteggi.map((r) => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0">
       <div><b>${esc(r.name || r.ean)}</b> ${r.brand ? '· ' + esc(r.brand) : ''} <span class="pill">${esc(r.level || '?')} ${r.score ?? ''}</span><div class="mut">${REASON[r.reason] || r.reason}${r.mode ? ' · profilo ' + esc(r.mode) : ''} · ${dt(r.created_at)}</div>${r.note ? `<blockquote>${esc(r.note)}</blockquote>` : ''}</div>
       <div class="row"><button data-open="${esc(r.ean)}">Correggi</button><button class="grey" data-ign="${r.id}">Ignora</button></div></div>`).join('') || '<p class="mut">Nessuna segnalazione 🎉</p>'}</div>
@@ -153,6 +182,19 @@ T.prod = async (el) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.open) open(b.dataset.open);
     if (b.dataset.ign) { await rpc('admin_score_report', { p_id: Number(b.dataset.ign), p_status: 'ignorata' }); T.prod(el); }
+    if (b.dataset.ok) {
+      const box = el.querySelector(`.corr[data-id="${b.dataset.ok}"]`);
+      const finale = Object.fromEntries([...box.querySelectorAll('[data-k]')].map((x) => [x.dataset.k, x.value.trim()]).filter(([, v]) => v));
+      if (!Object.keys(finale).length) return toast('Nessun valore da pubblicare');
+      const r = await rpc('admin_decidi_correzione', { p_id: Number(b.dataset.ok), p_ok: true, p_finale: finale, p_motivo: null });
+      toast(r?.ok ? 'Correzione pubblicata ✓' : 'Non riuscito: ' + (r?.err || '')); T.prod(el);
+    }
+    if (b.dataset.no) {
+      const motivo = prompt('Motivo del rifiuto (facoltativo, resta nel registro):', '');
+      if (motivo === null) return;
+      const r = await rpc('admin_decidi_correzione', { p_id: Number(b.dataset.no), p_ok: false, p_finale: null, p_motivo: motivo || null });
+      toast(r?.ok ? 'Correzione rifiutata' : 'Non riuscito: ' + (r?.err || '')); T.prod(el);
+    }
   };
 };
 
