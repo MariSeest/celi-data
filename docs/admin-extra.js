@@ -45,12 +45,13 @@ window.celi.homeExtra = async () => {
 
 // Contatori aggiuntivi nel menu (ogni minuto)
 async function moreCounts() {
-  const [pq, bugs, todos, corr] = await Promise.all([quiet('admin_products_queue', undefined, null), quiet('admin_bugs', { p_status: 'aperte' }, []),
-    sb.from('admin_todos').select('due').eq('done', false).lte('due', romeToday()).then((r) => r.data || []), quiet('admin_correzioni', { p_stato: 'in_attesa' }, [])]);
+  const [pq, bugs, todos, corr, off] = await Promise.all([quiet('admin_products_queue', undefined, null), quiet('admin_bugs', { p_status: 'aperte' }, []),
+    sb.from('admin_todos').select('due').eq('done', false).lte('due', romeToday()).then((r) => r.data || []), quiet('admin_correzioni', { p_stato: 'in_attesa' }, []), quiet('admin_offensivi', { p_tutti: false }, [])]);
   const set = (k, n) => { const b = $('b-' + k); if (b) b.textContent = n || ''; };
   set('prod', (pq?.prodotti?.length || 0) + (pq?.punteggi?.length || 0) + (corr?.length || 0));
   set('bug', bugs.filter((b) => b.status === 'Ricevuta, in verifica').length);
   set('todo', todos.length);
+  set('offesi', off?.length || 0);
 }
 setTimeout(moreCounts, 2500); setInterval(moreCounts, 60000);
 
@@ -1114,5 +1115,63 @@ T.lam = async (el) => {
     if (c) { const [n, t, i] = DA_AGGIUNGERE[Number(c.dataset.comp)]; $('la-n').value = n; $('la-t').value = t; $('la-i').value = i; $('la-afc').checked = true; $('la-f').value = FONTE_AIC_MARCHE; window.scrollTo({ top: 0, behavior: 'smooth' }); return cerca(); }
     const d = e.target.closest('button[data-togli]');
     if (d && confirm('Togliere questo locale dalla mappa?')) { await quiet('admin_togli_locale', { p_id: Number(d.dataset.togli) }, null); toast('Tolto'); T.lam(el); }
+  };
+};
+
+// ---------------------------------------------------------------------------------------------
+// Linguaggio offensivo: chi ha provato a scrivere parole vietate in qualunque campo dell'app.
+// Stesse regole dei commenti: ogni "violazione" conta come un commento rimosso; la scala suggerisce la sospensione.
+// ---------------------------------------------------------------------------------------------
+const SCALA_TXT = '3 violazioni → 1 giorno, 4 → 10 giorni, 5 → 1 mese, 6 → 3 mesi, 7 o più → 1 anno';
+const evidenzia = (testo, parola) => {
+  const s = esc(testo || '');
+  const w = String(parola || '').replace(/[*~]/g, '').trim();
+  if (w.length < 2) return s;
+  const i = s.toLowerCase().indexOf(w.toLowerCase());
+  return i < 0 ? s : `${s.slice(0, i)}<mark>${s.slice(i, i + w.length)}</mark>${s.slice(i + w.length)}`;
+};
+T.offesi = async (el, tutti = false) => {
+  loading(el);
+  const list = await rpc('admin_offensivi', { p_tutti: tutti });
+  el.innerHTML = `<div class="card"><h2>Linguaggio offensivo</h2>
+      <p class="mut">Persone che hanno provato a scrivere parole o frasi vietate in un qualunque campo dell'app (anche in altre lingue). Il testo non è mai stato pubblicato: l'app l'ha bloccato. Stesse regole dei commenti: ${SCALA_TXT}. Per i casi gravi (minacce, odio) puoi sospendere subito.</p>
+      <label class="row" style="gap:6px"><input type="checkbox" id="off-tutti" style="width:auto" ${tutti ? 'checked' : ''}> Mostra anche quelli già valutati</label></div>
+    ${list.map((u) => `<div class="card" data-u="${u.user_id}">
+      <div class="row" style="justify-content:space-between"><div><b>${esc(u.nick || 'senza nickname')}</b> <span class="mut">${esc(u.email || '')}</span></div><span class="mut">ultimo ${dt(u.ultimo)}</span></div>
+      <p class="mut">${u.tentativi} ${u.tentativi === 1 ? 'tentativo' : 'tentativi'} · violazioni già registrate: <b>${u.violazioni}</b>${u.sospeso_fino ? ` · <span class="pill warn">sospeso fino al ${dt(u.sospeso_fino)}</span>` : ''}</p>
+      <table style="width:100%"><tr><th style="text-align:left">Quando</th><th style="text-align:left">Dove</th><th style="text-align:left">Testo</th></tr>
+      ${(u.elenco || []).map((a) => `<tr style="vertical-align:top"><td class="mut">${dt(a.quando)}</td><td class="mut">${esc(a.dove)}</td><td>${evidenzia(a.testo, a.parola)}${a.esito ? ` <span class="pill">${a.esito}</span>` : ''}</td></tr>`).join('')}</table>
+      <div class="row" style="margin-top:8px">
+        <button class="red" data-viol="${u.user_id}">Conta come violazione</button>
+        <button class="red" data-sosp="${u.user_id}">Sospendi subito…</button>
+        <button class="grey" data-ign="${u.user_id}">Ignora</button>
+        <button class="grey" data-scheda="${u.user_id}">Scheda utente</button>
+      </div></div>`).join('') || '<div class="card">Nessun tentativo da valutare 🎉</div>'}`;
+  $('off-tutti').onchange = (e) => T.offesi(el, e.target.checked);
+  el.onclick = async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.scheda) { window.celi.userId = b.dataset.scheda; return go('users'); }
+    if (b.dataset.ign) {
+      const r = await rpc('admin_offensivi_decidi', { p_user: b.dataset.ign, p_violazione: false });
+      toast(r?.ok ? 'Ignorato' : 'Niente da valutare'); return T.offesi(el, tutti);
+    }
+    if (b.dataset.viol) {
+      b.disabled = true;
+      const r = await rpc('admin_offensivi_decidi', { p_user: b.dataset.viol, p_violazione: true });
+      if (!r?.ok) { toast('Niente da valutare'); return T.offesi(el, tutti); }
+      const g = r.suggested_days;
+      if (g > 0 && confirm(`Violazione registrata. Ora le violazioni sono ${r.strikes}.\nSecondo la scala la sospensione è di ${g === 1 ? '1 giorno' : g + ' giorni'}.\n\nVuoi sospendere adesso? (Blocca tutta l'app, anche con Premium.)`)) {
+        await rpc('admin_suspend', { p_user: r.author, p_days: g, p_reason: 'Linguaggio offensivo, contrario alle regole della community' });
+        toast('Utente sospeso');
+      } else toast(g > 0 ? 'Violazione registrata, nessuna sospensione' : `Violazione registrata (${r.strikes}/3: alla terza scatta la sospensione)`);
+      return T.offesi(el, tutti);
+    }
+    if (b.dataset.sosp) {
+      const d = Number(prompt('Per quanti giorni sospendere? Valori ammessi: 1, 10, 30, 90, 365', '10'));
+      if (![1, 10, 30, 90, 365].includes(d)) return toast('Durata non valida');
+      await quiet('admin_offensivi_decidi', { p_user: b.dataset.sosp, p_violazione: true }, null);
+      await rpc('admin_suspend', { p_user: b.dataset.sosp, p_days: d, p_reason: prompt('Motivo (lo vede l\'utente)', 'Linguaggio offensivo, contrario alle regole della community') || 'Linguaggio offensivo' });
+      toast('Utente sospeso'); return T.offesi(el, tutti);
+    }
   };
 };
