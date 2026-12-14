@@ -26,6 +26,10 @@ def main(path, aggiornato):
         old.update({x['id']: x for x in page})
         if len(page) < 1000: break
         start += 1000
+    # Il Registro non perde un quinto dei prodotti in una settimana: se succede, il PDF è stato letto male.
+    # Meglio fermarsi che togliere il badge "erogabile" a migliaia di prodotti e avvisare tutti che sono usciti.
+    if old and len(rows) < len(old) * 0.8:
+        sys.exit(f'Registro letto: {len(rows)} prodotti contro {len(old)} della volta scorsa. Probabile errore di lettura, non tocco niente.')
     if old:   # al primo caricamento non c'è niente da confrontare
         var = [{'nome': x['nome'], 'impresa': x['impresa'], 'codice': x['codice'], 'tipo': 'aggiunto', 'aggiornato': aggiornato}
                for k, x in rows.items() if k not in old]
@@ -146,6 +150,11 @@ def upload_links(path):
     url = os.environ['SUPABASE_URL'].rstrip('/') + '/rest/v1/registro_ean'
     with open(path, newline='', encoding='utf-8') as f:
         links = {(r['registro_id'], r['ean']) for r in csv.DictReader(f)}
+    # Se l'abbinamento è venuto male (file vuoto o quasi, per esempio un download fallito) non si tocca niente:
+    # prima si cancellavano comunque tutti i codici e i prodotti non risultavano più erogabili per una settimana.
+    if len(links) < 100:
+        print(f'Solo {len(links)} codici a barre abbinati: probabile errore a monte, tengo quelli della settimana scorsa')
+        return
     requests.delete(url + '?fonte=eq.nome', headers=HEAD, timeout=120).raise_for_status()
     items = [{'registro_id': r, 'ean': e, 'fonte': 'nome'} for r, e in links]
     h = {**HEAD, 'Prefer': 'resolution=ignore-duplicates,return=minimal'}

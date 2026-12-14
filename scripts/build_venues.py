@@ -3,7 +3,7 @@ Locali con opzioni senza glutine in Italia, da OpenStreetMap (licenza ODbL, grat
 Prende i locali con il tag diet:gluten_free = yes (hanno piatti senza glutine) o only (100% senza glutine)
 e li carica nella tabella `venues` di Supabase, sostituendo quelli presi da OSM la settimana prima.
 """
-import os, sys, time
+import datetime, os, sys, time
 import requests
 
 QUERY = """
@@ -68,12 +68,21 @@ def main():
     key = os.environ['SUPABASE_SECRET_KEY']
     head = {'apikey': key, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'}
     if key.startswith('eyJ'): head['Authorization'] = f'Bearer {key}'
-    requests.delete(base + '?source=eq.OSM', headers=head, timeout=120).raise_for_status()
+    # Prima si aggiornano o aggiungono i locali (stesso codice OpenStreetMap = stesso locale), poi si tolgono
+    # solo quelli spariti da OpenStreetMap. Se un blocco fallisce, la mappa resta quella della settimana prima:
+    # prima si cancellava tutto e poi si ricaricava, e un errore a metà lasciava la mappa vuota.
+    # Serve supabase/correzioni_audit.sql (codice unico per locale e colonna aggiornato_il).
+    inizio = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    for r in rows: r['aggiornato_il'] = inizio
+    up = {**head, 'Prefer': 'resolution=merge-duplicates,return=minimal'}
     for i in range(0, len(rows), 1000):
-        r = requests.post(base, headers=head, json=rows[i:i + 1000], timeout=120)
+        r = requests.post(base + '?on_conflict=osm_id', headers=up, json=rows[i:i + 1000], timeout=120)
         if r.status_code >= 300:
-            sys.exit(f'Errore {r.status_code}: {r.text[:300]}')
-    print('Locali caricati')
+            sys.exit(f'Errore {r.status_code}: {r.text[:300]} (la mappa resta quella di prima)')
+    tolti = requests.delete(base + '?source=eq.OSM&or=(aggiornato_il.is.null,aggiornato_il.lt.' + inizio.replace('+', '%2B') + ')',
+                            headers={**head, 'Prefer': 'return=representation'}, timeout=120)
+    tolti.raise_for_status()
+    print('Locali caricati;', len(tolti.json()), 'non più presenti su OpenStreetMap tolti')
 
 if __name__ == '__main__':
     main()
