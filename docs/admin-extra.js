@@ -908,3 +908,58 @@ T.p2 = async (el) => {
   };
   const b = $('b-p2'); if (b) b.textContent = piatti?.length || '';
 };
+
+// ---------------------------------------------------------------------------------------------
+// Richiami inseriti a mano: per quelli pubblicati prima da catene, AIC o giornali che il Ministero non ha ancora messo sul portale.
+// Si salvano come gli altri richiami: chi ha quel prodotto tra i salvati riceve subito la notifica,
+// e l'app controlla la dispensa sul telefono. Quando il Ministero lo pubblica arriva anche quello ufficiale.
+// ---------------------------------------------------------------------------------------------
+T.ric = async (el) => {
+  loading(el);
+  const { data: lista } = await sb.from('recalls').select('id,brand,product,reason,lotti,scadenza,published_at,url,ean').eq('fonte', 'manuale').order('published_at', { ascending: false }).limit(50);
+  const campo = (id, label, ph, extra = '') => `<label style="display:block;margin:10px 0 4px;font-weight:600">${label}</label><input id="${id}" placeholder="${ph}" ${extra}>`;
+  el.innerHTML = `<div class="card"><h2>Aggiungi un richiamo a mano</h2>
+      <p class="muted">Per i richiami annunciati da catene, AIC o giornali prima che compaiano sul portale del Ministero della Salute. Chi ha il prodotto tra i salvati riceve subito una notifica; la dispensa viene controllata sul telefono. Inserisci solo richiami ufficiali, con il link alla fonte.</p>
+      ${campo('rc-b', 'Marchio', "Vita Good, IN's Mercato", 'maxlength="160"')}<p class="muted" style="margin:4px 0 0">Più marchi separati da virgola: il marchio sulla confezione e la catena che lo vende.</p>
+      ${campo('rc-p', 'Prodotto', 'Gluten Free Protein Bar gusto Cioccolato 23% 55 g', 'maxlength="200"')}
+      <div class="row" style="gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:180px">${campo('rc-l', 'Lotto o lotti', '034386', 'maxlength="300"')}</div>
+        <div style="flex:1;min-width:180px">${campo('rc-s', 'Scadenza o TMC', '21/08/2027', 'maxlength="120"')}</div>
+        <div style="flex:1;min-width:140px">${campo('rc-f', 'Formato', '55 g', 'maxlength="80"')}</div></div>
+      ${campo('rc-m', 'Motivo', 'Glutine oltre 20 mg/kg in prodotto etichettato senza glutine', 'maxlength="200"')}
+      <div class="row" style="gap:12px;flex-wrap:wrap"><div style="flex:2;min-width:240px">${campo('rc-u', 'Link alla fonte', 'https://…', 'maxlength="500" inputmode="url"')}</div>
+        <div style="flex:1;min-width:180px">${campo('rc-e', 'Codice EAN (se lo conosci)', '8001234567890', 'inputmode="numeric" maxlength="14"')}</div></div>
+      <div class="row" style="gap:10px;margin-top:16px"><button id="rc-prova">Vedi a chi arriva</button><button class="red" id="rc-invia">Pubblica il richiamo e avvisa</button></div>
+      <div id="rc-esito" style="margin-top:12px"></div></div>
+    <div class="card"><h2>Richiami inseriti a mano</h2>
+      ${lista?.length ? `<table><tr><th>Data</th><th>Prodotto</th><th>Lotti</th><th>Motivo</th><th></th></tr>${lista.map((r) => `<tr><td style="white-space:nowrap">${dt(r.published_at)}</td>
+        <td><b>${esc(r.brand)}</b><div>${esc(r.product)}</div>${r.url.startsWith('https://') ? `<a href="${esc(r.url.replace(/#manuale$/, ''))}" target="_blank" rel="noopener">fonte</a>` : ''}</td>
+        <td>${esc(r.lotti || '—')}${r.scadenza ? `<div class="muted">${esc(r.scadenza)}</div>` : ''}</td><td>${esc(r.reason)}</td>
+        <td><button class="grey" data-rdel="${r.id}">Elimina</button></td></tr>`).join('')}</table>` : '<p class="muted">Nessuno per ora.</p>'}</div>`;
+  const dati = () => ({ brand: $('rc-b').value, product: $('rc-p').value, lotti: $('rc-l').value, scadenza: $('rc-s').value, formato: $('rc-f').value, reason: $('rc-m').value, url: $('rc-u').value.trim(), ean: $('rc-e').value });
+  const esito = (html) => { $('rc-esito').innerHTML = html; };
+  $('rc-prova').onclick = async () => {
+    const d = dati(); if (!d.brand.trim() || !d.product.trim()) return toast('Scrivi almeno marchio e prodotto');
+    esito('<p class="muted">Cerco tra i prodotti salvati…</p>');
+    const r = await fnCall('recall-manual', { action: 'anteprima', ...d }).catch(() => ({ error: 'rete' }));
+    if (r.error) return esito(`<p style="color:var(--red)">${esc(r.error)}</p>`);
+    esito(`<p><b>${num(r.persone)}</b> ${r.persone === 1 ? 'persona ha' : 'persone hanno'} un prodotto corrispondente tra i salvati.</p>
+      ${r.prodotti.length ? `<ul>${r.prodotti.map((p) => `<li>${esc(p.brand || '')} · ${esc(p.name)} <span class="muted">${esc(p.ean)} · ${p.match}</span></li>`).join('')}</ul>` : ''}
+      <p class="muted">Controlla che siano davvero lo stesso prodotto: se ce ne sono di diversi, rendi più preciso il nome o aggiungi l'EAN.</p>`);
+  };
+  $('rc-invia').onclick = async () => {
+    const d = dati(); if (!d.brand.trim() || !d.product.trim() || !d.reason.trim()) return toast('Servono marchio, prodotto e motivo');
+    if (!d.url) return toast('Aggiungi il link alla fonte ufficiale');
+    if (!confirm(`Pubblicare il richiamo "${d.brand} · ${d.product}" e mandare la notifica a chi ha il prodotto?`)) return;
+    $('rc-invia').disabled = true;
+    const r = await fnCall('recall-manual', { action: 'crea', ...d }).catch(() => ({ error: 'rete' }));
+    $('rc-invia').disabled = false;
+    if (r.error) return esito(`<p style="color:var(--red)">${esc(r.error)}</p>`);
+    toast(`Richiamo pubblicato: ${r.persone} persone avvisate, ${r.notifiche} notifiche inviate`); T.ric(el);
+  };
+  el.onclick = async (e) => {
+    const b = e.target.closest('button[data-rdel]'); if (!b) return;
+    if (!confirm('Eliminare questo richiamo? Sparisce anche dall\'app di chi era stato avvisato.')) return;
+    const r = await fnCall('recall-manual', { action: 'elimina', id: Number(b.dataset.rdel) }).catch(() => ({ error: 'rete' }));
+    toast(r.ok ? 'Eliminato' : 'Errore: ' + (r.error || '')); if (r.ok) T.ric(el);
+  };
+};
