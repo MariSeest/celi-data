@@ -10,6 +10,7 @@ import json, os, re, sys, html, datetime
 SITE = 'https://celiapp.it'
 OUT = 'docs'
 OGGI = datetime.date.today().isoformat()
+ld_json = lambda x: json.dumps(x, ensure_ascii=False).replace('<', '\\u003c')   # nessun '</script>' dentro i dati
 E = html.escape
 LINKEDIN = 'https://www.linkedin.com/company/cel%C3%ACapp-it'          # es. 'https://www.linkedin.com/company/celiapp-it/' : compare nel menu e nel piè di pagina quando è compilato
 LINKEDIN_PERSONALE = 'https://www.linkedin.com/in/luisa-mele-852062195/'
@@ -156,7 +157,7 @@ def page(slug, title, desc, h1, lead, body, img='celi-scanner-alimentare', alt='
         'inLanguage': 'it-IT', 'dateModified': OGGI, 'isPartOf': {'@id': f'{SITE}/#website'},
         'author': {'@id': f'{SITE}/chi-sono/#persona'}
     }] + (ld_extra or [])
-    scripts = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+    scripts = ''.join(f'<script type="application/ld+json">{ld_json(x)}</script>' for x in ld)
     return f'''<!DOCTYPE html>
 <html lang="it">
 <head>

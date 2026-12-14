@@ -23,10 +23,16 @@ def impronta(s):
     return "'sha256-" + base64.b64encode(hashlib.sha256(s.encode('utf-8')).digest()).decode() + "'"
 
 
-def policy(nome, html):
+# Pagine generate dai dati (prodotti, categorie, città): non hanno script scritti da noi, quindi nessuno script in linea
+# viene autorizzato. Se un nome preso da Open Food Facts o OpenStreetMap contenesse codice, il browser non lo esegue.
+GENERATE = re.compile(r'^(prodotti|categorie)/|^locali/(?!index\.html$)')
+
+def policy(nome, html, rel=''):
     script = ["'self'"]
     for attr, corpo in re.findall(r'<script(\s[^>]*)?>(.*?)</script>', html, re.S):
         attr = attr or ''
+        if GENERATE.search(rel.replace(os.sep, '/')):
+            break
         if 'src=' in attr or 'application/ld+json' in attr or not corpo.strip():
             continue
         script.append(impronta(corpo))
@@ -69,7 +75,7 @@ def proteggi_file(path):
     html = re.sub(r'<a\s[^>]*target="_blank"[^>]*>', rel, html)
     referrer = 'no-referrer' if nome in RISERVATE else 'strict-origin-when-cross-origin'
     blocco = [INIZIO,
-              f'<meta http-equiv="Content-Security-Policy" content="{policy(nome, html)}">',
+              f'<meta http-equiv="Content-Security-Policy" content="{policy(nome, html, os.path.relpath(path, DOCS))}">',
               f'<meta name="referrer" content="{referrer}">']
     if nome in RISERVATE:
         blocco.append('<script src="/js/no-frame.js"></script>')

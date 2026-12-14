@@ -33,6 +33,8 @@ def slug(s):
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')[:60] or 'altro'
 
 E = html.escape
+# JSON dentro <script>: '<' diventa \u003c, così un nome con "</script>" (dati di Open Food Facts) non chiude il blocco
+ld_json = lambda x: json.dumps(x, ensure_ascii=False).replace('<', '\\u003c')
 CSS = """:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#f2f2f2);--mut:light-dark(#5f5f5f,#a8a8a8);--card:light-dark(#f5f5f5,#1e1e1e);--red:#c8102e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 header{background:var(--red);color:#fff;padding:14px max(5vw,16px);font-weight:700;font-size:20px}header a{color:#fff;text-decoration:none}
@@ -47,7 +49,7 @@ def page(title, desc, body, path, jsonld=None):
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{SITE}/{path}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{SITE}/{path}">
-{f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ''}
+{f'<script type="application/ld+json">{ld_json(jsonld)}</script>' if jsonld else ''}
 <style>{CSS}</style></head><body><header><a href="{SITE}/">Celì</a></header><main>{body}</main>
 <footer>Informazioni indicative basate sulle etichette e sui dati pubblici (Open Food Facts, Registro nazionale del Ministero della Salute, OpenStreetMap): leggi sempre la confezione e chiedi al personale del locale. Celì non è affiliata né certificata da AIC.</footer></body></html>"""
 
