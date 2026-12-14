@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- celi:sicurezza -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FESjb5UHmUd3QOuB7J6dJWg8K70MR9j+TShVsUeYFzs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://celiapp.it https://phwongvzznvsykgkfqym.supabase.co; font-src 'self'; connect-src 'self' https://phwongvzznvsykgkfqym.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Y8GEUiK/y0NpA7rmGwHHlwphZwlfx0KG0KxUHNBOqfw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://celiapp.it https://phwongvzznvsykgkfqym.supabase.co; font-src 'self'; connect-src 'self' https://phwongvzznvsykgkfqym.supabase.co; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- /celi:sicurezza -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -58,7 +58,7 @@ const G={
 const A={latte:'latte (anche in tracce)',uova:'uova',guscio:'frutta a guscio (mandorle, nocciole, noci, pistacchi…)',arachidi:'arachidi',soia:'soia',sesamo:'sesamo',pesce:'pesce',crostacei:'crostacei',molluschi:'molluschi',sedano:'sedano',senape:'senape',lupini:'lupini',solfiti:'solfiti (vino, frutta secca trattata)'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const q=new URLSearchParams(location.search);
-const modes=(q.get('m')||'glutine').split(',').filter(m=>G[m]||A[m]);
+const modes=[...new Set((q.get('m')||'glutine').split(/[\s,.+\-_|]+/).filter(m=>G[m]||A[m]))];
 const name=(q.get('n')||'').slice(0,40);
 if(name)document.getElementById('title').textContent='Grazie per l’invito! Da '+name;
 let html='',kit=[];
