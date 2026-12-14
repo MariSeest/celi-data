@@ -77,6 +77,7 @@ html{scroll-padding-top:16px}
     <thead><tr><th>Dati</th><th>Perché</th><th>Base giuridica (GDPR)</th></tr></thead>
     <tbody>
       <tr><td>Identificativo anonimo dell'account, generato dall'app</td><td>Far funzionare l'app e collegare a te liste, prodotti salvati e acquisti</td><td>Esecuzione del contratto, art. 6.1.b</td></tr>
+      <tr><td>Impronta del dispositivo: un codice cifrato (hash) calcolato dall'identificativo del telefono per questa app. L'identificativo vero non viene salvato</td><td>Sicurezza e prevenzione degli abusi: limitare il numero di account creati sullo stesso telefono e le letture automatiche dei dati dell'app</td><td>Legittimo interesse, art. 6.1.f (proteggere il servizio e i dati della community)</td></tr>
       <tr><td>Codici a barre (EAN) dei prodotti che cerchi</td><td>Mostrarti la scheda del prodotto. Il codice viene inviato al nostro database e a Open Food Facts, senza dati che ti identifichino</td><td>Esecuzione del contratto, art. 6.1.b</td></tr>
       <tr><td>Prodotti salvati</td><td>Avvisarti se un prodotto salvato viene richiamato dal Ministero della Salute</td><td>Esecuzione del contratto, art. 6.1.b</td></tr>
       <tr><td>Token per le notifiche push</td><td>Inviarti gli avvisi di richiamo</td><td>Consenso, art. 6.1.a (lo dai attivando le notifiche; puoi revocarlo dalle impostazioni del telefono)</td></tr>
@@ -145,6 +146,7 @@ html{scroll-padding-top:16px}
   <ul>
     <li>Dati dell'account, prodotti salvati, liste: finché usi l'app. Gli account senza accessi per 24 mesi vengono cancellati.</li>
     <li>Segnalazioni di bug: 24 mesi dalla chiusura.</li>
+    <li>Impronta del dispositivo: 12 mesi dall'ultima registrazione; conteggio delle letture: 2 giorni.</li>
     <li>Statistiche d'uso e conteggio delle scansioni: 400 giorni, poi cancellati in automatico.</li>
     <li>Eventi sospetti sul sito (IP e richiesta): 30 giorni, poi cancellati in automatico. Gli IP bloccati per sempre restano nell'elenco dei blocchi finché la titolare non li sblocca.</li>
     <li>Segnalazioni di contenuti, tentativi di scrivere parole non consentite e conteggio dei contenuti rimossi: 24 mesi. Sospensioni e impronta dell'email: fino alla fine della sospensione, poi 12 mesi per gestire eventuali riesami.</li>
