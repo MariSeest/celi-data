@@ -33,7 +33,7 @@ def policy(nome, html):
     connect = ["'self'", SUPA]
     img = ["'self'", 'data:', 'blob:', 'https://celiapp.it', SUPA]
     if nome == 'admin.html':
-        connect += ['wss://phwongvzznvsykgkfqym.supabase.co', 'https://world.openfoodfacts.org']
+        connect += ['wss://phwongvzznvsykgkfqym.supabase.co', 'https://world.openfoodfacts.org', 'https://nominatim.openstreetmap.org']   # Nominatim: trova le coordinate di un indirizzo (locali aggiunti a mano)
     turnstile = 'challenges.cloudflare.com' in html
     if turnstile:   # antibot Cloudflare Turnstile nel modulo tester
         script.append('https://challenges.cloudflare.com'); connect.append('https://challenges.cloudflare.com')

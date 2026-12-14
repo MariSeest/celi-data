@@ -985,3 +985,92 @@ T.ric = async (el) => {
     toast(r.ok ? 'Eliminato' : 'Errore: ' + (r.error || '')); if (r.ok) T.ric(el);
   };
 };
+
+// ---------------------------------------------------------------------------------------------
+// Aggiungi locali a mano: per esempio quelli che AIC annuncia come nuovi aderenti al network AFC.
+// La posizione si trova con Nominatim (OpenStreetMap, gratuito: una ricerca alla volta) e si controlla sulla mappa
+// prima di salvare. Ogni locale tiene il link alla fonte pubblica.
+// ---------------------------------------------------------------------------------------------
+const FONTE_AIC_MARCHE = 'https://www.instagram.com/aic_marche/';
+// Annunci di AIC Marche (dicembre 2026): si tocca "Compila" e si controlla la posizione
+const DA_AGGIUNGERE = [
+  ['Zeneat', 'ristorante', 'Via Napoli 97/A, 63100 Ascoli Piceno'],
+  ['ANburger', 'ristorante', 'Piazza del Plebiscito 59, 60121 Ancona'],
+  ['Il Chiosco', 'bar', 'Piazza Cavour, 60121 Ancona'],
+  ['Apnea Coffe & More', 'bar', 'Via del Campo Sportivo 3, 60019 Marzocca, Senigallia'],
+  ['Ristorante Hotel La Ginestra', 'ristorante', 'Via Furlo 15, 61041 Acqualagna'],
+  ['Ristorante Club Nautico Pesaro', 'ristorante', 'Strada tra i Due Porti 22, 61121 Pesaro'],
+  ['Antichi Sapori', 'ristorante', 'Contrada Piane Chienti 37, Civitanova Marche'],
+  ['Celiacool', 'locale', 'Via Trentino 95, 63821 Porto Sant\'Elpidio'],
+  ['Pata-Truck', 'street food', 'Via del Commercio 5, Fermo'],
+  ["Roby's pizzeria gelateria", 'pizzeria', 'Colli al Metauro'],
+];
+let ultimaRicerca = 0;
+async function trovaPosizione(q) {
+  // Nominatim chiede al massimo una richiesta al secondo
+  const attesa = 1100 - (Date.now() - ultimaRicerca); if (attesa > 0) await new Promise((r) => setTimeout(r, attesa));
+  ultimaRicerca = Date.now();
+  const u = `https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=it&limit=5&accept-language=it&q=${encodeURIComponent(q)}`;
+  const r = await fetch(u, { headers: { accept: 'application/json' } });
+  if (!r.ok) throw new Error('ricerca non riuscita (' + r.status + ')');
+  return r.json();
+}
+T.lam = async (el) => {
+  loading(el);
+  const { data: miei } = await sb.from('venues').select('id,name,address,source,gf,lat,lng,fonte_url').in('source', ['AIC', 'utente']).order('id', { ascending: false }).limit(60);
+  const giaNomi = new Set((miei || []).map((v) => v.name.toLowerCase()));
+  el.innerHTML = `<div class="card"><h2>Aggiungi un locale</h2>
+      <p class="muted">Scrivi nome e indirizzo, poi "Trova sulla mappa": scegli il risultato giusto (aprilo su OpenStreetMap per controllare) e salva. Il segno "Network AFC – AIC" va messo solo se AIC lo ha annunciato pubblicamente: metti il link alla fonte.</p>
+      <div class="row" style="gap:10px;flex-wrap:wrap">
+        <input id="la-n" placeholder="Nome del locale" maxlength="120" style="flex:2;min-width:200px">
+        <input id="la-t" placeholder="Tipo (ristorante, pizzeria, bar…)" maxlength="40" style="flex:1;min-width:160px"></div>
+      <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:8px">
+        <input id="la-i" placeholder="Indirizzo, CAP e città" maxlength="200" style="flex:3;min-width:240px">
+        <button id="la-cerca" type="button">Trova sulla mappa</button></div>
+      <div id="la-ris" style="margin:10px 0"></div>
+      <div class="row" style="gap:12px;flex-wrap:wrap;align-items:center">
+        <label class="row" style="gap:6px"><input type="checkbox" id="la-afc" checked style="width:auto"> Network AFC – AIC</label>
+        <select id="la-gf" style="width:auto"><option value="yes">Ha opzioni senza glutine</option><option value="only">100% senza glutine</option></select>
+        <input id="la-f" placeholder="Link alla fonte (https://…)" value="${FONTE_AIC_MARCHE}" style="flex:1;min-width:240px"></div>
+      <p class="muted" id="la-pos" style="margin:10px 0">Posizione: non ancora scelta</p>
+      <button class="green" id="la-salva" type="button" disabled>Aggiungi alla mappa</button></div>
+    <div class="card"><h2>Annunci da aggiungere</h2><p class="muted">Dagli annunci di AIC Marche. "Compila" riempie il modulo sopra e cerca la posizione.</p>
+      ${DA_AGGIUNGERE.map(([n, t, i], k) => `<div class="row" style="justify-content:space-between;align-items:center;border-top:1px solid var(--line,#e6e6e6);padding:8px 0;gap:10px">
+        <span><b>${esc(n)}</b> · ${esc(i)}</span>${giaNomi.has(n.toLowerCase()) ? '<span class="pill ok">già in mappa</span>' : `<button class="grey" data-comp="${k}" type="button">Compila</button>`}</div>`).join('')}</div>
+    <div class="card"><h2>Locali aggiunti a mano</h2>
+      ${miei?.length ? `<table><tr><th>Locale</th><th>Tipo</th><th>Posizione</th><th></th></tr>${miei.map((v) => `<tr><td><b>${esc(v.name)}</b><div class="muted">${esc(v.address || '')}</div>${v.fonte_url ? `<a href="${esc(v.fonte_url)}" target="_blank" rel="noopener">fonte</a>` : ''}</td>
+        <td>${v.source === 'AIC' ? '<span class="pill ok">Network AFC</span>' : 'Segnalato'}${v.gf === 'only' ? '<div class="muted">100% senza glutine</div>' : ''}</td>
+        <td><a href="https://www.openstreetmap.org/?mlat=${v.lat}&mlon=${v.lng}#map=18/${v.lat}/${v.lng}" target="_blank" rel="noopener">mappa</a></td>
+        <td><button class="grey" data-togli="${v.id}" type="button">Togli</button></td></tr>`).join('')}</table>` : '<p class="muted">Nessuno per ora.</p>'}</div>`;
+  let pos = null;
+  const scegli = (p) => { pos = p; $('la-pos').innerHTML = p ? `Posizione: <b>${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}</b> · <a href="https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lng}#map=18/${p.lat}/${p.lng}" target="_blank" rel="noopener">controlla sulla mappa</a>` : 'Posizione: non ancora scelta'; $('la-salva').disabled = !p; };
+  const cerca = async () => {
+    const n = $('la-n').value.trim(), i = $('la-i').value.trim(); if (!i) return toast('Scrivi l\'indirizzo');
+    $('la-ris').innerHTML = '<p class="muted">Cerco…</p>'; scegli(null);
+    try {
+      // prima con il nome del locale (se è su OpenStreetMap è il più preciso), poi solo l'indirizzo, poi senza numero civico
+      let ris = n ? await trovaPosizione(`${n}, ${i}`) : [];
+      if (!ris.length) ris = await trovaPosizione(i);
+      if (!ris.length) ris = await trovaPosizione(i.replace(/\s\d+[\w/-]*\s*,/, ','));
+      if (!ris.length) { $('la-ris').innerHTML = '<p style="color:var(--red)">Nessun risultato: prova a scrivere l\'indirizzo in un altro modo (es. "Via Roma 1, Ancona").</p>'; return; }
+      $('la-ris').innerHTML = ris.map((r, k) => `<label class="row" style="gap:8px;align-items:flex-start;padding:4px 0"><input type="radio" name="la-r" value="${k}" style="width:auto;margin-top:4px">
+        <span>${esc(r.display_name)} <a href="https://www.openstreetmap.org/?mlat=${r.lat}&mlon=${r.lon}#map=18/${r.lat}/${r.lon}" target="_blank" rel="noopener">mappa</a></span></label>`).join('');
+      $('la-ris').onchange = (e) => { const r = ris[Number(e.target.value)]; scegli({ lat: Number(r.lat), lng: Number(r.lon) }); };
+      if (ris.length === 1) { $('la-ris').querySelector('input').checked = true; scegli({ lat: Number(ris[0].lat), lng: Number(ris[0].lon) }); }
+    } catch (e) { $('la-ris').innerHTML = `<p style="color:var(--red)">${esc(e.message)}</p>`; }
+  };
+  $('la-cerca').onclick = cerca;
+  $('la-salva').onclick = async () => {
+    if (!pos) return;
+    const r = await quiet('admin_aggiungi_locale', { p_nome: $('la-n').value, p_tipo: $('la-t').value, p_indirizzo: $('la-i').value, p_lat: pos.lat, p_lng: pos.lng,
+      p_gf: $('la-gf').value, p_rete_afc: $('la-afc').checked, p_fonte: $('la-f').value.trim() || null }, null);
+    if (!r?.ok) return toast('Non aggiunto: ' + (r?.err || 'errore'));
+    toast('Locale aggiunto: si vede subito nell\'app'); T.lam(el);
+  };
+  el.onclick = async (e) => {
+    const c = e.target.closest('button[data-comp]');
+    if (c) { const [n, t, i] = DA_AGGIUNGERE[Number(c.dataset.comp)]; $('la-n').value = n; $('la-t').value = t; $('la-i').value = i; $('la-afc').checked = true; $('la-f').value = FONTE_AIC_MARCHE; window.scrollTo({ top: 0, behavior: 'smooth' }); return cerca(); }
+    const d = e.target.closest('button[data-togli]');
+    if (d && confirm('Togliere questo locale dalla mappa?')) { await quiet('admin_togli_locale', { p_id: Number(d.dataset.togli) }, null); toast('Tolto'); T.lam(el); }
+  };
+};
