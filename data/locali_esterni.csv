@@ -1,0 +1,822 @@
+nome,indirizzo,comune,regione,gf,aic_dichiarato,dettaglio_aic,fonte,url_fonte
+La Fenice,"Via degli Aranci, 11, Sorrento, 80067",Sorrento,Campania,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Casa Altabella,"Via Altabella, 12a, Bologna, 40126",Bologna,Emilia-Romagna,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Il Caffè della Corte Bistrot,"Corte Isolani, 5b, Bologna, 40125",Bologna,Emilia-Romagna,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Pizzando,"Via Camillo Benso Conte di Cavour, 36, Bracciano, 00062",Bracciano,Lazio,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+A gogo Forno,"Viale Giulio Cesare 68, Roma",Roma,Lazio,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Ecrù Cucina crudista,"Via Acciaioli 13, Roma",Roma,Lazio,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+I Vitelloni San Giovanni,"Via Amiterno, 42-60, Roma, 00183",Roma,Lazio,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/pizza-italy-lazio
+La Gallina Bianca,"Via Antonio Rosmini, 9, Roma, 00184",Roma,Lazio,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/pizza-italy-lazio
+La Pasticciera,"Via Varese, 43, Roma, 00185",Roma,Lazio,only,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/pizza-italy-lazio
+La Soffitta Renovatio,"Piazza del Risorgimento, 46/a, Roma, 00192",Roma,Lazio,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Le Altre Farine del Mulino,"Via di Porta Cavalleggeri 151, Roma",Roma,Lazio,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Lievito 72,"Via del Forte Braschi 82/A, Roma",Roma,Lazio,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Mama Eat Lab,"Borgo Pio, 28, 00193 Roma RM",Roma,Lazio,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/restaurant-italy-lazio
+Mama Eat Roma,"Via di S. Cosimato, 7/9, 00153 Roma RM",Roma,Lazio,only,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/restaurant-italy-lazio
+Manforte,"Via Giovanni Zanardini, 39, Roma, 00156",Roma,Lazio,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Millennium Center,"Via di Tor Tre Teste 35, Roma",Roma,Lazio,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Napoleoni Gluten Free,"Via Appia Nuova, 590, Roma, 00179",Roma,Lazio,only,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Pantha Rei,"Via della Minerva, 19, 00186 Roma RM",Roma,Lazio,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/restaurant-italy-lazio
+Pizza in Trevi,"Via di S. Vincenzo, 30/30A, 00187 Roma RM",Roma,Lazio,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/restaurant-italy-lazio
+Ristorante Mangiafuoco Pizza&Grill,"Via Chiana, 37, Roma, 00198",Roma,Lazio,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Voglia di Pizza,"Via dei Giubbonari, 33, Roma, 00186",Roma,Lazio,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Ristorante Au Caruggiu,"Via Ferdinando Isola, 12, Albissola Marina, 17012",Albissola Marina,Liguria,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+La Loggia Restaurant,"Piazza del Popolo, 7/a, Levanto, 19015",Levanto,Liguria,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Ristorante In Teatro,"P.za Giuseppe Verdi, 11, Como, 22010",Como,Lombardia,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Ristorante Pizzeria Il Papiro,"Via Privata Licurgo, 20, Milano, 20126",Milano,Lombardia,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Osteria Nonna Nina,"Piazza della Viola, 11, Ascoli Piceno, 63100",Ascoli Piceno,Marche,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Hosteria La Marca,"Via Carlo Maratti, 36, Camerano",Camerano,Marche,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Antica Trattoria con Calma,"Strada Comunale del Cartman, 59, Torino",Torino,Piemonte,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Il Padellino,"Corso Vinzaglio, 21, Torino, 10121",Torino,Piemonte,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Osteria La Gallina Che Fuma,"Via Filippo Turati, 1, Verbania, 28924",Verbania,Piemonte,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Le Arcate,"Via Paisiello, 29, Pulsano, 74026",Pulsano,Puglia,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Fera's Pizza Lab,Bagheria,Bagheria,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+A' Castellana,Caccamo,Caccamo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Sapore di Sicilia,"Centro commerciale Poseidon, Carini",Carini,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Hotel la Giara,Cefalù,Cefalù,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Via Roma Vecchia Ristorante Pizzeria,"Via Carlo Ortolani di Bordonaro, 76, Cefalù, 90015",Cefalù,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Casale Drinzi,Collesano,Collesano,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Alla Botte,Misilmeri,Misilmeri,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Ai Portici Pizzeria & Polleria,"Viale Piazza Armerina 101, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Alma Hotel,"Via Mariano Stabile 136, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Antico Baglio,"Via Roma 1, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Bistrot 107,"Via Cavour, 99/101, Palermo, 90133",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+BurgerPizza,"Via Umberto Giordano 31, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Carni Melodia,"Via San Lorenzo 142, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Cerino d'oro,"Corso Calatafimi 240, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+DiVino in Gusto,"Via Giuseppe Pagano 35, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Divino in gusto alla Magione,"V. Sant'Euno, 7, Palermo, 90133",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Don Carmelo,"V. delle Madonie, 39, Palermo, 90144",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Exquisite Bar & Food,"Via G. La Loggia 188/A, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Gabibbo Pizzeria,"Via Oreto 351, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Gelateria Azzurra Messina Marine,"Via Messina Marine 627, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Giacalone Meat gastronomia,"Via Rosario Padre da Partanna 18, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Grano Granis,"Via Salvatore Spinuzza, 33, Palermo, 90139",Palermo,Sicilia,yes,si,"Descrizione/recensioni Atly citano AIC; Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Il gelato della piazzetta,"Via Roma 91, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Il sole di Mondello,"Via Torre Pilo 8, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+L'arte della pizza,"Viale Piemonte, 58, Palermo, 90144",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+La Bottega del fritto,"Via Aquileia 64, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+La Braceria,"Via Nicolò Spedalieri 2, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+La dolce vita,"Via G. Giusti 17, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+La dolce vita in giardino,"Piazza G.le Antonio Cascino 163, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Le Tre P,"Via Sicilia, 29, Palermo, 90144",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Les Caprices Baker,"Viale Regione Siciliana 686, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Macelleria Lo Iacono,"Via Mariano Cefalù 5, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Macelleria Zangaloro,"Via del Granatiere 3, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Mandarini,"Via Padre R. da Partanna 18, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Mastunicola,"V. Venezia, 71, Palermo, 90133",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Nonna Marì Pizza e Cucina,"Via dell'Autonomia Siciliana, 132, Palermo, 90143",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Officina del Gusto,"Via Giuseppe Lo Bue 9, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Panineria del Viale da Johnny,"Via Ernesto Basile 88, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Pizzeria Borrelli,"Viale Strasburgo 345, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Pizzeria Salsiera,"Viale B. Giuliano 26, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Pizzicotto Palermo,"Via Resuttana, 468, Palermo, 90146",Palermo,Sicilia,only,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Poldo 2 Mondello,"Via Torre di Mondello, 22/C, Palermo, 90151",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Procopio Pizzeria,"Via discesa delle Capre 1, Palermo, 90134",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Q New experience,"Via Ausonia 114, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+QOC Food and Drinks,"Via Francesco Riso 65, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Ristorante Pizzeria Naïf,"Via Vann' Antò, 21, Palermo, 90144",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Roxy RistoFriggitoria,"Piazza Mondello 27, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Sal Capone Santa Maria Sushi,"Via del Celso 21, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Sal Capone Sushi Club,"Via Catania 44, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Santana,"Viale Strasburgo 372, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Sapori Perduti Ristorante,"Via Principe di Belmonte 32, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Sebastian Pizzeria,"Piazza Valdesi 1, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Sesto Canto Ristorante,"Via S. Oliva 26, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Sfizi e Delizie Paninoteca,"Via Imera 79A, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Sirenetta Restaurant,"Via Principe di Scalea 7, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Trinkhaus Pizzeria Gluten Free,"Via Sant Isidoro, 23, Palermo, 90136",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Villa Costanza,"Via Bonanno Pietro, 42, Palermo, 90142",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Vizi e Sfizi Pizzeria,"Via Danimarca 21-23, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Zero Glutine by Friscu,"Via Antonio Pacinotti 98, Palermo",Palermo,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Lu Carmè,Petralia Soprana,Petralia Soprana,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Gran Caffè Opera Glutenfree,Termini Imerese,Termini Imerese,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Sapori e Gusto,Terrasini,Terrasini,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Covo del Brigante,Trabia,Trabia,Sicilia,yes,si,"Segnalato ""AIC"" nel blog",Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Ristorante Pizzeria Ondalunga,"Via del Lago, 20, Barberino di Mugello, 50031",Barberino di Mugello,Toscana,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Rosso Vivo Pizzeria Verace,"Viale della Libertà, 346, Chianciano Terme, 53042",Chianciano Terme,Toscana,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Ristorante Pizzeria Lanternina dal 1967,"Viale Italia, 160, Follonica, 58022",Follonica,Toscana,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Ristorante Pizzeria Andel Haus,"Viale Trento, 23, Andalo, 38010",Andalo,Trentino-Alto Adige,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Ristorante Pizzeria Giardino,"Via Carlo Antonio Pilati, 16, Cles, 38023",Cles,Trentino-Alto Adige,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Ristorante-Osteria Enoteca San Pietro,"Borgo S. Pietro, 18/b, Assisi, 06181",Assisi,Umbria,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Dulcis In Fundo,"Corso Giuseppe Garibaldi, 2, Gubbio, 06024",Gubbio,Umbria,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Osteria Il Gufo,"Via della Viola, 18, Perugia, 06122",Perugia,Umbria,yes,si,Descrizione/recensioni Atly citano AIC,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Ristorante Da Gianfranco,"Via delle Orchidee, 5, Alba Adriatica",Alba Adriatica,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Wolf,"Viale Guglielmo Marconi, 168, Alba Adriatica, 64011",Alba Adriatica,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+La Locanda dei Sanniti,"Via dei Sanniti, 36, Atri, 64032",Atri,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Green Land Ristorante Pizzeria,"Contrada Ruote Fino, 3, Castilenti, 64035",Castilenti,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+La Villetta,"Via Aielli, Cerchio, 67044",Cerchio,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+3.2 Pizza & Arrosticini,"Via Arniense, 13, Chieti",Chieti,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Arrosticini Il Piccolo Chiosco,"Via Curtatone, Chieti",Chieti,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Ristorante Nino,"Viale Principessa di Piemonte, 7, Chieti, 66100",Chieti,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+La Rusticana Ristorante Pizzeria,"Contrada Madonna della Pace, 100, Città Sant'Angelo, 65013",Città Sant'Angelo,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Green Dragon da Nino,"Via Figlia di Iorio, 29, Francavilla al Mare",Francavilla al Mare,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Old Wild West Francavilla,"Via Nazionale Adriatica Nord, 121, Francavilla al Mare",Francavilla al Mare,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+A casa di Lilla,"Via Brecciola, 27, Giulianova",Giulianova,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Ristorante Martin Pescatore,"Via la Spezia, 5, Giulianova",Giulianova,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Arrosticini Divini,"Via Castello, 13/15, L'Aquila",L'Aquila,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+L'Unico Posto,"Viale Giacomo Caldora, 14, L'Aquila, 67100",L'Aquila,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+La Monachina,"Via Fonte Burri, 3, L'Aquila, 67100",L'Aquila,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Officine Miccetta,"Viale Corrado IV, 64, L'Aquila, 67100",L'Aquila,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Pizzeria Evergreen,"Contrada Iconicella, 332, Lanciano, 66034",Lanciano,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Ristorante Ferramenta Braceria Lanciano,"Via per Fossacesia, 94, Lanciano, 66034",Lanciano,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Ristorante Mamitas - Osteria del Mare,"Lungomare Cordella, 52, Marina di Vasto",Marina di Vasto,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+La Taverna Del Conte,"Contrada Collevento, 2/a, Montesilvano",Montesilvano,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Piano B ristopub,"C.so Umberto I, 353, Montesilvano, 65015",Montesilvano,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Ristorante Lecky Horn,"Via S. Gottardo, 33, Montesilvano, 65015",Montesilvano,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Kitchenetta ristorante pizzeria,"Strada provinciale Marrucina, C.da Cucullo, Ortona, 66026",Ortona,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+La Monachina Paganica,"SS17bis, 75, Paganica",Paganica,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Basilikò Pizza Cucina e Braci,"Contrada Piano la Barca, 38/C, Paglieta",Paglieta,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Baraonda Pescara,"Corso Umberto I, 129, Pescara, 65122",Pescara,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Braceria Arrosticini da Carlo,"Str. Colle Renazzo, 11/2, Pescara, 65129",Pescara,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+La Stozza Gourmet,"Viale Pindaro, 29, Pescara, 65127",Pescara,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Locanda Da Pia,"Piazza del Sacro Cuore, 35, Pescara, 65122",Pescara,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Nuvola Rossa café,"Viale G. Marconi, 203, Pescara, 65126",Pescara,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Pizzeria Scuderia,"Viale Giovanni Bovio, Pescara, 65123",Pescara,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Profumo Di Sole,"Via L'Aquila, 18/20, Pescara",Pescara,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Ristorante Il Picchio,"Via Lungo Sangro, 7, Pescasseroli",Pescasseroli,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+L'angolo dei sapori,"Via Venezia, 30, Pineto, 64025",Pineto,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Il Primo Amore,"Via Pietro Cidonio, 2, Rocca di Mezzo",Rocca di Mezzo,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Ristorante La Staffa,"Viale Napoli, 74, Roccaraso",Roccaraso,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Civico 20,"Via Pozzo Nuovo, 20, Roccascalegna, 66040",Roccascalegna,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Ristorante La Casetta di Paparill,"Via Salara, 11, Roseto degli Abruzzi, 64026",Roseto degli Abruzzi,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Ristorante Pizzeria Cassiopea,"Via Adriatica, 5, Roseto degli Abruzzi",Roseto degli Abruzzi,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Ristorantino Sassa,"Via della Stazione, Sassa Scalo",Sassa Scalo,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Trattoria Lo Sgabello,"Via dei Pescatori, 45, Scanno, 67038",Scanno,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Osteria Fuori dal Gregge,"Via Sangro, 6, Spoltore",Spoltore,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+L'osteria Del Tempo Perso,"Vicolo del Vecchio, Sulmona, 67039",Sulmona,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Pizzeria Ristorante Il Vecchio Muro,"Via Manlio D'Eramo, 20/B, Sulmona, 67039",Sulmona,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Ristorante La Stazione,"Via Potito Randi, 8, Teramo, 64100",Teramo,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Ristorante Anchise,"Via XX Settembre, 52, Tortoreto",Tortoreto,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Fuso Fish & More,"Viale della Dalmazia, 9, Vasto",Vasto,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Re Carlo Pizzeria Ristorante,"Via Torino, Villanova, 65012",Villanova,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Ristorante La Cantina Villanova,"Via Giovanni Pascoli, 6, Villanova",Villanova,Abruzzo,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-abruzzo
+Restaurant Pizzeria Anna,"Via S. Marco, 32, Agropoli, 84043",Agropoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Daniele Gourmet - Avellino,"Viale Italia, 233, Avellino",Avellino,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Madison - Pizza & Ristò Avellino,"Via Circumvallazione, 82, Avellino, 83100",Avellino,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Morsi & Rimorsi - Pizzeria Aversa,"Via Alfredo Nobel, Aversa, 81031",Aversa,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Pizzeria F.lli Vallefuoco,"Viale John Fitzgerald Kennedy, 146, Aversa, 81031",Aversa,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Pizzeria Positano Battipaglia,"Via Compagnoni, 8/10, Battipaglia, 84091",Battipaglia,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Pizzeria Positano Capaccio Paestum,"Via Magna Graecia, 39, Capaccio Paestum, 84047",Capaccio Paestum,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Morsi & Rimorsi - Pizzeria Caserta,"Viale dei Bersaglieri, 14, Caserta, 81100",Caserta,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Sunrise Pizza,"Via Roma, 87, Caserta, 81100",Caserta,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Tre Farine,"Via Cesare Battisti, 46, Caserta, 81100",Caserta,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Pizzeria Madison,"Corso Principe Amedeo, 227, Cava de' Tirreni",Cava de' Tirreni,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Del Pino,"Via Don Giovanni Minzoni, 225, Cercola, 80040",Cercola,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Greenhouse Restaurant Bar,"Via Biancardi, 41, Frattamaggiore",Frattamaggiore,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Osteria & Pizzeria dell'Olmo,"Corso Reginna, 63, Maiori, 84010",Maiori,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Guappo Amoriello pizzeria senza glutine,"Via Tuoro, 6, Moiano",Moiano,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Benvenuti al Sud,"Corso Secondigliano, 144, Napoli, 80144",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Diego Vitagliano Pizzeria - Bagnoli,"Via Nuova Agnano, 1, Napoli, 80125",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Gino Sorbillo Lievito Madre al Mare,"Via Partenope, 1A, Napoli, 80121",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Il Colmo Del Pizzaiolo,"Via Santa Maria Della Libera, 12, Napoli, 80127",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Johnny's Irish Pub,"Via Torrione San Martino, 43, Napoli, 80129",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+La Locanda Gesù Vecchio,"Via Giovanni Paladino, 26, Napoli, 80138",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Lucignolo Bella Pizza,"Piazza Nazionale, 87, Napoli, 80143",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Mama Eat Napoli,"Via Alessandro Manzoni, 6, Napoli, 80123",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Mammina - Napoli Partenope,"Via Partenope, 15/18, Napoli, 80121",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Monsù,"Vico San Domenico Maggiore, 1, Napoli, 80134",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+O' Munaciello,"Piazza del Gesù Nuovo, 26, Napoli, 80134",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+OVEN Forno Vegetariano,"Via S. Pietro a Maiella, 10, Napoli, 80134",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Pizzaioli Veraci Toledo,"Via Alessandro Scarlatti, 180, Napoli, 80127",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Pizzeria Antonio Sorbillo,"Via dei Tribunali, 38, Napoli, 80138",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Pizzeria con Cucina 'Ntretella,"Vico Maddalenella degli Spagnoli, 19, Napoli, 80132",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Pizzeria Vesi San Biagio,"Via San Biagio Dei Librai, 115, Napoli, 80138",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Pizzeria Vesi Tribunali,"Via dei Tribunali, 388, Napoli, 80138",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Portico Pizzeria e Trattoria Via Tribunali,"Via dei Tribunali, 354, Napoli, 80138",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Ristorante Pizzeria Mascagni,"Via Pietro Mascagni, 42, Napoli, 80128",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+San Carlo 17 - Trattoria e Pizzeria,"Via San Carlo, 17, Napoli, 80133",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Starita,"Via Materdei, 27/28, Napoli, 80136",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Tandem Ragù - Via Paladino,"Via Giovanni Paladino, 51, Napoli, 80100",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Umberto,"Via Alabardieri, 30, Napoli, 80121",Napoli,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Zero Zero Grano,"Via Carlo de Cesare, 40, Napoli, 80132",Napoli,Campania,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Alleria Pizzeria Newpolitana,"Via Sacra, 23/25/27, Pompei, 80045",Pompei,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Osteria da Peppino La Dispensa dell'Oste,"Via Duca d'Aosta, 39, Pompei, 80045",Pompei,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Ristorante Pompeo Magno,"Via Sant'Abbondio, 155, Pompei, 80045",Pompei,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+La pizza di Aniello Mansi,"Via Gennaro Stanislao de Crescenzo, 2/4, Salerno, 84133",Salerno,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Oasi 18,"Via Pagano Mario, 39, Salerno, 84135",Salerno,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Salerno Centro Pizza Gourmet,"Via Roma, 202, Salerno, 84121",Salerno,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Il Ruttino,"Corso Marion Crawford, 71, Sant'Agnello, 80065",Sant'Agnello,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Il Giardinetto,"Via Alessandro Manzoni, 56, Scafati, 84018",Scafati,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Oven King Pizzeria Somma Vesuviana,"Via Costantinopoli, 124, Somma Vesuviana, 80049",Somma Vesuviana,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Antonino Esposito - Pizza e Cucina,"Piazza Marinai D'Italia, 2, Sorrento, 80067",Sorrento,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Blu Water,"Via Padre Reginaldo Giuliani, 37, Sorrento, 80067",Sorrento,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Fauno Bar,"Piazza Torquato Tasso, 13, Sorrento, 80067",Sorrento,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Frankie's Pizza Bar Sorrento,"Via Torquato Tasso, 4, Sorrento, 80067",Sorrento,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Ristorante Pizzeria S. Antonino,"Via Santa Maria delle Grazie, 6, Sorrento, 80067",Sorrento,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Ristorante Pizzeria Tasso,"Via Correale, 11d, Sorrento, 80067",Sorrento,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Avrora Ristorante & Pizzeria,"Via Nazionale, 410, Torre del Greco, 80059",Torre del Greco,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-campania
+Il Principe e la Civetta,"Via Giuseppe Mazzini, 137, Vietri sul Mare, 84019",Vietri sul Mare,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Sustable,"Via Filichito, 102, Volla, 80040",Volla,Campania,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-campania
+Capitan Bagati,"Via Alfonso Pinzon, 10, Bellaria-Igea Marina, 47814",Bellaria-Igea Marina,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+A Balùs,"Via del Borgo di S. Pietro, 9/2a, Bologna, 40126",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Adesso Pasta Car Ristorante,"Via IV Novembre, 12/c, Bologna, 40123",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Al Tavolaccio,"Via Andrea Costa, 114f, Bologna, 40134",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+America Graffiti - Borgo Panigale,"Via Antonio Cavalieri Ducati, 74, Bologna, 40132",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Antica Trattoria del Cacciatore,"Via Caduti di Casteldebole, 25, Bologna, 40132",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Baracca e Burattini,"Via Irnerio, 39a, Bologna, 40126",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Bello Garno - Il Cassone Riminese,"Via Ugo Bassi, 10r, Bologna, 40121",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Bonelli Burgers,"Via Nazario Sauro, 31/E, Bologna, 40121",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Caminetto d'Oro,"Via de' Falegnami, 4/a, Bologna, 40121",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Cardo,"Via Santo Stefano, 70b, Bologna, 40124",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Casa Minghetti,"Piazza Minghetti, 1a, Bologna, 40124",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Chiosco Ai Pini,"Via Emilia Ponente, 351, Bologna, 40132",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Clive T. - Clavature,"Via Clavature, 17/C, Bologna, 40124",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Cotolà,"Via Nazario Sauro, 28/O/P, Bologna, 40121",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+La Prosciutteria Bologna,"Via Guglielmo Oberdan, 19/a, Bologna, 40125",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+La Salsamenteria Bologna,"Via Altabella, 19, Bologna, 40125",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+La Svolta - Cucina di Ragione,"Via Nosadella, 35a, Bologna, 40123",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+La Verace,"Via Cairoli, 16/b, Bologna, 40121",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Le Moline - Osteria Bistrot,"Via delle Moline, 2/F, Bologna, 40126",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Le Volpi Pizzeria,"Via delle Fonti, 29a, Bologna, 40128",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Löwengrube,"Via dell'Industria, 16, Bologna",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Mattarello,"Via degli Orefici, 15a, Bologna, 40124",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Oltre.,"Via Augusto Majani, 1/b, Bologna, 40121",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Osteria Al 15,"Via Mirasole, 13, Bologna, 40124",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Osteria Broccaindosso,"Via Broccaindosso, 7/a, Bologna, 40125",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Osteria Cannone,"Via Andrea Costa, 102d, Bologna, 40134",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Osteria Del Podestà,"Via degli Orefici, 21a, Bologna, 40124",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Parlor,"Via Cartoleria, 12/A, Bologna",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Piano Piano,"Piazza Maggiore, 5g, Bologna, 40124",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Pizzeria Pantera Rosa,"Via Cleto Tomba, 14a, Bologna, 40127",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Regina Sofia,"Via Clavature, 1/C, Bologna, 40124",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Ristorante #Permeèuguale,"Via Francesco Cavazzoni, 4a, Bologna, 40141",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Ristorante Ballarini,"V. Marco Emilio Lepido, 224d, Bologna, 40132",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Ristorante Cambusa,"Via Mascarella, 8a, Bologna, 40126",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Ristorante Oberdan da Mario,"Via Guglielmo Oberdan, 43/A, Bologna, 40126",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Ristorante Pizzeria Due Lune,"Via Nino Bertocchi, 1/A, Bologna, 40133",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Ristorante Pizzeria Pepperoni,"Via di Barbiano, 7, Bologna, 40136",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Ristorante San Pietro,"Via Dè Gessi, 5, Bologna, 40121",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Rosticceria Nosadella,"Via Nosadella, 37a, Bologna, 40123",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Terra Mia Ristorante Pizzeria,"Via Enrico Mattei, 22L, Bologna",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Trattoria Amedeo,"Via Saragozza, 88, Bologna, 40123",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Trattoria Da Vito,"Via Mario Musolesi, 9, Bologna, 40138",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Trattoria Nonna Rosa,"Via Piave, 31/b, Bologna, 40133",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Trattoria Osteria Buca Manzoni,"Via Manzoni, 6g, Bologna, 40121",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Trattoria Pizzeria Belle Arti,"Via delle Belle Arti, 14e, Bologna, 40126",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Trattoria Pizzeria La Mela,"Via de' Fusari, 5, Bologna",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Trattoria Vecchio Mercato,"Via Piero Gobetti, 49f, Bologna, 40129",Bologna,Emilia-Romagna,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Zenzero Bologna,"Via Fratelli Rosselli, 18, Bologna, 40121",Bologna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna-bologna
+Il Porto ristorante + laboratorio,"Via P. Nenni, 2/b, Caprara, 42040",Caprara,Emilia-Romagna,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Ristorante pizzeria Lamo,"Via Dante, 61, Cattolica, 47841",Cattolica,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+L'altra Piadina del Mare,"Lungomare Gabriele D'Annunzio, 46, Cervia, 48015",Cervia,Emilia-Romagna,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Ristorante Pizzeria Ranch,"Viale Italia, 368, Cervia, 48015",Cervia,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Ristorante Ca' Nostra,"C.so Giuseppe Garibaldi, 57, Cesena, 47521",Cesena,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Ristorante Pizzeria I Girasoli,"Via Emilia Levante, 2223, Cesena",Cesena,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Ristorante Pizzeria Picaresco,"Via Maestri del Lavoro, 16, Colombaro, 41043",Colombaro,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Caffetteria Kristall Bakery,"Via Ripagrande, 142, Ferrara, 44121",Ferrara,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Ristorante Sanafollia,"Via Benedetto Bacchini, 23, Fidenza, 43036",Fidenza,Emilia-Romagna,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Scacciapensieri,"Via Sandro Pertini, 5d, Fontanellato",Fontanellato,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Pizzeria Ristorante Del Corso,"Corso della Repubblica, 209, Forlì, 47121",Forlì,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Pit Stop 2.0,"Via Carlo Pisacane, 69D, Imola, 40026",Imola,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Ristorante L'Angelo Azzurro,"Via Nazionale Adriatica, 11, Misano Adriatico, 47843",Misano Adriatico,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+A tavola con Delia,"Str. Cognento, 134, Modena, 41126",Modena,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Doppiozero Food Lab - Modena,"Via Bartolomeo Paganelli, 36, Modena, 41122",Modena,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Pizzeria Anissa,"Via Mar Mediterraneo, 2, Modena, 41122",Modena,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Pizzeria Almiro,"Via Puglie, Osteria Grande, 40024",Osteria Grande,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Trattoria il Cortile,"Borgo Paglia, 3, Parma, 43125",Parma,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Bella Napoli Pizza Restaurant,"Via Emilia Pavese, 98, Piacenza",Piacenza,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Molto Pizza,"Via U. Terracini, 10, Quarto",Quarto,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Pizzeria Ristorante Ca' Rossa,"Via delle Industrie, 9/A, Ravenna, 48122",Ravenna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Ristorante Al 45,"Via Paolo Costa, 45, Ravenna, 48121",Ravenna,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Piedigrotta 2,"Via Emilia All'Ospizio, 50, Reggio Emilia, 42122",Reggio Emilia,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Rosa dei Venti,"Via Ferruccio Ferrari, 2/M, Reggio Emilia, 42124",Reggio Emilia,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+KLEMAR Piadina Cucina e Aperitivo,"Viale Dante, 188, Riccione, 47838",Riccione,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Napizz - Riccione Ceccarini,"Viale Maria Ceccarini, 192, Riccione, 47838",Riccione,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Da Biagio,"Via Circonvallazione Meridionale, 28, Rimini, 47923",Rimini,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+La Brocca,"Via Caduti di Marzabotto, 11, Rimini, 47922",Rimini,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Ristorante Pizzeria La Pantera Rosa,"Via L. Reverberi, 30, Salvaterra, 42013",Salvaterra,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Aragosta Seafood & Pizza,"Via Pia, 183, Sassuolo, 41049",Sassuolo,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Ristorante I Due Fratelli,"Via Scacciano, 15, Scacciano",Scacciano,Emilia-Romagna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-emilia-romagna
+Ristorante Beccofino,"Via A. Fleming, 5, Albano Laziale, 00041",Albano Laziale,Lazio,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Pizza Gallery,"Via della Scafa, 158/A, Fiumicino, 00054",Fiumicino,Lazio,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Biondamara,"Via Paolo Emilio 69 A, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Celiachiamo,"Via Carlo Caneva, 40, Roma, 00159",Roma,Lazio,only,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Celiachiamo Lab,"Via della Magliana, 183, Roma, 00146",Roma,Lazio,only,no,,Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Cimarra 4 Pizzeria,"Via Cimarra, 4, Roma, 00184",Roma,Lazio,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Cumbo bistrot,"Via Collatina 86, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+El Mais Cucina peruviana,"Via Tolemaide 16, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Erudito Gluten Free,"Largo di S. Luca Evangelista, 4-5, Roma, 00176",Roma,Lazio,only,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Fiocco di neve Gelateria Creperia,"Via del Pantheon 51, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Gustoso Gluten Free Passion Roma,"Via Gasperina, 151, Roma, 00173",Roma,Lazio,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Hopside Hamburgeria,"Via Francesco Negri 39/41, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Il Secchio e l'Olivaro Porto Fluviale,"Via delle Sette Chiese, 188, Roma, 00145",Roma,Lazio,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Il Tulipano Nero,"Piazza di S. Cosimato, 16, 00153 Roma RM",Roma,Lazio,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lazio
+Il Viaggio,"Via Isonzo 14, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Jappo Romano,"Via Latina 80, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Kiss Pizza,"Via Baldo degli Ubaldi, 182, Roma, 00167",Roma,Lazio,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+La Mela D'oro,"Via di S. Maria Maggiore, 157, Roma, 00185",Roma,Lazio,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Mama Eat - Roma Ponte Milvio,"Viale di Tor di Quinto, 21, Roma, 00191",Roma,Lazio,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Melarancio Ristorante,"Via del Vantaggio, 43, Roma, 00186",Roma,Lazio,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Mercato Hostaria Roma,"Campo de' Fiori, 53, Roma, 00186",Roma,Lazio,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+New Food Gluten Free - Ponte Sisto,"P.za S. Vincenzo Pallotti, 208, Roma, 00186",Roma,Lazio,only,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+O' Masto Roma,"Via del Serafico, 51/A, Roma, 00142",Roma,Lazio,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Oinos Wine Bistrot,"Via Val di Sangro 166, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Pandalì,"Via di Torre Argentina 3, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Pasta in Corso Cavour,"Piazza Cavour 17/b, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Pasta in Corso Maddalena,"Via della Maddalena 43, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Pasta in Corso Serpenti,"Via dei Serpenti 9, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Pasta in Corso Vittorio,"C.so Vittorio Emanuele II 273, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Pasticceria delle Rose,"Via Appia Nuova 457, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Pizzeria-Ristorante Il Cavaliere,"Piazza Augusto Lorenzini, 11, Roma, 00149",Roma,Lazio,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Ripiene Euroma 2,"Viale dell'Oceano Pacifico 83, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Risotteria Melotti,"Via della Vetrina 12 A, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Ristorante Pizzeria Il Miraggio,"Vicolo Sciarra, 59, Roma, 00187",Roma,Lazio,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Ristorante Pizzeria Il Veliero,"Via Albalonga, 46/50, Roma, 00183",Roma,Lazio,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Sans De Blé,"Via Corinto, 76, Roma, 00146",Roma,Lazio,only,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Sorriso Bistrot - Gluten Free Roma,"Via Sarnano, 4, Roma, 00156",Roma,Lazio,only,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Starbene Senza Glutine Roma,"Via Seggiano 13, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Straforno Pizzeria Ristorante,"Via del Casale di San Basilio 19, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Tigelleria romana Bistrot,"Via Ostiense 73 P, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Vivi senza glutine Roma,"Via Renzo da Ceri 94, Roma",Roma,Lazio,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2023/02/16/roma-senza-glutine/
+Zenzero Ristorante Pizzeria Bar,"Via Mar dei Sargassi, 68, Roma, 00122",Roma,Lazio,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lazio
+Fa Fumme,"Piazza delle Erbe, 6, Albenga, 17031",Albenga,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Pizzeria Osteria Il Candidato,"Via Camillo Benso Conte di Cavour, 40, Albenga, 17031",Albenga,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Fiore Pizzeria,"Corso Filippo Ferrari, 7, Albisola Superiore, 17013",Albisola Superiore,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Civico 32 - Pizzeria Ristorante,"Piazza Cristoforo Colombo, 32, Camogli, 16032",Camogli,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Ristorante Pizzeria Mille Volte,"Piazza Petro Costa, 5, Celle Ligure, 17015",Celle Ligure,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Sotto il Santo,"Piazza Giuseppe Garibaldi, 6, Finale Ligure, 17024",Finale Ligure,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+I Tre Merli Ristorante Porto Antico,"Calata Cattaneo, 17, Genova, 16128",Genova,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Pizzeria Ferro e Pietra,"Corso Ugo Bassi, 32R, Genova, 16134",Genova,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Ristorante La Voglia di Genova,"Salita di Coccagna, 10 R, Genova, 16128",Genova,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Rossopomodoro Genova Porto Antico,"Via Magazzini del Cotone, 31, Genova, 16128",Genova,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Tiflis Braceria Pizzeria,"Vico del Fico, 35, Genova, 16128",Genova,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Tigelleria TiGè,"Via di Fossatello, 3R, Genova, 16124",Genova,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Trattoria Alle due Torri,"Salita del Prione, 53, Genova, 16123",Genova,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Agorà,"Piazza Goito, 8, Imperia, 18100",Imperia,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Dalla Padella alla Brace,"Via Ospedale, 31, Imperia, 18100",Imperia,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Il Trittico,"Via Felice Cavallotti, 62, La Spezia, 19121",La Spezia,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Meet bar Caffè biolino,"Via del Prione, La Spezia, 19025",La Spezia,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Ristorante da Paolino - Lerici,"Via Nino Gerini, 50, Lerici, 19032",Lerici,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+La Picea Pizzeria,"Via della Concia, 18, Levanto, 19015",Levanto,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Ristorante Lovenis Senza Glutine,"Via Simone Stella, 34c, Loano, 17025",Loano,Liguria,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Nessun Dorma,"Località Punta Bonfiglio, Manarola, 19017",Manarola,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Portivene,"Via Giovanni Capellini, 94, Porto Venere, 19025",Porto Venere,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Ristorante Il Capanno,"Via Cappelletta, 23, Ranzi, 17027",Ranzi,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Da Lino,"Via Roma, 70, Recco, 16036",Recco,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Kicks,"Via Pescino, 6, Santa Margherita Ligure, 16038",Santa Margherita Ligure,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Ristorante La Madia,"Corso Giacomo Matteotti, 151, Santa Margherita Ligure, 16038",Santa Margherita Ligure,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Trattoria da Paladini,"Via Aurelia, 97, Santa Margherita Ligure, 16038",Santa Margherita Ligure,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Verde Basilico,"Viale Milite Ignoto, 13 a/b, Sarissola, 16012",Sarissola,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Osteria Simon Boccanegra,"Via Lancillotto Cattani, 31, Sarzana",Sarzana,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+La Sciamadda dei Vinaccieri Ballerini,"Via XXV Aprile, 179, Sestri Levante, 16039",Sestri Levante,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Pizzeria Steakhouse I Due Gabbiani,"Via Nazionale, 500, Sestri Levante, 16039",Sestri Levante,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+My Dream,"Via Lungomare, 100, Taggia, 18018",Taggia,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Il Portico,"Piazza Libertà, 10, Toirano, 17055",Toirano,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+La Grotta,"Passeggiata G. Oberdan, 23, Ventimiglia, 18039",Ventimiglia,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Ristorante Pizzeria Le Due Lanterne,"Passeggiata G. Oberdan, 37, Ventimiglia, 18039",Ventimiglia,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+Lunch Box,"Via Roma, 34, Vernazza, 19018",Vernazza,Liguria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-liguria
+La Fontana Bellagio,"Via Centrale, 7, Bellagio, 22021",Bellagio,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+Ristorante Pizzeria Byron,"Via Palma Il Vecchio, 33, Bergamo, 24121",Bergamo,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+Spacca,"Via Angelo Maj, 21B, Bergamo, 24121",Bergamo,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Da Basilio Pizzeria Ristorante Gourmet,"Via Guglielmo Marconi, 12, Bolgare, 24060",Bolgare,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+La Nuova Casetta Ristorante Pizzeria,"Via Nicolò Tartaglia, 35, Brescia, 25126",Brescia,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Pizzeria Il Piacere,"Viale del Piave, 53, Brescia, 25123",Brescia,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+Pizzorante da Nicola,"Viale Duca degli Abruzzi, 27, Brescia, 25124",Brescia,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+The Pastizzeria Bonanomi,"Via Michelangelo Buonarroti, 4, Briosco, 20836",Briosco,Lombardia,only,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+Baia Blu Ristorante Pizzeria,"Via della Resistenza, 15/B, Buccinasco, 20090",Buccinasco,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Maìs - Pasticceria Gelateria Caffetteria,"Via Italia, 48, Busnago, 20874",Busnago,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+The Millenium pub,"Via S. Michele, 4, Busto Arsizio, 21052",Busto Arsizio,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Pizza Leggera Calusco,"Via Marconi, 1459, Calusco d'Adda, 24033",Calusco d'Adda,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Ristorante Corona Oster de fo,"Via Locatelli Antonio, 74, Cologno Al Serio",Cologno Al Serio,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Ristorante Pizzeria Al Grillo,"Via G. Bevilacqua, 13, Concesio",Concesio,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Pizzeria 360°,"Viale Brembo, 26, Dalmine, 24044",Dalmine,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Kapperi,"Via Nazario Sauro, 7, Desenzano del Garda, 25015",Desenzano del Garda,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+La Taverna,"Via Tripoli, 28, Desio, 20832",Desio,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Locanda Nord Est,"Via Varese, 34, Gallarate, 21013",Gallarate,Lombardia,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Chaplin,"Via Vittorio Veneto, 32, 20024 Garbagnate Milanese MI",Garbagnate Milanese,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Pizzeria Vecchio Ottocento,"Viale Ticino, 37B, Gavirate, 21026",Gavirate,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Mama's Pizza,"Via Roma, 11, Iseo, 25049",Iseo,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Pizzeria Hamburgeria Impatto,"Via Milano, 76, Legnano, 20025",Legnano,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Barzac Tradizione Piacentina,"Via Gustavo Fara, 29, Milano, 20124",Milano,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Be Bop Ristorante Senza Glutine Milano,"V.le Col di Lana, 4, Milano, 20136",Milano,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+Bistrò,"Corso Magenta, 9, Milano, 20123",Milano,Lombardia,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Cake Shop Navotti Milano,"V. Giovanni Paisiello, 7, Milano, 20131",Milano,Lombardia,only,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+da Hakim,"Via Vallazze, 74, Milano, 20131",Milano,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+Dim Ramen,"V.le Bligny, 47, Milano, 20136",Milano,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+GluFree Bakery,"Via Curtatone, 6, Milano, 20122",Milano,Lombardia,only,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+Il Cestino,"Via Madonnina, 27/A, Milano, 20121",Milano,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Il Grissino,"Viale Legioni Romane, 37, Milano, 20147",Milano,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Il ristorantino della carne,"Via Andrea Solari, 12, Milano, 20144",Milano,Lombardia,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+L'Angolo Di Napoli,"Via Luigi Federico Menabrea, 33, Milano, 20159",Milano,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+Maison Bretonne,"Via Giulio Cesare Procaccini, 69, Milano, 20154",Milano,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Mama Eat - Gluten-free Restaurant & Pizzeria,"Via Giulio Cesare Procaccini, 32, Milano, 20154",Milano,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+My Heart - Pizze Hamburger e Piadine,"Via Amatore Sciesa, 1, Milano, 20135",Milano,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+Officina Zero,"Vle Andrea Doria, 44, Milano, 20124",Milano,Lombardia,only,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+PanPerMe - senza glutine a Milano,"Viale Monte Nero, 57, Milano, 20135",Milano,Lombardia,only,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+Panta Rei Milano,"Via Cusago, 201, Milano, 20153",Milano,Lombardia,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Peperino e Milano,"Viale Francesco Crispi, 2, Milano, 20154",Milano,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+Pizzeria Ciro Cascella 3.0 Milano,"Via Emilio Morosini, 5, Milano, 20135",Milano,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+Pizzeria Positano Milano - Colonne di San Lorenzo,"Via San Nicolao, 10, Milano, 20123",Milano,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+Ristorante Piccolo Padre,"Via Principe Eugenio, 2, Milano, 20154",Milano,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Ristorante Pizzeria Petit Paradis,"Via Fezzan, 3, Milano, 20146",Milano,Lombardia,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Sorbillo Isola,"Via Pietro Borsieri, 25, Milano, 20159",Milano,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Lait Ristorante,"Via Magenta, 18, Monza, 20900",Monza,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+SpaltoDieci,"Via Spalto Santa Maddalena, 10/C, Monza, 20900",Monza,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+La Locanda la Vite,"Via Santa Maria, 16, Olginate, 23854",Olginate,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+Pizza Leggera Pavia,"Via Alessandro Brambilla, 70/F, 27100 Pavia PV",Pavia,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+San Michele Ristopizza,"Via Bergamo, 37, 24040 Pontirolo Nuovo BG",Pontirolo Nuovo,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Black Horse,"Via Vittorio Veneto, 279, Presezzo",Presezzo,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Grano Vivo Ranica,"Via degli Alpini, 15, Ranica",Ranica,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Ristorante Pizzeria Il Sogno,"Via Armando Diaz, 22, San Fermo della Battaglia, 22042",San Fermo della Battaglia,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+SaporLibero,"Viale Antonio Gramsci, 153, Sesto San Giovanni, 20099",Sesto San Giovanni,Lombardia,only,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+ExPort Pizzeria,"Via Sirmioncino, 6, Sirmione, 25019",Sirmione,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-lombardia
+Ristorante Pizzeria Al Braciere,"Via S. Martino della Battaglia, 2, Sirmione, 25019",Sirmione,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Ristorante Pizzeria Al Torchio,"Via Europa, 1, Tignale, 25080",Tignale,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Al Salice Pizza & Restaurant,"Via Giovanni XXIII Papa, 16, Vertemate con Minoprio, 22070",Vertemate con Minoprio,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Pomodoro e Basilico,"Via Burago, 28, Vimercate, 20871",Vimercate,Lombardia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-lombardia
+Agriturismo Azzurro,"Contrada Fontepezzana, 1, Acquaviva Picena",Acquaviva Picena,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+ANburger,"Piazza del Plebiscito, 59/60, Ancona, 60121",Ancona,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Löwengrube Ancona,"Via 1º Maggio, 56, Ancona, 60131",Ancona,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Migliori Olive Ascolane,"Piazza Arringo, 1a, Ascoli Piceno, 63100",Ascoli Piceno,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Pizzeria Bella Napoli Dal 1968,"Via dei Bonaparte, 18, Ascoli Piceno, 63100",Ascoli Piceno,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Ristorante Pizzeria Pecora Nera,"Corso V. Emanuele, 38, Ascoli Piceno, 63100",Ascoli Piceno,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Ristorante Pizzeria Il Poggio,"Strada Cagli Pergola 64, Cagli",Cagli,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+La Nuova Fazenda,"Via Nazionale Urbinate, 201, Cappone, 61022",Cappone,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Ristorante Pizzeria La Tana degli Amici,"Via Giovanni Agnelli, 2, Cartoceto, 61030",Cartoceto,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+L'Artigiano del gluten free,"Via IV Novembre, 1/B, Castelfidardo, 60022",Castelfidardo,Marche,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Officina Ristorante,"Lungomare Sergio Piermanni, Civitanova Marche, 62012",Civitanova Marche,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Ristorante Il Cantuccio,"Via dei Mille, 10, Falconara Marittima, 60015",Falconara Marittima,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Ristorante Pizzeria Da Yankee,"Via Ruggero Ruggeri, 18, Fano, 61032",Fano,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Piadineria da Galiaz (La Sprecata),"Via XXV Aprile, 15, Gabicce Mare",Gabicce Mare,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Giò Pizza e Cucina,"Via Romagna, 115/bis, Gradara, 61012",Gradara,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Mastin Vecchio,"Via Dante Alighieri, 5, Gradara",Gradara,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Ristorante La Casaccia,"Via Monte Formica, 24, Gradara",Gradara,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Mezzometro Jesi,"Via Giacomo Leopardi, 1, Jesi",Jesi,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Osteria Lauretana,"Via Francesco Asdrubali, 62, Loreto, 60025",Loreto,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Osteria dei Fiori,"Via Lauro Rossi, 61, Macerata, 62100",Macerata,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+La Riva da Franco,"Lungomare Colombo C., 180, Marotta, 61032",Marotta,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Pizzeria Capriccio,"Via Santa Maria, 54, Monsano",Monsano,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Il Girasole Ristorante & Braceria,"Via Media, 11, Montemarciano, 60018",Montemarciano,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Ristorante Eugenio,"Via Litoranea, 5, Numana, 60026",Numana,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Bel Sit Pesaro,"Str. Panoramica Adriatica, 161, Pesaro",Pesaro,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Chiccoteca Pesaro,"Viale Antonio Gramsci, 21, Pesaro",Pesaro,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Polo Pasta & Pizza,"Viale della Repubblica, 64, Pesaro",Pesaro,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Ristorante La Locanda del Torrione,"Via Montefeltresca, 193, Pietrarubbia, 61023",Pietrarubbia,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Hotel Giannino,"Viale Cristoforo Colombo, 25, Porto Recanati, 62017",Porto Recanati,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+La Rotonda Ristorante Porto Recanati,"Via delle Nazioni, 27, Porto Recanati, 62017",Porto Recanati,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Ristorante Pinseria Duilio,"Lungomare Antonio Gramsci, Porto San Giorgio, 63822",Porto San Giorgio,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Ciak Brasserie Pizzeria Ristorante,"Via Canada, 16, Porto Sant'Elpidio",Porto Sant'Elpidio,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+La Greppia,"Via Pasubio, 17/19, San Benedetto del Tronto, 63074",San Benedetto del Tronto,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Però - Pizzeria Friggitoria,"Via del Mare, 252, San Benedetto del Tronto, 63074",San Benedetto del Tronto,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+America Graffiti Senigallia,"Lungomare Leonardo da Vinci, 19, Senigallia",Senigallia,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Mezzometro Senigallia,"Lungomare Leonardo da Vinci, 33, Senigallia, 60019",Senigallia,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Piadineria La Gradisca,"P.za Manni, 14, Senigallia, 60019",Senigallia,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Ristorante Pizzeria Al Vicoletto da Michele,"Via Spontini, 64, Senigallia, 60019",Senigallia,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Ristorante Da Giustina,"Via Cave, 1, Sirolo, 60020",Sirolo,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Osteria San Nicola,"Via Flaminia, 1, Tolentino, 62029",Tolentino,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Ristorante da Otello,"Contrada S. Lorenzo, 60, Treia, 62010",Treia,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Amici Miei Ristorante Pizzeria Urbino,"Via Urbinate, 92, Urbino",Urbino,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+La Trattoria del Leone,"Via Cesare Battisti, 5, Urbino, 61029",Urbino,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Ristorante Il Castello,"Via del Poggio, 1, Urbino, 61029",Urbino,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Locanda Montelippo,"Via Canarecchia, 29/31, Vallefoglia",Vallefoglia,Marche,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-marche
+Ristorante Angolo Divino,"Via Alla Bollente, 44, Acqui Terme, 15011",Acqui Terme,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Ristorante La Poligonia,"Via Piacenza, 44, Alessandria, 15121",Alessandria,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Farenheit 451 Ristorante Pizzeria,"Via Cavour, 46, Alpignano, 10091",Alpignano,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Ristorante Paleosette Gluten Free,"Via Paleocapa, 7, Arona, 28041",Arona,Piemonte,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Sorbole!,"Via Torino, 396, Brandizzo, 10032",Brandizzo,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Caffé Verbano,"Piazza Vittorio Emanuele III, 21, Cannobio, 28822",Cannobio,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Ristorante Bar Papà Magiorin,"Via Chiesa, 16, Cantalupa",Cantalupa,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Birra & Farina,"V. Sempione, 88, Castelletto sopra Ticino, 28053",Castelletto sopra Ticino,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Pizzeria Restaurant Compass,"Via Giuseppe Mazzini, 42, Cossato, 13836",Cossato,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Borgo Molinetto,"Via Molinetto, 36, Crodo, 28862",Crodo,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Ristorante Pizzeria Amici Miei,"Strada Regionale 229, 5, Fontaneto d'Agogna",Fontaneto d'Agogna,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Bargiglio Rosso,"Via Garibaldi, 157, Grinzane Cavour, 12060",Grinzane Cavour,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Pizzeria Ristorante Officina Allamano,"Corso C. G. Allamano, 31, Grugliasco, 10095",Grugliasco,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Ristorante Long Jin,"Corso Torino, 48/S, 28100 Novara",Novara,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Ristorante Pizzeria Piramide,"Via XXIII Marzo 1849, 314, Novara, 28100",Novara,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Dinamo Steak House & Music,"V.le Paganini, 5, Oleggio, 28047",Oleggio,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Pomodoro,"Piazza Martiri della Libertà, 4, Omegna, 28887",Omegna,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Emiliana,"Piazza Papa Giovanni XXIII, 26, Pallanza, 28922",Pallanza,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Ristorante Pizzeria L'Escalier,"Via Circonvallazione, 22, Pecetto Torinese",Pecetto Torinese,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Ristorante Lo Scoglio,"Viale Don Minzoni, 1, Prato Sesia, 28077",Prato Sesia,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+2uepuntozero,"Via Piave, 20, Rivoli, 10098",Rivoli,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+M** Bun Rivoli,"Corso Susa, 22, Rivoli",Rivoli,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Pizzeria Ristorante Pizzorante,"Corso Susa, 242, Rivoli",Rivoli,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+The Black Calla,"Via Canton Gurgo, 25 a, Romano Canavese",Romano Canavese,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Ristorante Pizzeria Stella,"Via Carlo Prevignano, 7, San Salvatore Monferrato, 15046",San Salvatore Monferrato,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Da Vincenzo Ristorante Pizzeria,"Via Allione, 14, Savigliano CN",Savigliano,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Rossopomodoro Settimo Torinese,"Via Pietro Mascagni, 11, Settimo Torinese, 10036",Settimo Torinese,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Amici Miei Restaurant,"C.so Vittorio Emanuele II, 94/A, Torino, 10128",Torino,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Flegrea,"Corso Massimo d'Azeglio, 114, Torino, 10126",Torino,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+John Toast,"Via Montebello, 9, Torino, 10124",Torino,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Kipling Restaurant & Wines,"Via Giuseppe Mazzini, 10, Torino, 10123",Torino,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+La Medusa,"Piazza Alberto Pasini, 3, Torino",Torino,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Locanda Del Pentegallo,"Via Alessandro Volta, 3, Torino, 10121",Torino,Piemonte,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+M** Bun,"Via Urbano Rattazzi, 4, Torino, 10123",Torino,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+M** Bun (Corso Siccardi),"Corso Giuseppe Siccardi, 8A, Torino, 10122",Torino,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Pizzeria Da Michi dal 1971,"Via S. Donato, 38/G, 10144 Torino",Torino,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Pizzeria Trattoria Duca 102,"Corso Duca degli Abruzzi, 102, Torino, 10129",Torino,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Poormanger,"Via Maria Vittoria, 36, Torino, 10123",Torino,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Ristorante Mood,"Via Luigi Cibrario, 52/d, Torino, 10143",Torino,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+Antica Osteria il Monte Rosso,"Via Paolo Troubetzkoy, 128, Verbania, 28925",Verbania,Piemonte,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-piemonte
+100METRICUBI,"Largo Martellotta, 50, Alberobello, 70011",Alberobello,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Ristorante Casa Nova,"Via Monte S. Marco, 13, Alberobello, 70011",Alberobello,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Ristorante L'Aratro,"Via Monte S. Michele, 27, Alberobello, 70011",Alberobello,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Ristorante Trullo D'Oro,"Via F. Cavallotti, 27, Alberobello, 70011",Alberobello,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Frulez,"Piazza Umberto I, 14, Bari, 70121",Bari,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+La Cecchina Bari Vecchia,"Piazza Mercantile, 31, Bari, 70121",Bari,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Ristorante Pizzeria Al Raffaello,"Via Principe Amedeo, 222, Bari, 70122",Bari,Puglia,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Nove Radici,"Via Pozzo Traiano, 9, Brindisi, 72100",Brindisi,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Hotel Ristorante Panoramico,"V. Panoramica, 100, Castro, 73030",Castro,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+ConTé,"Via Padre Michele Accolti Gil, 66/68, Conversano",Conversano,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Sapore Perfetto,"Via S. Giacomo, 11, Conversano, 70014",Conversano,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Alter Ego,"Via Antonio Gramsci, 71-73, Foggia",Foggia,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Ristorante pizzeria Pinogiorgio,"Via Nicola Delli Carri, 17, Foggia",Foggia,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+L'Angolo Blu,"Via C. Muzio, 45, Gallipoli, 73014",Gallipoli,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Ristorante Pane Olio e Fantasia,"Piazza della Repubblica, 8, Gallipoli, 73014",Gallipoli,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Al Cantagallo,"Via Molfetta, 18, Giovinazzo, 70054",Giovinazzo,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+La Piccola Rudie,"Via Aldo Moro, 19, Grottaglie, 74023",Grottaglie,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Boccon Divino Lecce,"Via Giuseppe Libertini, 17, Lecce, 73100",Lecce,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Crepes on the road,"Via Salvatore Trinchese, 13, Lecce, 73100",Lecce,Puglia,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Màrgot Gourmet,"Via Giacomo Arditi, 11, Lecce, 73100",Lecce,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Trattoria Fiori di Zucca,"Via Forlanini, 26, Lecce, 73100",Lecce,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Ristorante Osteria Il Rosone,"Via Eroi di Dogali, 6, Locorotondo, 70010",Locorotondo,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Il Vecchio Gazebo,"Via Guglielmo Marconi, 18, Molfetta",Molfetta,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+La Dolce Vita Ristorante,"Largo Giuseppe Garibaldi, 29, Monopoli, 70043",Monopoli,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Pinsotti,"Via S. Caterina, 9, Monopoli, 70043",Monopoli,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Il Gatto Rosso,"Via Giovanni Lanza, 6, Ostuni, 72017",Ostuni,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Horus,"Lungomare Terra D'Otranto, 61, Otranto, 73028",Otranto,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Il Ghiottone,"Via Lungomare Kennedy, 3, Otranto, 73028",Otranto,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Angolo Del Break,"Peschici - Vieste, Peschici, 71010",Peschici,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Il Quadrifoglio - Polignano a Mare,"Via Roma, 33, Polignano a Mare, 70044",Polignano a Mare,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Villa degli Aranci,"Via Caduti di Tutte le Guerre, 5/7, Polignano a Mare, 70044",Polignano a Mare,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Felix Ristorante-Pizzeria,"Via Edmondo De Amicis, 16, Porto Cesareo",Porto Cesareo,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Puertu Picciu,"Piazza Nazario Sauro, 27, Porto Cesareo, 73010",Porto Cesareo,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Ristorante Loquita,"Via Torre, Santa Maria di Leuca, 73040",Santa Maria di Leuca,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Sirò Accento di Gusto,"Piazza Mercato, Via Duca D'Aosta, Sava, 74028",Sava,Puglia,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Ristorante Marco Aurelio,"Via Cavour, 17, Taranto, 74123",Taranto,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Donna Rosa,"Corso Vittorio Emanuele, 138, Trani, 76125",Trani,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Il Melograno,"Via Giovanni Bovio, 189, Trani, 76125",Trani,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Paninart Trani,"Via Statuti Marittimi, 80, Trani, 76125",Trani,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Ristorante Fefino,"Via M. Pagano, 176/178, Trani, 76125",Trani,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+La Cistareddha,"Via Marina Serra, 44, Tricase, 73039",Tricase,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Borgo Antico,"Via Cesare Battisti, 11, Vieste, 71019",Vieste,Puglia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-puglia
+Azienda Agrituristica Sa Mandra,"Strada Provinciale 44, Alghero, 07041",Alghero,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Dèmodè Beef Bistrot Alghero,"Via Vittorio Veneto, 2, Alghero, 07041",Alghero,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Ichnos Food & Pizza,"Via Don Minzoni, 102, Alghero, 07041",Alghero,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+L'Antica Fortezza,"Via Vittorio Emanuele II, 93, Alghero, 07041",Alghero,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Miramare,"Piazza Sulis, 20, Alghero, 07041",Alghero,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Ristorante Fronte Mare,"Via Lido, 2, Alghero, 07041",Alghero,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Ristorante Gioberti,"Via Gioberti, 40, Alghero, 07041",Alghero,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Ristorante Pizzeria Aragon,"Via Antonio Gramsci, 8, Alghero, 07041",Alghero,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+I Tre Mori Ristorante pizzeria,"Via Antonio Gramsci, 28, Bari Sardo, 08042",Bari Sardo,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Ristorante Pizzeria al Gambero Rosso,"Via Nazionale, 12, Bosa, 09089",Bosa,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+La Lira - Pizza and Meat,"Viale la Plaia, 18, Cagliari, 09123",Cagliari,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+New My Flower,"Via Pietro Cavaro, 35/41, Cagliari, 09131",Cagliari,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Panefratteria Cagliari,"Via Domenico Alberto Azuni, 40, Cagliari, 09124",Cagliari,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Ristorante Pizzeria Pizza Folle,"Via Campidano, 1, Castiadas, 09040",Castiadas,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Ristorante Pizzeria San Francisco,"Via Magellano, 8/A, Dorgali, 08022",Dorgali,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Ristorante Pizzeria Al Belvedere,"Via Libertà, 63, Golfo Aranci, 07020",Golfo Aranci,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Ristorante Pizzeria Baddy's,"Via Cappuccini, 16, Iglesias, 09016",Iglesias,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+L'Ostrica,"Via Nazario Sauro, 90, La Caletta, 08029",La Caletta,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Ristorante Pizzeria Roby's,"Via Amendola, 2B, La Maddalena, 07024",La Maddalena,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Be Different Ristorante Pizzeria,"Via Dettori, 10b, Olbia, 07026",Olbia,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Pizzeria Dadino,"Via Goffredo Mameli, 50, Olbia, 07026",Olbia,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Restaurant Be free 100% Gluten free,"Via Gabriele d'Annunzio, 89, Olbia, 07026",Olbia,Sardegna,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Ristopizzeria Black Bull,"Via Pisa, 18/20, Olbia, 07026",Olbia,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Pane e Olio Ristorante Pizzeria,"Via Giovanni XXIII, 13/A, Oristano, 09170",Oristano,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Ristorante Pizzeria Pepenero Oristano,"Via Episcopio, 14, Oristano, 09170",Oristano,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Sa Pedrera ristorante pizzeria,"Viale S. Martino, 9, Oristano, 09170",Oristano,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Trattoria Bar Manu',"Piazza del Popolo, 17, Orosei, 08028",Orosei,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Ristorante Pizzeria Sa Pinta,"Viale Razzoli, 2, Palau, 07020",Palau,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Myrto Ristorante Pizzeria Gourmet,"Via Aga Khan, 1, Porto Cervo, 07021",Porto Cervo,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+La Rosa dei Venti Porto Rotondo,"Via Porto Rotondo, 62, Porto Rotondo, 07026",Porto Rotondo,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+L'M Ristorante,"Via Zara, 18, San Pantaleo, 07026",San Pantaleo,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+La Vecchia Metropizzeria,"Via Calangianus, 8, San Teodoro, 07052",San Teodoro,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Pizzeria Ristorante Dolly,"Via della Rinascita, 26, Sant'Antioco, 09017",Sant'Antioco,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Ristorante Pizzeria Renzo & Rita,"Via Nazionale, 42, Sant'Antioco, 09017",Sant'Antioco,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Bakkus,"V. Giovanni Maria Angioy, 6, Sassari",Sassari,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Pizzeria La Roccia,"Via Predda Niedda, 13, Sassari, 07100",Sassari,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Ristorante Pizzeria Tiffany,"Via Carlo Felice, 33, Sassari, 07100",Sassari,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Samadrighe,"Via Milano, 5, Sassari, 07100",Sassari,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Le Terrazze,"Viale Europa, 3, Tortolì, 08048",Tortolì,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Pizzeria da Scattu,"Via Monsignor Virgilio, 36, Tortolì, 08048",Tortolì,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Il Salvagente Ristorante Pizzeria,"Via Umberto I, 114, Villasimius, 09049",Villasimius,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+Sa Morisca Ristorante Pizzeria,"Viale Matteotti, 7/9, Villasimius, 09049",Villasimius,Sardegna,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sardegna
+La Caverna Del Mastro Birraio,"Via Sclafani, 40/bis, Acireale, 95024",Acireale,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Pizzeria Le Quattro Stagioni,"Via Marchese di Sangiuliano, 53/57, Acireale, 95024",Acireale,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Gustissimo,"Via Imera, 225, Agrigento, 92100",Agrigento,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Le Bontà Senza Glutine Bagheria,"Via Monsignore F. Speciale, 8, Bagheria, 90011",Bagheria,Sicilia,only,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+IL Torrente Ristorante Pizzeria,"Via Torrente Forno, 54, Capo d'Orlando, 98071",Capo d'Orlando,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Pizza & Sfizi - Capo d'Orlando,"Piazza Duca degli Abruzzi, 28, Capo d'Orlando, 98071",Capo d'Orlando,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Grani da Re - Pizzeria & Ristorante,"Via Giacomo Medici, 30, Castellammare del Golfo, 91014",Castellammare del Golfo,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Acido Lattico,"Via E. A. Pantano, 82, Catania, 95129",Catania,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Al Vicolo Pizza&Vino,"Via del Colosseo, 5/7, Catania, 95124",Catania,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Arancinissimi & Cannolissimi,"Piazza Michelangelo Buonarroti, 21, Catania, 95128",Catania,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Carboni Ardenti,"Via Cifali, 108, Catania, 95123",Catania,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Cuore Fresco Catania (Piazza Duomo),"Via Erasmo Merletta, 13, Catania, 95129",Catania,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Due Pistacchi Restaurant,"Via Plebiscito, 893, Catania, 95124",Catania,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Easy Bistrot Glutenfree,"Piazza Carlo Alberto, 15, Catania, 95131",Catania,Sicilia,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Glutine...? NO grazie,"Via Nuovalucello, 156, Catania, 95126",Catania,Sicilia,only,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+La Cucina Dei Colori,"Via S. Michele, 9, Catania, 95131",Catania,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Le Bontà Senza Glutine Catania,"Via Galermo, 300, Catania, 95123",Catania,Sicilia,only,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Sette Più,"Via Sant'Euplio, 78, Catania, 95124",Catania,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Antares,Cefalù,Cefalù,Sicilia,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Bastione & Costanza,"Piazza Francesco Crispi, 13, Cefalù, 90015",Cefalù,Sicilia,yes,no,,Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Cannolì,Cefalù,Cefalù,Sicilia,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Lievita Cucina Terra Mare,Cefalù,Cefalù,Sicilia,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+La Pentolaccia,"Via Gian Filippo Guarnotti, 17, Erice, 91016",Erice,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Zero Glutine Bakeri,"Via Ruggero I, 90, Giarre, 95014",Giarre,Sicilia,only,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+L'Abbuffata,"SC Gaddimeli, 25, Marina di Ragusa, 97100",Marina di Ragusa,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Pizzika,"Via Regione Siciliana, 14, Mascalucia, 95030",Mascalucia,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Antenati,"Corso Cavour, 99, Messina, 98122",Messina,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Pizzeria Costa,"Piazza XXV Aprile, 98121 Messina ME",Messina,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Osteria dei Sapori Perduti,"Corso Umberto I°, 230, Modica, 97015",Modica,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Putia Del Coppo Street Food,"Corso Umberto I, 197, Modica, 97015",Modica,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+7+ Nicolosi Ristorante Pizzeria,"Viale della Regione, 7/A, Nicolosi",Nicolosi,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+PuntoICS Pizzeria Ristorante Nicolosi,"Via Etnea, 93/95, Nicolosi, 95030",Nicolosi,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+"Scorzonera, Nicolosi","Viale della Regione, 12, Nicolosi, 95030",Nicolosi,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Putia del Coppo,"Corso V. Emanuele, 105, Noto, 96017",Noto,Sicilia,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Donna Rosa e Donna Rosa Home,"Via Roma, 27, Oliveri, 98060",Oliveri,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Billy's food hamburgeria,"Via Piano di Gallo 6, Palermo",Palermo,Sicilia,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+BurgerPizza Viale Piemonte,"Viale Piemonte, 58, Palermo, 90144",Palermo,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Ciccio's Burger glutenfree,"Via Principe di Paternò 15, Palermo",Palermo,Sicilia,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+FUD bottega sicula,"Piazza Olivella 4, Palermo",Palermo,Sicilia,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Fúnnaco PizzaLab,"Via Pantelleria, 19, Palermo, 90133",Palermo,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Gelateria Al Cassaro,"Via Vittorio Emanuele 214, Palermo",Palermo,Sicilia,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Hobento Porta Felice,"Via Butera 3, Palermo",Palermo,Sicilia,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+No Gluten Bakery,"Via Simone Cuccia 38, Palermo",Palermo,Sicilia,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Osteria Ballarò,"Via Calascibetta 25, Palermo",Palermo,Sicilia,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Panificio Delizie Senza Glutine,"Via Goethe, 21, Palermo, 90138",Palermo,Sicilia,only,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Pokè Hawaiian Taste,"Piazza San Francesco di Paola 34, Palermo",Palermo,Sicilia,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Sbam Ristorante family friendly,"Via B. Verina 38, Palermo",Palermo,Sicilia,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Scjavúru Restaurant & Pizza,"V. Principe di Belmonte, 83, Palermo, 90139",Palermo,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Timilia,"Via Maqueda, 221, Palermo, 90133",Palermo,Sicilia,yes,no,,Atly + Glutenfree4sisters (blog),https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Profumo di pane,Partinico,Partinico,Sicilia,yes,no,,Glutenfree4sisters (blog),https://www.glutenfree4sisters.it/2024/03/25/palermo-senza-glutine/
+Cuccagna In Ragusa,"Via Mariano Rumor, 8, Ragusa",Ragusa,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+That's a Moro,"Largo Camerina, 5, Ragusa, 97100",Ragusa,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Il Giardino di Gnà Sara,"Via San Vito Sardo, 80, 91010 San Vito Lo Capo TP",San Vito Lo Capo,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Pizzeria Da Salvo,"Via Regina Margherita, 49, San Vito Lo Capo, 91030",San Vito Lo Capo,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Ristorante Dal Cozzaro,"Via Savoia, 19, San Vito Lo Capo, 91030",San Vito Lo Capo,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Moscabianca,"Corso Mazzini, 36, Scicli, 97018",Scicli,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Gran Caffe del Duomo,"Piazza Duomo, 18/19, Siracusa, 96100",Siracusa,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+"La Sciccheria - Ristorante, Pizzeria","Via Saverio Landolina, 14, Siracusa, 96100",Siracusa,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Licchio's Coffee&food,"Largo Santa Caterina, 7, Taormina, 98039",Taormina,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Osteria Sànicolò Pizzeria Taormina,"Piazza Duomo, 3/5, Taormina, 98039",Taormina,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Ristorante Pizzeria Porta Messina,"Largo Giove Serapide, 4, Taormina, 98038",Taormina,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+stritFUD,"Via G. di Giovanni, 23, Taormina, 98039",Taormina,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Villa Zuccaro Pizzeria Taormina,"Piazza Carmine, 5, Taormina, 98039",Taormina,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Al Buon Gusto,"Via Benedetto Saputo, 113, Terrasini, 90049",Terrasini,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Che Pizza!,"Via Riccardo Passaneto, 64, Trapani, 91100",Trapani,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Ristorante La Perla,"Lungomare Dante Alighieri, 18, Trapani, 91100",Trapani,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-sicilia
+Arte Pizza,"Via Etnea, 46, Tremestieri Etneo, 95030",Tremestieri Etneo,Sicilia,yes,no,,Atly,https://www.atly.com/best/gluten-free/pizza-italy-sicilia
+Ristorante Pizzeria Piccola Oasi,"Piazza della Repubblica, 70, Arbia, 53041",Arbia,Toscana,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Crepes de Lune,"Via de' Redi, 7, Arezzo, 52100",Arezzo,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Ristorante Pizzeria Acquamatta,"Via Barberinese, 157, Campi Bisenzio, 50013",Campi Bisenzio,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Ristorante Il Tiramestoli,"Località Carbonifera, 4, Carbonifera, 57025",Carbonifera,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Ristorante la Fortezza,"Via del Recinto, 1/3, Castiglione della Pescaia, 58043",Castiglione della Pescaia,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Ristorante Bisori,"Viale della Vittoria, 4, Cecina, 57023",Cecina,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Ristorante Trattoria Pizzeria Il Cedrino,"Via Aurelia Sud, 30, Cecina, 57023",Cecina,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Ciro and Sons,"Via del Giglio, 28/r, Firenze, 50123",Firenze,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Dispensa Verace,"Via S. Donato, 1/13, Firenze, 50127",Firenze,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Mama Eat Firenze,"Via dell'Acqua, 2, Firenze, 50122",Firenze,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Osteria dello Sgrano glutenfree,"Via dei Benci, 30r, Firenze, 50122",Firenze,Toscana,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Pizzaman,"Via del Sansovino, 191, Firenze, 50142",Firenze,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Pizzeria La Luna Via Gioberti,"Via Vincenzo Gioberti, 93R, Firenze, 50121",Firenze,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Ristorante Buca Niccolini,"Via Ricasoli, 5, Firenze, 50122",Firenze,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Ristorante Quinoa,"Vicolo di Santa Maria Maggiore, 1, Firenze, 50123",Firenze,Toscana,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Sgrano,"Via dei Neri, 49r, Firenze, 50122",Firenze,Toscana,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Il Carrettino 100% senza glutine,"Via Bengasi, 7, Grosseto, 58100",Grosseto,Toscana,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Manalù - Bistrot & Bakery Lab,"P.za Elia Benamozegh, 15, Livorno, 57125",Livorno,Toscana,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Porto di Mare,"Viale Italia, 89, Livorno, 57126",Livorno,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Siamo Fritti,"Via del Cardinale, 32, Livorno, 57123",Livorno,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Gli Orti di Via Elisa,"Via Elisa, 17, Lucca, 55100",Lucca,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Pizzeria Felice di Antonio Lavorini,"Via Castruccio Buonamici, 352, Lucca, 55100",Lucca,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Trattoria Pizzeria Da Gherardo Lucca,"Piazza dell'Anfiteatro, 9, Lucca, 55100",Lucca,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Ristorante Bologna,"Via delle Case Nuove, 71, Marina di Campo, 57034",Marina di Campo,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Grano Libero Ristorante senza Glutine,"Via dei Mille, 7/a, Pisa, 56126",Pisa,Toscana,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Il Prosciuttaio,"Via del Carmine, 30, Pisa, 56125",Pisa,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+ArteGrill ArtePasta ArtePizza,"Via Firenze, 44, Pontedera, 56025",Pontedera,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Ristorante Pizzeria Antichi Sapori,"Via Vincenzo da Filicaia, 40/a, Prato, 59100",Prato,Toscana,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Ristorante Stella Marina,"Via del Mare, 13, Procchio, 57030",Procchio,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Il Feudo,"Via di Berignano, 58, San Gimignano, 53037",San Gimignano,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Verderame - Ristorante Pizzeria,"Via Lucchese, 160, Sesto Fiorentino, 50019",Sesto Fiorentino,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Da Poldo Food & Love - Siena,"Via della Sapienza, 45, Siena, 53100",Siena,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Osteria il Ghibellino,"Via dei Pellegrini, 26, Siena, 53100",Siena,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Ristorante San Domenico,"Via Camporegio, 17, Siena, 53100",Siena,Toscana,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Ristorante La Posteria,"Via S. Francesco, 99, Viareggio, 55049",Viareggio,Toscana,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-toscana
+Pizzeria Ristorante al Fiume,"Piazza Italia, 17, Arco, 38062",Arco,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Comparsa Pizzeria con Birrificio,"Via Targa, 75, Baselga di Pinè, 38042",Baselga di Pinè,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Ristorante Cibus,"Via Marie Curie, 13, Bolzano, 39100",Bolzano,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Walther's,"Piazza Walther, 6/2, Bolzano, 39100",Bolzano,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Hotel Drumlerhof,"Via del Municipio, 6, Campo Tures, 39032",Campo Tures,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Ristorante Pizzeria All'Antica Segheria,"Via Campiglio, 2, Carisolo, 38080",Carisolo,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Pizzeria Ristorante Genzianella,"Via Zurlon, 1, Cavedine, 38073",Cavedine,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Pizzeria Ristorantino Flamingo,"Via Romana, 1, Cles",Cles,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Pizzeria Fornella - Corvara,"Strada Rütort, 1, Corvara, 39033",Corvara,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Osteria La Spléuza Cucina & Pizza,"V. Nazionale, 1345, Dimaro",Dimaro,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Ristorante La Stua,"Via Cesare Battisti, 62, Levico Terme, 38056",Levico Terme,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Restaurant Pizzeria Blumau,"Via Roma, 45, Merano, 39012",Merano,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Römerkeller Meran,"Via Portici, 107, Merano, 39012",Merano,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Pizzeria Lo Sfizio,"Piaz de Ramon, 32, Moena, 38035",Moena,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Il Cantuccio Peio,"Via del Fontanino, 23, Peio Fonti, 38024",Peio Fonti,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Antiche Contrade Ristorante Pizzeria,"Via al Lago, 11, Pergine Valsugana",Pergine Valsugana,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Pizzeria Don Pedro,"Via Cesare Battisti, 138, Ponte Arche, 38077",Ponte Arche,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Ristorante Pizzeria Il Caminetto,"Via Lungo Canali, 29, Primiero San Martino di Castrozza, 38054",Primiero San Martino di Castrozza,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Hotel Petrus,"Via Reinthal, 11, Riscone, 39031",Riscone,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Bella Napoli Riva,"Via Diaz, 29, Riva del Garda, 38066",Riva del Garda,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Ristorante la Colombera,"Via Rovigo, 30, Riva del Garda, 38066",Riva del Garda,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Ristorante Pizzeria Leon D'oro Riva,"Via Fiume, 28, Riva del Garda, 38066",Riva del Garda,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+La Reina Pepiada Foodtruck,"Via del Macello, Rovereto, 38068",Rovereto,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Pizzeria Ristorante Botti,"Corso Verona, 76, Rovereto, 38068",Rovereto,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Ladin Restaurant,"S.da de Piazedela, 9, San Giovanni di Fassa, 38036",San Giovanni di Fassa,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Ristorante Pizzeria Le Giare,"Piazza del Malgher, 20, San Giovanni di Fassa, 38036",San Giovanni di Fassa,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Pizzeria Petra,"Strada Val Pusteria, 16, San Sigismondo, 39030",San Sigismondo,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Pizzeria Ristorante Da Arnold's,"Str. Catarina Lanz, 65, San Vigilio di Marebbe, 39030",San Vigilio di Marebbe,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Restaurant Freina,"Str. Freina, 23a, Selva di Val Gardena, 39048",Selva di Val Gardena,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Hotel Villa Madonna - Ristorante,"Via Henrik Ibsen, 29, Siusi allo Sciliar, 39040",Siusi allo Sciliar,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+La Trattoria Tesero,"Via Stazione, 4, Tesero, 38038",Tesero,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Forsterbräu Trento,"Via Paolo Oss-Mazzurana, 38, Trento, 38122",Trento,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Ristorante Pizzeria Bouganville,"Via Francesco Petrarca, 1/4, Trento, 38122",Trento,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Ristorante Pizzeria Chistè Trento,"Via delle Orne, 4, Trento, 38122",Trento,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Restaurant Bar Pizzeria Christl,"Via Kerla, 1/a, Valdaora di Mezzo, 39030",Valdaora di Mezzo,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Il Giardino delle Spezie,"Via Nazionale, 93, Vallelaghi, 38096",Vallelaghi,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Gasthof Pizzeria Sterzingerhof,"Via Geizkofler, 15, Vipiteno, 39049",Vipiteno,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Restaurant Pizzeria Kolping,"Città Nuova, 24, Vipiteno, 39049",Vipiteno,Trentino-Alto Adige,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-trentino-alto-adige
+Il Baccanale,"Via del Comune Vecchio, 2, Assisi, 06181",Assisi,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+La Lanterna Ristorante Pizzeria,"Via S. Rufino, 39, Assisi, 06181",Assisi,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Nonna Nini,"Via S. Rufino, 4, Assisi, 06181",Assisi,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Pizzeria Ristorante Il Duomo,"Via Porta Perlici, 11, Assisi, 06181",Assisi,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Ristorante Pizzeria Il Menestrello,"Via S. Gregorio, 1, Assisi, 06181",Assisi,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Trattoria Degli Umbri,"Piazza del Comune, 40, Assisi, 06181",Assisi,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Il Caminetto Campello,"Viale Fonti del Clitunno, 13, Campello sul Clitunno, 06042",Campello sul Clitunno,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Trattoria Il Grottino da Orlando,"Via Roma, 18, Cascia, 06043",Cascia,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Il Sesto Canto,"Via Achille Grandi, 707, Città di Castello, 06012",Città di Castello,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Trattoria Lea,"Corso Cavour, 8F, Città di Castello, 06012",Città di Castello,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Pizzeria Longevia Perugia,"Via Amilcare Ponchielli, 6, Corciano, 06073",Corciano,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Sglù - Gusto senza glutine,"Via Sandro Pertini, 1, Corciano, 06073",Corciano,Umbria,only,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Cuore Piccante,"Via Garibaldi, 73/75, Foligno",Foligno,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+MenteLocale,"Via Madrid, 7, Foligno, 06034",Foligno,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Ristorante MeTeMagno Foligno,"Piazza Don Giovanni Minzoni, 1-3, Foligno, 06034",Foligno,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Agriturismo Villa Dama,"Torre dell'Olmo, 10, Gubbio, 06024",Gubbio,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Ristorante alla Balestra,"V. Repubblica, 41, Gubbio, 06024",Gubbio,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Ristorante al Sottobosco,"Via del Quadrifoglio, 12/A, Magione",Magione,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Hosteria Mattta La Piccola,"Via Umberto I, 36, Marsciano",Marsciano,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Enoteca L'Alchimista,"Piazza del Comune, 14, Montefalco, 06036",Montefalco,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+L'ape regina,"Via Perugia, 18, Monteleone d'Orvieto, 05017",Monteleone d'Orvieto,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Granaro Del Monte Restaurant,"Via Vittorio Alfieri, 12, Norcia, 06046",Norcia,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Restaurant Trattoria Dei Priori,"Via Meggiana, 23, Norcia",Norcia,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Antica Cantina,"Piazza Monaldeschi, 18, Orvieto, 05018",Orvieto,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Antico Bucchero,"Via dei Cartari, 4, Orvieto, 05018",Orvieto,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Il Malandrino Bistrot,"Via Giuseppe Garibaldi, 20, Orvieto, 05018",Orvieto,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+La Buca di Bacco di Edy,"Corso Cavour, 299/301, Orvieto, 05018",Orvieto,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Gatto Nero,"Via della Pallotta, 18, Perugia, 06126",Perugia,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Il Moderno - Ristorante Perugia centro,"Via del Carmine, 1, Perugia, 06122",Perugia,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+L'Officina,"Borgo XX Giugno, 56, Perugia, 06121",Perugia,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+La Taverna Perugia,"Via delle Streghe, 8, Perugia, 06123",Perugia,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Non C'era & La Luna nel Pozzo,"Str. Settevalli, 838, Perugia, 06129",Perugia,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Ristorante Il Giurista,"Via Bartolo, 30, Perugia, 06122",Perugia,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Tankard Pizza & Food - Perugia,"Viale Roma, 6, Perugia, 06121",Perugia,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Trattoria Teresa,"Via del Porto, 27, Piediluco, 05100",Piediluco,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+La Locanda dei Golosi,"Strada Eugubina, 225, Pieve Pagliaccia",Pieve Pagliaccia,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Ristorante Pizzeria zero7cinque Lago,"Via della Concordia, 28, San Feliciano, 06063",San Feliciano,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Ristorante Il Covo del contrabbandiere,"Via della Repubblica, 4, San Giustino",San Giustino,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Umami beer,"Via Los Angeles, 145, Santa Maria degli Angeli",Santa Maria degli Angeli,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+La Cantina di Spello,"Via Cavour, 2, Spello, 06038",Spello,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+9cento,"Corso Giuseppe Garibaldi, 58, Spoleto",Spoleto,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Silver Spuleti,"Via Felice Cavallotti, 1, Spoleto, 06049",Spoleto,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Osteria La Cascata,"Strada Statale Valnerina, 46, Terni, 05100",Terni,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Ristorante Pizzeria Cavour,"Corso Cavour, 21, Todi, 06059",Todi,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Osteria la Pergola,"Via Ritorta, 7, Tuoro sul Trasimeno, 06069",Tuoro sul Trasimeno,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Ristorante Pizzeria Il Vecchio Granaio,"Vocabolo Busterna - Calzolaro, Umbertide, 06019",Umbertide,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Tankard Pizza & Food - Umbertide,"Via Ruggero Grieco, Umbertide",Umbertide,Umbria,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-umbria
+Ristorante Pizzeria La Sfera,"Via Valpolicella, 21, Arbizzano, 37024",Arbizzano,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Pizzeria Magia,"Via Trento e Trieste, 31, Asiago, 36012",Asiago,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Pizzeria Ristorante AL RIO,"Piazza Rizzardi, 1, Auronzo di Cadore, 32041",Auronzo di Cadore,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Biri,"Via Solferino, 13, Bardolino, 37011",Bardolino,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Ristorante Lunico,"Via Nicolò Copernico, 2, Bardolino, 37011",Bardolino,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Pizzeria Amore,"Viale delle Costellazioni, 15, 30020 Bibione VE",Bibione,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Spaghetti Haus bibione,"Via Andromeda, 107, Bibione, 30028",Bibione,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Pizzeria Trattoria Silvio,"Via I. Bordin, 39, Cadoneghe, 35010",Cadoneghe,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Ristorante Pizzeria Capitel Brinchi,"Via del Capitello, 19, Caluri, 37069",Caluri,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Pizzeria TNT,"Viale Santa Margherita, 63/1, Caorle, 30021",Caorle,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Pizzeria Ristorante La Rosa dei Venti,"Via Maggiore G. Piovesana, 13/E, Conegliano, 31015",Conegliano,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Pizzeria Ristorante La Zangola,"Via Rio, 27, Cornedo Vicentino, 36073",Cornedo Vicentino,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Atmosphera,"Via Bafile, 274, Lido di Jesolo, 30016",Lido di Jesolo,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Ristorante Frontemare,"Via Bafile, Lido di Jesolo, 30017",Lido di Jesolo,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Ristorante Pizzeria DA GIGI,"Via Gardesana, 214, Malcesine, 37018",Malcesine,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Al Bivio degli Artisti,"Via Cà Bembo, 38, Martellago, 30030",Martellago,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+C'è o non C'è,"V. Pietro Bembo, 149, Padova, 35124",Padova,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Cocò KM0 Restaurant & Pizza,"Via Vigonovese, 79/A, Padova, 35127",Padova,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Ristorante Pizzeria Al Carmine,"Piazza Petrarca, 8, Padova, 35137",Padova,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Settimo Cielo,"Via Enrico Bernardi, 1, Pescantina, 37026",Pescantina,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Pizzeria Ristorante Al Ponte,"Via Roma, 37, Ponte San Nicolò, 35020",Ponte San Nicolò,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Mardignon Pizza & Cucina,"Via Veneto, 96, Romano d'Ezzelino, 36060",Romano d'Ezzelino,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Ristorante Pizzeria Ezzelino,"SP248, 42, 31020 San Zenone degli Ezzelini TV",San Zenone degli Ezzelini,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Al Vecio Canton,"Rugagiuffa, 4738/A, Venezia, 30122",Venezia,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Malibran Restaurant & Pizzeria,"Cannaregio, 5886, Venezia, 30121",Venezia,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Ostaria Antico Dolo,"Ruga Rialto, 778, Venezia, 30175",Venezia,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Osteria Al Pozzo Roverso,"Rugagiuffa, 4829, Venezia, 30122",Venezia,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Ristorante Al Giardinetto da Severino,"Salizada Zorzi, 4928, Venezia, 30122",Venezia,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Ristorante Da Poggi,"Rio Terà de la Maddalena, 2103, Venezia, 30121",Venezia,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Ristorante Due Fratelli,"Rio Terà Farsetti, 1836, Venezia, 30100",Venezia,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Ristorante Pizzeria Al Fapanni 30,"Via Francesco Scipione Fapanni, 30, Venezia, 30174",Venezia,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Trattoria Al Gazzettino,"C. de Mezzo, 4997, Venezia, 30124",Venezia,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Trattoria Da Gigi,"Salizada S. Lio, 5410, Venezia, 30122",Venezia,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Trattoria Povoledo Venezia,"Fondamenta Cannaregio, 122/q, Venezia, 30121",Venezia,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Corte Farina Ristorante Pizzeria,"Volto corte farina, 4A, Verona, 37121",Verona,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Osteria Il Bertoldo,"Vicolo Cadrega, 2a, Verona, 37121",Verona,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Ristorante Pizzeria La Costa in Bra,"P.za Bra, 2, Verona, 37121",Verona,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Trattoria Pizzeria Impero Verona,"P.za dei Signori, 8, Verona, 37121",Verona,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
+Pizzeria Europa,"Via Dalmazia, 120, Vittorio Veneto, 31029",Vittorio Veneto,Veneto,yes,no,,Atly,https://www.atly.com/best/gluten-free/restaurant-italy-veneto
