@@ -261,6 +261,8 @@ T.push = async (el) => {
         <label class="row" style="gap:6px"><input type="checkbox" id="pu-later" style="width:auto"> Programma</label><input type="datetime-local" id="pu-when" class="hide" style="width:auto"></div>
       <div class="card" style="margin:12px 0;max-width:380px;background:var(--card2)"><div class="mut">Anteprima</div><div class="row" style="align-items:flex-start;gap:10px;margin-top:6px"><div class="logo" style="width:30px;height:30px;font-size:15px;border-radius:8px">C</div>
         <div><b id="pv-t">Titolo</b><div id="pv-b" class="mut" style="color:var(--ink)">Testo della notifica</div></div></div></div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px"><span class="muted">Modelli:</span>
+        <button class="grey" type="button" data-modello="ingr">Campagna ingredienti</button><button class="grey" type="button" data-modello="ingr-sg">Settimana dei prodotti senza glutine</button></div>
       <button class="green" id="pu-send">Invia</button></div>
     <div class="card"><h2>Inviate e programmate</h2><table><tr><th>Quando</th><th>Notifica</th><th>A chi</th><th>Stato</th><th></th></tr>${(storia || []).map((p) => `<tr><td>${dt(p.send_at)}</td><td><b>${esc(p.title)}</b><div class="mut">${esc(p.body)}</div></td>
       <td>${AUD[p.audience] || (p.audience === 'utente' ? 'Utenti scelti' : p.audience)}${p.platform ? ' · ' + p.platform : ''}</td><td>${p.sent_at ? `<span class="pill ok">inviata a ${p.sent_count ?? 0}</span>` : '<span class="pill">programmata</span>'}</td>
@@ -276,7 +278,16 @@ T.push = async (el) => {
     const r = await fnCall('admin-push', { action: 'send', title, body, audience: $('pu-a').value, platform: $('pu-p').value || null, send_at }).catch(() => ({}));
     toast(r.scheduled ? 'Notifica programmata' : r.ok ? `Inviata a ${r.sent} telefoni su ${r.tokens}` : 'Errore: ' + (r.error || 'invio non riuscito')); T.push(el);
   };
-  el.onclick = async (e) => { const b = e.target.closest('button[data-del]'); if (!b) return; await sb.from('scheduled_push').delete().eq('id', b.dataset.del); toast('Annullata'); T.push(el); };
+  // Modelli pronti: campagne per completare gli ingredienti (la notifica apre "Completa i prodotti" solo se l'app gestisce il link)
+  const MODELLI = {
+    ingr: ['Ci aiuti a completare i prodotti?', 'Molti prodotti non hanno ancora gli ingredienti. Se ne hai uno in casa, apri Altro → Community → Completa i prodotti: basta una foto dell\'etichetta.'],
+    'ingr-sg': ['Settimana dei prodotti senza glutine', 'Questa settimana completiamo insieme i prodotti senza glutine più cercati: li trovi in Altro → Community → Completa i prodotti. Grazie!'],
+  };
+  el.onclick = async (e) => {
+    const m = e.target.closest('button[data-modello]');
+    if (m) { const [t, b] = MODELLI[m.dataset.modello]; $('pu-t').value = t; $('pu-b').value = b; pv(); return; }
+    const b = e.target.closest('button[data-del]'); if (!b) return; await sb.from('scheduled_push').delete().eq('id', b.dataset.del); toast('Annullata'); T.push(el);
+  };
 };
 
 // ---------------------------------------------------------------------------------------------
