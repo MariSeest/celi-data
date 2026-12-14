@@ -186,7 +186,7 @@ const show = (id) => ['s-email', 's-mfa', 's-panel'].forEach((s) => $(s).classLi
 const dt = (s) => (s ? new Date(s).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' }) : '');
 const rpc = async (fn, args) => { const { data, error } = await sb.rpc(fn, args); if (error) { toast(error.message === 'non_autorizzato' ? 'Non autorizzato' : error.message); throw error; } return data; };
 const MOTIVI = { offensivo: 'Offensivo', spam: 'Spam', falso: 'Falso', dati_personali: 'Dati personali', altro: 'Altro' };
-const DOVE = { product_review: 'Recensione prodotto', venue_review: 'Recensione locale', recipe: 'Ricetta' };
+const DOVE = { product_review: 'Recensione prodotto', venue_review: 'Recensione locale', recipe: 'Ricetta', domanda: 'Domanda (Chiedi)', risposta: 'Risposta (Chiedi)' };
 const scala = (n) => (n >= 7 ? 365 : n === 6 ? 90 : n === 5 ? 30 : n === 4 ? 10 : n === 3 ? 1 : 0);
 
 // ---- Tema: automatico → chiaro → scuro (salvato nel browser) ----

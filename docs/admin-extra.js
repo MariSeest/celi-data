@@ -57,7 +57,7 @@ setTimeout(moreCounts, 2500); setInterval(moreCounts, 60000);
 // ---------------------------------------------------------------------------------------------
 // P17 Ultimi contenuti pubblicati
 // ---------------------------------------------------------------------------------------------
-const KIND = { product_review: 'Recensione prodotto', venue_review: 'Recensione locale', recipe: 'Ricetta' };
+const KIND = { product_review: 'Recensione prodotto', venue_review: 'Recensione locale', recipe: 'Ricetta', domanda: 'Domanda (Chiedi)', risposta: 'Risposta (Chiedi)' };
 T.cont = async (el) => {
   loading(el);
   const list = await rpc('admin_recent_content', { p_limit: 80 });
