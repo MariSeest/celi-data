@@ -3,8 +3,7 @@ Dati aperti di Celì, tre comandi (variabili SUPABASE_URL e SUPABASE_SECRET_KEY)
 
   python scripts/dati_aperti.py api         -> docs/api/registro.json e registro-variazioni.json (API pubblica, file statici)
   python scripts/dati_aperti.py report 2026 -> docs/report/2026/index.html (report annuale sui dati)
-  python scripts/dati_aperti.py off         -> manda a Open Food Facts i dati confermati che lì mancano
-                                               (servono anche OFF_USER e OFF_PASSWORD di un account Open Food Facts)
+  python scripts/dati_aperti.py off         -> DISATTIVATO: non manda più nulla a Open Food Facts
 """
 import datetime, html, json, os, pathlib, sys, time
 import requests
@@ -71,6 +70,8 @@ def report(anno):
 
 
 def off():
+    # Spento il 14/12/2026: i dati della community e le correzioni restano solo nel database di Celì.
+    print('Invio a Open Food Facts disattivato: il database di Celì non viene condiviso'); return
     user, pw = os.environ.get('OFF_USER'), os.environ.get('OFF_PASSWORD')
     if not user or not pw:
         print('OFF_USER e OFF_PASSWORD non impostati: niente da fare'); return

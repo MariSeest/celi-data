@@ -1,15 +1,14 @@
-# Dati aperti di Celì: API pubblica del Registro (ogni lunedì), restituzione a Open Food Facts (il 1° del mese)
-# e report annuale (a mano, da Actions → Dati aperti → Run workflow). Gratis su GitHub Actions.
+# Dati aperti di Celì: API pubblica del Registro (ogni lunedì) e report annuale (a mano, da Actions → Dati aperti →
+# Run workflow). Gratis su GitHub Actions. L'invio dei dati a Open Food Facts è spento: il database resta di Celì.
 name: Dati aperti
 
 on:
   schedule:
     - cron: '30 6 * * 1'   # lunedì: API del Registro
-    - cron: '0 7 1 * *'    # 1° del mese: Open Food Facts
   workflow_dispatch:
     inputs:
       cosa:
-        description: 'api, off oppure report'
+        description: 'api oppure report'
         default: 'report'
       anno:
         description: 'Anno del report'
@@ -32,17 +31,13 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-          OFF_USER: ${{ secrets.OFF_USER }}
-          OFF_PASSWORD: ${{ secrets.OFF_PASSWORD }}
           EVENTO: ${{ github.event_name }}
           PIANO: ${{ github.event.schedule }}
           COSA: ${{ github.event.inputs.cosa }}
           ANNO: ${{ github.event.inputs.anno }}
         run: |
-          if [ "$EVENTO" = "schedule" ]; then
-            if [ "$PIANO" = "0 7 1 * *" ]; then COSA=off; else COSA=api; fi
-          fi
-          case "$COSA" in api|off|report) ;; *) echo "Scelta non valida"; exit 1;; esac
+          if [ "$EVENTO" = "schedule" ]; then COSA=api; fi
+          case "$COSA" in api|report) ;; *) echo "Scelta non valida"; exit 1;; esac
           case "$ANNO" in ''|*[!0-9]*) ANNO=2026;; esac
           if [ "$COSA" = "report" ]; then python scripts/dati_aperti.py report "$ANNO"; else python scripts/dati_aperti.py "$COSA"; fi
       - name: Pubblica i file
