@@ -12,7 +12,24 @@ import io, os, re, sys, time
 import requests
 import pandas as pd
 
-CIQUAL_URL = os.environ.get('CIQUAL_URL', 'https://ciqual.anses.fr/cms/sites/default/files/inline-files/Table%20Ciqual%202020_ENG_2020%2007%2007.xls')
+# Il vecchio indirizzo sul sito ANSES non risponde più: la stessa tabella è pubblicata da ANSES anche su Zenodo
+CIQUAL_URLS = [os.environ['CIQUAL_URL']] if os.environ.get('CIQUAL_URL') else [
+    'https://zenodo.org/records/4770202/files/Table%20Ciqual%202020_ENG_2020%2007%2007.xls?download=1',
+    'https://ciqual.anses.fr/cms/sites/default/files/inline-files/Table%20Ciqual%202020_ENG_2020%2007%2007.xls',
+]
+
+def scarica(src):
+    if src != 'auto' and not src.startswith('http'):
+        return open(src, 'rb').read()
+    for url in ([src] if src != 'auto' else CIQUAL_URLS):
+        try:
+            r = requests.get(url, timeout=120)
+            if r.ok and r.content[:4] in (b'\xd0\xcf\x11\xe0', b'PK\x03\x04'):   # file Excel vero, non una pagina di errore
+                print('Scaricato da', url.split('?')[0]); return r.content
+            print('Non valido:', url, r.status_code)
+        except requests.RequestException as e:
+            print('Non raggiungibile:', url, e)
+    sys.exit('CIQUAL: nessun indirizzo ha restituito la tabella')
 
 # (nome italiano, sinonimi, glutine, lattosio, contiene latte, espressioni per trovare la riga inglese di CIQUAL)
 # glutine/lattosio: 'no' | 'si' | 'forse' (dipende dalla ricetta o dalla contaminazione) | 'poco' (lattosio < 0,1 g/100 g circa, formaggi stagionati)
@@ -159,8 +176,8 @@ def col(df, *pats):
     raise SystemExit(f'Colonna non trovata: {pats}. Colonne: {list(df.columns)[:15]}…')
 
 def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else CIQUAL_URL
-    raw = requests.get(src, timeout=120).content if src.startswith('http') else open(src, 'rb').read()
+    src = sys.argv[1] if len(sys.argv) > 1 else 'auto'
+    raw = scarica(src)
     df = pd.read_excel(io.BytesIO(raw))
     c_code, c_name = col(df, 'alim_code'), col(df, 'alim_nom_eng', 'alim_nom_fr')
     c_sug, c_carb, c_fib = col(df, 'sugars (g/100'), col(df, 'carbohydrate (g/100'), col(df, 'fibres (g/100', 'fibre (g/100')
