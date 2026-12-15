@@ -175,10 +175,10 @@ def page(slug, title, desc, h1, lead, body, img='celi-scanner-alimentare', alt='
 <meta property="og:image" content="{SITE}/img/celi-anteprima-social.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#c8102e">
+<meta name="theme-color" content="#C6283D">
 <link rel="icon" href="/img/icon.png">
-<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/sito.css?v=8">
+<link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/sito.css?v=9">
 <script src="/js/sito.js?v=3" defer></script>
 {scripts}
 </head>
@@ -898,7 +898,7 @@ def honeypot_page():
 <meta name="robots" content="noindex, nofollow">
 <title>Bravo, hai trovato l'honeypot – Celì</title>
 <link rel="icon" href="/img/icon.png">
-<link rel="stylesheet" href="/css/sito.css?v=8">
+<link rel="stylesheet" href="/css/sito.css?v=9">
 <style>
 .miele{{min-height:calc(100vh - 64px);display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#fff7df 0%,#fff 60%);padding:40px 20px}}
 .miele main{{max-width:620px;text-align:center}}
