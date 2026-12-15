@@ -1,7 +1,7 @@
 // Celì – riquadro "Scarica l'app" nelle pagine che arrivano con un link (guida per chi ospita, scheda prodotto, scheda mensa).
 // QUANDO LE APP SONO PUBBLICATE: incolla qui sotto i due link e pubblica. Tutte le pagine si aggiornano da sole.
 var CELI_STORE = {
-  android: '',   // es. https://play.google.com/store/apps/details?id=it.marialuisamele.celi
+  android: '',   // es. https://play.google.com/store/apps/details?id=it.celiapp.app
   ios: '',       // es. https://apps.apple.com/it/app/celi/id0000000000
 };
 

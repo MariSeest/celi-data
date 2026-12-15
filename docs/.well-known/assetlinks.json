@@ -5,7 +5,7 @@
     ],
     "target": {
       "namespace": "android_app",
-      "package_name": "it.marialuisamele.celi",
+      "package_name": "it.celiapp.app",
       "sha256_cert_fingerprints": [
         "SOSTITUISCI_CON_IMPRONTA_CHIAVE_DI_FIRMA_GOOGLE_PLAY",
         "SOSTITUISCI_CON_IMPRONTA_CHIAVE_DI_CARICAMENTO"
