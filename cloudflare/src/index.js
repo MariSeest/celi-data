@@ -33,6 +33,9 @@ const HONEYPOT = /^\/(area-riservata|wp-admin|wp-login\.php|administrator|admin|
 const UA_SCANNER = /(sqlmap|nikto|nmap|masscan|zgrab|nuclei|wpscan|dirbuster|gobuster|ffuf|feroxbuster|acunetix|nessus|openvas|wfuzz|httpx|python-requests|go-http-client|curl\/|wget\/|libwww|scrapy)/i;
 const BOT_BUONI = /(googlebot|bingbot|duckduckbot|applebot|yandexbot|facebookexternalhit|linkedinbot|twitterbot|telegrambot|whatsapp|slackbot)/i;
 
+// Pagine richieste dalle norme Google Play (privacy, termini, eliminazione dell'account): devono essere sempre
+// raggiungibili da chiunque e da qualsiasi paese, anche dai controlli automatici di Google. Niente blocchi né conteggi.
+const PAGINE_NORME = /^\/(privacy\.html|termini\.html|elimina-account\.html|cookie\/?|cookie\/index\.html|\.well-known\/assetlinks\.json)$/;
 const RISORSA = /\.(ico|png|jpe?g|webp|avif|gif|svg|css|js|mjs|map|woff2?|json|txt|xml|webmanifest)$/i;
 const raffiche = new Map();   // ip -> [timestamp…] (memoria dell'istanza)
 
@@ -92,6 +95,8 @@ async function guardia(req, env, ctx) {
     if (url.pathname.startsWith(API)) return gestisciApi(req, env, url, ip);
     // controlli automatici settimanali (GitHub): con la chiave giusta passano senza essere registrati né bloccati
     if (env.SCAN_KEY && req.headers.get('x-celi-scan') === env.SCAN_KEY) return proteggi(await origine(req, env), url);
+
+    if ((req.method === 'GET' || req.method === 'HEAD') && PAGINE_NORME.test(url.pathname)) return proteggi(await origine(req, env), url);
 
     // 1. già bloccato?
     const stato = await statoIp(env, ip);
