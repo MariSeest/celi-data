@@ -40,6 +40,8 @@
     grav = d.g ? grav.map(function (v) { return v[lingua]; }) : [];
     var altro = String(d.a || '').slice(0, 120);
     document.title = 'Celì – ' + F.titolo;
+    document.body.classList.toggle('bimbo', d.b === 1);
+    if (d.b === 1) { var o = el('img', null, 'orsetto'); o.src = '/img/peluche-orso.svg'; o.alt = ''; card.appendChild(o); }
     card.appendChild(el('div', 'Celì · ' + F.titolo, 'kicker'));
     card.appendChild(el('h1', nome));
     card.appendChild(el('p', F.ciao.replace('{n}', nome) + (voci.length || altro ? ' ' + F.seria : '')));

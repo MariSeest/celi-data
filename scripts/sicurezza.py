@@ -27,7 +27,17 @@ def impronta(s):
 # viene autorizzato. Se un nome preso da Open Food Facts o OpenStreetMap contenesse codice, il browser non lo esegue.
 GENERATE = re.compile(r'^(prodotti|categorie)/|^locali/(?!index\.html$)')
 
+# Card per il ristorante aperta dal QR: i dati sono solo nel "#" dell'indirizzo, quindi la pagina non deve fare
+# nessuna richiesta di rete e non deve mandare il referrer. Regole più strette di tutte le altre pagine.
+STRETTE = {'c.html'}
+POLICY_STRETTA = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; "
+                  "connect-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; "
+                  "form-action 'none'; upgrade-insecure-requests")
+
+
 def policy(nome, html, rel=''):
+    if nome in STRETTE:
+        return POLICY_STRETTA
     script = ["'self'"]
     for attr, corpo in re.findall(r'<script(\s[^>]*)?>(.*?)</script>', html, re.S):
         attr = attr or ''
@@ -73,7 +83,7 @@ def proteggi_file(path):
             tag = tag.replace('target="_blank"', 'target="_blank" rel="noopener noreferrer"')
         return tag
     html = re.sub(r'<a\s[^>]*target="_blank"[^>]*>', rel, html)
-    referrer = 'no-referrer' if nome in RISERVATE else 'strict-origin-when-cross-origin'
+    referrer = 'no-referrer' if nome in RISERVATE or nome in STRETTE else 'strict-origin-when-cross-origin'
     blocco = [INIZIO,
               f'<meta http-equiv="Content-Security-Policy" content="{policy(nome, html, os.path.relpath(path, DOCS))}">',
               f'<meta name="referrer" content="{referrer}">']

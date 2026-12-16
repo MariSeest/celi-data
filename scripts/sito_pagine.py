@@ -33,6 +33,7 @@ ESIGENZE = [
 SCOPRI = [
     ('scanner-alimentare', 'Scanner alimentare'),
     ('indice-affidabilita', "Indice di affidabilità"),
+    ('modalita-bambino', 'Modalità bambino'),
     ('richiami-alimentari', 'Richiami alimentari'),
     ('sicurezza-privacy', 'Sicurezza e privacy'),
     ('faq', 'Domande frequenti'),
@@ -178,7 +179,7 @@ def page(slug, title, desc, h1, lead, body, img='celi-scanner-alimentare', alt='
 <meta name="theme-color" content="#C6283D">
 <link rel="icon" href="/img/icon.png">
 <link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/sito.css?v=9">
+<link rel="stylesheet" href="/css/sito.css?v=10">
 <script src="/js/sito.js?v=3" defer></script>
 {scripts}
 </head>
@@ -425,6 +426,37 @@ PAGES['famiglia'] = dict(
     S('Richiami e ospiti', '''<p>Se un prodotto che hai salvato viene <a href="/richiami-alimentari/">richiamato dal Ministero della Salute</a>, ricevi un avviso. E quando vai a cena da qualcuno puoi mandargli una guida semplice su cosa preparare.</p>'''),
 )
 
+PAGES['modalita-bambino'] = dict(
+    title='Modalità bambino: il tuo bambino scansiona e vede una faccina – Celì',
+    desc="Con la modalità bambino di Celì il bambino scansiona qualsiasi cibo e vede una faccina contenta, media o triste. App azzurra con i peluche, nessuna funzione da adulti, PIN per uscire.",
+    h1='Modalità bambino',
+    lead="Il tuo bambino ha un'allergia, la celiachia o un'intolleranza e vuole sapere da solo se può mangiare qualcosa? Con la modalità bambino scansiona la confezione e vede una faccina. Tutto il resto dell'app sparisce.",
+    crumb='Modalità bambino',
+    body='<p class="pelrow" aria-hidden="true"><img src="/img/peluche-coniglio.svg" alt="" width="84" height="98"><img src="/img/peluche-orso.svg" alt="" width="120" height="140"><img src="/img/peluche-elefante.svg" alt="" width="92" height="107"></p>' +
+    S('Come funziona', '''<ol>
+<li>Da adulto apri <strong>Altro → Impostazioni → Modalità bambino</strong>.</li>
+<li>Scegli per chi è: un profilo della famiglia oppure un bambino non registrato, indicando cosa non può mangiare.</li>
+<li>Scegli un PIN di 4 cifre e dai il telefono al bambino.</li>
+</ol>
+<p>Da quel momento tutta l'app diventa azzurra, con i tasti indaco e i peluche: un orsetto, un coniglietto e un elefantino. Il bambino ha un solo grande tasto: <strong>Scansiona</strong>.</p>''') +
+    S('Qualsiasi cibo, una faccina', '''<p>Il bambino può scansionare qualsiasi confezione, non solo le merende: pasta, biscotti, succhi, cereali, gelati. Al posto di punteggi e percentuali vede una faccina:</p>
+<ul>
+<li><strong>Contenta:</strong> va bene per lui, con tutti i dati presenti.</li>
+<li><strong>Media:</strong> mancano informazioni, la ricetta è cambiata da poco o non c'è certezza. Il messaggio è sempre "chiedi a un adulto".</li>
+<li><strong>Triste:</strong> contiene qualcosa che deve evitare, oppure un adulto lo ha segnato come "mai più".</li>
+</ul>
+<p>Le cose con la faccina contenta finiscono in "Posso mangiarli", così le ritrova senza scansionarle di nuovo.</p>
+<div class="callout"><p>La faccina contenta compare solo quando ogni esigenza del bambino è soddisfatta e i dati ci sono tutti. Nel dubbio Celì sceglie sempre la faccina media. Resta comunque importante che un adulto controlli l'etichetta.</p></div>''') +
+    S('Pensata per stare tranquilli', '''<ul>
+<li>Acquisti, account, community, foto, prezzi e link esterni spariscono: qualunque altra schermata, anche aperta da una notifica, riporta a quella del bambino.</li>
+<li>Per uscire serve il PIN. Se lo dimentichi, puoi usare lo sblocco del telefono.</li>
+<li>Nessun dato inviato: in modalità bambino le statistiche anonime sono spente e le scansioni restano sul telefono.</li>
+<li>Quando esci vedi un riepilogo, e in cronologia ogni prodotto porta il segno "Scansionato da bambino" per ricontrollarlo e completare i dati.</li>
+</ul>''') +
+    S('Anche al ristorante', '''<p>Nella card per il ristorante puoi indicare che la persona è un bambino: la card diventa azzurra con l'orsetto, e si apre così anche sul telefono del cameriere quando inquadra il QR.</p>''') +
+    S('Con Premium', '''<p>La modalità bambino è inclusa in <a href="/#prezzi">Premium</a>, insieme ai profili per tutta la famiglia. Se Premium scade mentre è attiva, resta attiva finché non esci col PIN: il bambino non resta mai bloccato.</p>'''),
+)
+
 PAGES['richiami-alimentari'] = dict(
     title='Notifiche sui richiami alimentari del Ministero della Salute – Celì',
     desc="Celì controlla ogni giorno i richiami alimentari pubblicati dal Ministero della Salute e ti avvisa se riguardano un prodotto che hai salvato.",
@@ -492,6 +524,7 @@ FAQ = [
         ('Posso selezionare più esigenze insieme?', 'Sì: puoi attivare glutine, lattosio, vegano, zuccheri e uno o più dei 14 allergeni, e aggiungere ingredienti da evitare scelti da te.'),
         ('Come vengono gestite le tracce?', 'Gli avvisi "può contenere tracce" vengono sempre mostrati e abbassano l\'indice. Per il lattosio pesano meno, perché l\'intolleranza dipende dalla quantità; per le allergie portano a un livello di attenzione. Approfondisci: <a href="/blog/puo-contenere-tracce/">cosa significa "può contenere tracce di"</a>.'),
         ('Posso calcolare i carboidrati di un pasto?', 'Sì, con il conta carboidrati: aggiungi i prodotti e i grammi e Celì somma carboidrati e zuccheri. Non calcola dosi di insulina.'),
+        ('Mio figlio può usare Celì da solo?', 'Sì, con la <a href="/modalita-bambino/">modalità bambino</a> (Premium): scansiona qualsiasi cibo e vede una faccina contenta, media o triste. Le funzioni da adulti spariscono e per uscire serve il tuo PIN.'),
         ('Posso creare profili per la mia famiglia?', 'Sì: il primo profilo è gratis, con Premium ne aggiungi quanti ne servono, anche per bambini divisi per fascia d\'età. Tutto nella pagina <a href="/famiglia/">Famiglia</a>.'),
     ]),
     ('Celiachia', [
@@ -898,7 +931,7 @@ def honeypot_page():
 <meta name="robots" content="noindex, nofollow">
 <title>Bravo, hai trovato l'honeypot – Celì</title>
 <link rel="icon" href="/img/icon.png">
-<link rel="stylesheet" href="/css/sito.css?v=9">
+<link rel="stylesheet" href="/css/sito.css?v=10">
 <style>
 .miele{{min-height:calc(100vh - 64px);display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#fff7df 0%,#fff 60%);padding:40px 20px}}
 .miele main{{max-width:620px;text-align:center}}
