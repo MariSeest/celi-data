@@ -43,6 +43,10 @@ def main(path, aggiornato):
             avvisa_nuovi([v for v in var if v['tipo'] == 'aggiunto'])
         except Exception as e:   # le notifiche non devono bloccare il caricamento
             print('Avvisi novità non inviati:', e)
+        try:
+            avvisa_rientrati([v for v in var if v['tipo'] == 'aggiunto'])
+        except Exception as e:
+            print('Avvisi rientro non inviati:', e)
     # toglie i prodotti usciti dal Registro (così perdono anche il badge) e aggiunge/aggiorna gli altri
     tolti = [k for k in old if k not in rows]
     if tolti:
@@ -106,6 +110,44 @@ def avvisa_nuovi(aggiunti):
     for i in range(0, len(msgs), 100):
         requests.post('https://exp.host/--/api/v2/push/send', json=msgs[i:i + 100], timeout=60)
     print('Avvisi novità Registro inviati:', len(msgs))
+
+def avvisa_rientrati(aggiunti):
+    """Prodotti tornati nel Registro dopo esserne usciti (stesso codice del Ministero): avvisa chi li aveva salvati
+    e li toglie dall'elenco degli usciti, così tornano "erogabili" anche nell'app."""
+    codici = sorted({str(v['codice']) for v in aggiunti if v.get('codice')})
+    if not codici:
+        return
+    root = os.environ['SUPABASE_URL'].rstrip('/') + '/rest/v1/'
+    tornati = []
+    for i in range(0, len(codici), 200):
+        r = requests.get(root + 'registro_usciti?select=ean,codice,nome&codice=in.(' + ','.join(codici[i:i + 200]) + ')', headers=HEAD, timeout=120)
+        r.raise_for_status(); tornati += r.json()
+    if not tornati:
+        return
+    eans = sorted({x['ean'] for x in tornati})
+    nomi = {x['ean']: x['nome'] for x in tornati}
+    saved = []
+    for i in range(0, len(eans), 200):
+        r = requests.get(root + 'saved_products?select=user_id,ean,name&ean=in.(' + ','.join(eans[i:i + 200]) + ')', headers=HEAD, timeout=120)
+        r.raise_for_status(); saved += r.json()
+    users = sorted({x['user_id'] for x in saved})
+    tokens = {}
+    for i in range(0, len(users), 200):
+        r = requests.get(root + 'push_tokens?select=user_id,token&user_id=in.(' + ','.join(users[i:i + 200]) + ')', headers=HEAD, timeout=120)
+        r.raise_for_status()
+        for t in r.json():
+            tokens.setdefault(t['user_id'], []).append(t['token'])
+    msgs = []
+    for x in saved:
+        for tk in tokens.get(x['user_id'], []):
+            msgs.append({'to': tk, 'title': 'Di nuovo nel Registro nazionale',
+                         'body': f"{x['name'] or nomi[x['ean']]} è tornato nel Registro del Ministero: è di nuovo erogabile con i buoni. Controlla l'etichetta.",
+                         'data': {'url': f"/prodotto/{x['ean']}"}, 'channelId': 'richiami'})
+    for i in range(0, len(msgs), 100):
+        requests.post('https://exp.host/--/api/v2/push/send', json=msgs[i:i + 100], timeout=60)
+    for i in range(0, len(codici), 200):
+        requests.delete(root + 'registro_usciti?codice=in.(' + ','.join(codici[i:i + 200]) + ')', headers=HEAD, timeout=120).raise_for_status()
+    print('Tornati nel Registro con codice a barre:', len(eans), '- notifiche inviate:', len(msgs))
 
 def avvisa_usciti(tolti, old, aggiornato):
     """Annota i codici a barre dei prodotti usciti dal Registro e avvisa con una notifica chi li aveva salvati."""

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- celi:sicurezza -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<!-- /celi:sicurezza -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celì – Restaurant card</title>
+<link rel="icon" href="/img/icon.png">
+<style>
+/* Card per il ristorante aperta dal QR: i dati sono SOLO nel link dopo il "#", che il browser non manda al server.
+   Nessuna richiesta di rete (connect-src 'none'), testo inserito sempre come testo semplice. */
+@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(/fonts/manrope-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(/fonts/manrope-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(/fonts/manrope-latin-800-normal.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;background:#FFF5F5;color:#15161A;font:17px/1.55 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans JP","Hiragino Sans",sans-serif}
+main{max-width:620px;margin:0 auto;padding:20px 16px 48px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.top img{width:34px;height:34px;border-radius:9px}
+.top b{color:#C6283D;font-size:22px;font-weight:800;letter-spacing:-.03em}
+.lingue{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.lingue button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:999px;padding:7px 12px;background:#fff;color:#15161A;cursor:pointer}
+.lingue button[aria-pressed=true]{background:#15161A;color:#fff}
+.card{background:#fff;border:2px dashed #C6283D;border-radius:18px;padding:22px;display:grid;gap:12px}
+.kicker{color:#C6283D;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+h1{margin:0;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.03em}
+h2{margin:6px 0 0;font-size:17px;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{background:#FFF5F5;color:#A21E31;font-weight:700;border-radius:999px;padding:6px 12px}
+.grav{background:#FDF0F5;border-radius:14px;padding:14px}
+.grav h2{color:#9B1C4B;margin:0 0 4px}
+.grav ul{margin:6px 0 0;padding-left:20px}
+.nota{color:#6B6E76;font-size:15px;margin:0}
+.err{background:#fff;border-radius:18px;padding:22px}
+footer{color:#6B6E76;font-size:13px;margin-top:18px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><img src="/img/icon.png" alt=""><b>Celì.</b></div>
+  <div class="lingue" id="lingue" role="group" aria-label="Language"></div>
+  <article class="card" id="card" aria-live="polite"></article>
+  <footer id="piede">Celì · celiapp.it</footer>
+</main>
+<script src="/js/card-dati.js"></script>
+<script src="/js/card-c.js"></script>
+</body>
+</html>

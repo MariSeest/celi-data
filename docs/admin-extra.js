@@ -942,14 +942,33 @@ T.p2 = async (el) => {
     fnCall('image-decide', { action: 'list_piatti' }).catch(() => []), quiet('domande_lista', { p_ean: null }, []),
     quiet('admin_ingredienti_per_marca', { p_max: 40 }, []),
   ]);
+  // "Chiedi al produttore": domande arrivate dall'app (le scrivi tu all'azienda, poi inserisci la risposta)
+  const prod = await quiet('admin_domande_produttore', { p_stato: null }, []);
+  const TIPI_P = { contaminazione: 'Rischio di contaminazione con il glutine', linea: 'Linea separata o stabilimento senza glutine', tracce: 'Significato dell\'avviso sulle tracce', ingrediente: 'Un ingrediente non chiaro', altro: 'Altra domanda' };
+  const letteraProd = (d) => encodeURIComponent(`Gentile ${d.marca || 'produttore'},\n\nsono Maria Luisa Mele e sviluppo Celì, un'app gratuita per persone con celiachia, intolleranze e allergie (https://celiapp.it).\n\nAlcune persone che usano l'app ci chiedono informazioni sul vostro prodotto "${d.prodotto || ''}" (EAN ${d.ean}):\n\n${TIPI_P[d.tipo]}${d.testo ? `\nDettagli: "${d.testo}"` : ''}\n\nCi aiutereste con una risposta? Con il vostro permesso la mostreremo nell'app citando la fonte, sempre con l'invito a leggere l'etichetta.\n\nGrazie per l'attenzione,\nMaria Luisa Mele – Celì`);
+  // Più cercati senza ingredienti (90 giorni), e la stessa classifica per marca: a chi scrivere per primo
+  const cercati = await quiet('admin_cercati_senza_dati', { p_giorni: 90, p_max: 500 }, []);
+  const perMarca = Object.values(cercati.filter((x) => x.marca).reduce((o, x) => {
+    const k = x.marca.toLowerCase();
+    o[k] = o[k] || { marca: x.marca, n: 0, ricerche: 0, prodotti: [] };
+    o[k].n += 1; o[k].ricerche += x.ricerche; o[k].prodotti.push({ ean: x.ean, nome: x.nome, ricerche: x.ricerche });
+    return o;
+  }, {})).sort((a, b) => b.ricerche - a.ricerche).slice(0, 15);
   // Lettera ai produttori: chiede di pubblicare le schede su Open Food Facts (dati aperti) o di mandarcele con il permesso di usarle
-  const letteraDati = (m) => encodeURIComponent(`Gentile ${m.marca},\n\nsono Maria Luisa Mele e sviluppo Celì, un'app gratuita per persone con celiachia, intolleranze e allergie (https://celiapp.it). L'app dice in un secondo se un prodotto è adatto leggendo gli ingredienti e le avvertenze sulle tracce.\n\nPer ${m.n} vostri prodotti non abbiamo ancora la lista degli ingredienti, quindi non possiamo indicarli come adatti alle persone che li cercano: negli ultimi mesi sono stati cercati ${m.ricerche} volte nell'app. Vi allego l'elenco dei codici EAN.\n\nVi chiediamo, se possibile, una di queste due cose:\n1. pubblicare o aggiornare le schede dei prodotti su Open Food Facts (https://it.openfoodfacts.org), il database aperto da cui leggiamo i dati: è gratuito e serve anche ad altre app e ai ricercatori;\n2. oppure mandarci ingredienti e avvertenze, con il permesso di mostrarli nell'app citando la fonte.\n\nI dati restano sempre con l'avviso di controllare l'etichetta della confezione.\n\nGrazie per l'attenzione,\nMaria Luisa Mele – Celì`);
+  const letteraDati = (m) => encodeURIComponent(`Gentile ${m.marca},\n\nsono Maria Luisa Mele e sviluppo Celì, un'app gratuita per persone con celiachia, intolleranze e allergie (https://celiapp.it). L'app dice in un secondo se un prodotto è adatto leggendo gli ingredienti e le avvertenze sulle tracce.\n\nPer ${m.n} vostri prodotti non abbiamo ancora la lista degli ingredienti, quindi non possiamo indicarli come adatti alle persone che li cercano${m.ricerche ? `: negli ultimi mesi sono stati cercati ${m.ricerche} volte nell'app` : ''}. Vi allego l'elenco dei codici EAN.\n\nVi chiediamo, se possibile, una di queste due cose:\n1. pubblicare o aggiornare le schede dei prodotti su Open Food Facts (https://it.openfoodfacts.org), il database aperto da cui leggiamo i dati: è gratuito e serve anche ad altre app e ai ricercatori;\n2. oppure mandarci ingredienti e avvertenze, con il permesso di mostrarli nell'app citando la fonte.\n\nI dati restano sempre con l'avviso di controllare l'etichetta della confezione.\n\nGrazie per l'attenzione,\nMaria Luisa Mele – Celì`);
   const lettera = (m) => encodeURIComponent(`Gentile ${m.marca},\n\nvi scriviamo per conto delle persone che usano Celì, l'app per chi ha celiachia, intolleranze e allergie. Negli ultimi mesi ${m.n} persone hanno trovato poco chiara l'etichetta di ${m.prodotti} vostri prodotti:\n\n${m.voci.slice(0, 15).map((v) => `- ${v.prodotto || v.ean} (EAN ${v.ean}): ${MOTIVI[v.motivo] || v.motivo}${v.nota ? ` – "${v.nota}"` : ''}`).join('\n')}\n\nUn'indicazione più chiara di allergeni e possibili tracce aiuterebbe molte famiglie a scegliere i vostri prodotti con serenità.\n\nGrazie per l'attenzione,\nMaria Luisa Mele – Celì (celiapp.it)`);
   el.innerHTML = `
     <div class="card"><h2>Uso dell'app, ultimi 30 giorni</h2><p class="muted">Solo contatori per giorno: nessun utente, nessun dispositivo.</p>
       ${uso.length ? uso.map((u) => `<div class="row" style="justify-content:space-between"><span>${esc(u.evento.replace(/_/g, ' '))}</span><b>${num(u.n)}</b></div>`).join('') : '<p>Ancora nessun dato.</p>'}</div>
     <div class="card"><h2>Prodotti cercati e non trovati (30 giorni)</h2>
       ${nt.length ? `<p><button id="p2-csv">Scarica CSV</button></p>${nt.slice(0, 30).map((x) => `<div class="row" style="justify-content:space-between"><a href="https://it.openfoodfacts.org/prodotto/${esc(x.ean)}" target="_blank" rel="noopener">${esc(x.ean)}</a><span>${num(x.n)} ricerche · ultima ${day(x.ultimo)}</span></div>`).join('')}` : '<p>Nessuno.</p>'}</div>
+    <div class="card"><h2>Più cercati senza ingredienti (90 giorni)</h2>
+      <p class="muted">Solo conteggi anonimi delle scansioni: nessun utente. Prima la classifica per marca (a chi scrivere per primo), poi i singoli prodotti.</p>
+      ${perMarca.length ? perMarca.map((m, i) => `<div class="row" style="justify-content:space-between;align-items:center;border-top:1px solid var(--line,#e6e6e6);padding:8px 0;gap:10px;flex-wrap:wrap">
+        <span><b>${esc(m.marca)}</b> · ${num(m.ricerche)} ricerche su ${num(m.n)} prodotti senza ingredienti</span>
+        <span class="row" style="gap:6px"><a style="display:inline-block;padding:8px 14px;border-radius:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:600" href="mailto:?subject=${encodeURIComponent('Ingredienti dei vostri prodotti per chi ha celiachia e intolleranze')}&body=${letteraDati(m)}">Scrivi</a>
+        <button class="grey" data-ean-cercati="${i}">EAN</button></span></div>`).join('') : '<p class="muted">Nessuna ricerca di prodotti senza ingredienti con marca nota. Se è la prima volta, esegui cercati_senza_dati.sql.</p>'}
+      ${cercati.length ? `<details style="margin-top:10px"><summary>I ${Math.min(cercati.length, 40)} prodotti più cercati</summary>${cercati.slice(0, 40).map((x) => `<div class="row" style="justify-content:space-between;gap:10px"><span>${esc(x.nome || 'Senza nome')}${x.marca ? ` · ${esc(x.marca)}` : ''} <span class="muted">${esc(x.ean)}${x.nel_catalogo ? '' : ' · non nel catalogo'}</span></span><span>${num(x.ricerche)} ricerche · ultima ${day(x.ultima)}</span></div>`).join('')}<p><button id="p2-cercati-csv">Scarica CSV</button></p></details>` : ''}</div>
     <div class="card"><h2>Chiedi i dati ai produttori</h2>
       <p class="muted">Marche con più prodotti senza ingredienti, prima quelle senza glutine e senza lattosio. "Scrivi" apre l'email già pronta (aggiungi tu l'indirizzo del produttore), "EAN" scarica l'elenco da allegare.</p>
       ${marche.length ? marche.map((m, i) => `<div class="row" style="justify-content:space-between;align-items:center;border-top:1px solid var(--line,#e6e6e6);padding:8px 0;gap:10px;flex-wrap:wrap">
@@ -961,9 +980,32 @@ T.p2 = async (el) => {
     <div class="card"><h2>Foto dei piatti da approvare</h2>
       ${piatti?.length ? piatti.map((f) => `<div class="row" style="gap:12px;align-items:center">${f.preview ? `<img src="${esc(f.preview)}" alt="" style="width:110px;height:110px;object-fit:cover;border-radius:12px">` : ''}<span style="flex:1">${esc(f.locale || f.venue_key)}<br><span class="muted">${esc(f.piatto || '')}</span></span><button data-pz="${f.id}" data-a="approve_piatto">Approva</button><button data-pz="${f.id}" data-a="reject_piatto">Rifiuta</button></div>`).join('') : '<p>Nessuna foto in attesa.</p>'}</div>
     <div class="card"><h2>Chiedi alla community: ultime domande</h2>
-      ${dom.length ? dom.slice(0, 20).map((d) => `<div style="border-top:1px solid var(--line,#e6e6e6);padding:8px 0"><b>${esc(d.prodotto || '')}</b> ${esc(d.testo)} <button data-nd="domanda" data-id="${d.id}">Nascondi</button>${d.risposte.map((r) => `<div class="muted" style="margin-left:16px">↳ ${esc(r.testo)} <button data-nd="risposta" data-id="${r.id}">Nascondi</button></div>`).join('')}</div>`).join('') : '<p>Nessuna domanda.</p>'}</div>`;
+      ${dom.length ? dom.slice(0, 20).map((d) => `<div style="border-top:1px solid var(--line,#e6e6e6);padding:8px 0"><b>${esc(d.prodotto || '')}</b> ${esc(d.testo)} <button data-nd="domanda" data-id="${d.id}">Nascondi</button>${d.risposte.map((r) => `<div class="muted" style="margin-left:16px">↳ ${esc(r.testo)} <button data-nd="risposta" data-id="${r.id}">Nascondi</button></div>`).join('')}</div>`).join('') : '<p>Nessuna domanda.</p>'}</div>
+    <div class="card"><h2>Domande ai produttori</h2>
+      <p class="muted">Arrivano dall'app ("Chiedi al produttore"). Scrivi all'azienda, segna "Inviata", poi inserisci la risposta: chi aveva chiesto riceve una notifica. "Pubblica" la mostra nella scheda del prodotto, dentro l'app.</p>
+      ${prod?.length ? prod.map((d, i) => `<div style="border-top:1px solid var(--line,#e6e6e6);padding:10px 0;display:grid;gap:6px">
+        <span><b>${esc(d.prodotto || 'Prodotto')}</b>${d.marca ? ` · ${esc(d.marca)}` : ''} <span class="muted">${esc(d.ean)} · ${day(d.created_at)} · ${esc(d.stato)}${d.richieste > 1 ? ` · chiesto da ${num(d.richieste)} persone` : ''}</span></span>
+        <span>${esc(TIPI_P[d.tipo] || d.tipo)}${d.testo ? ` – <i>${esc(d.testo)}</i>` : ''}</span>
+        <span class="row" style="gap:6px;flex-wrap:wrap"><a style="display:inline-block;padding:8px 14px;border-radius:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:600" href="mailto:?subject=${encodeURIComponent('Domanda sul vostro prodotto da chi ha celiachia o allergie')}&body=${letteraProd(d)}">Scrivi</a>
+          ${d.stato === 'aperta' ? `<button class="grey" data-dp="${i}" data-st="inviata">Segna inviata</button>` : ''}<button class="grey" data-dp="${i}" data-st="chiusa">Chiudi senza risposta</button></span>
+        <textarea id="dp-r-${i}" rows="2" maxlength="2000" placeholder="Risposta del produttore (com'è arrivata, con la data)" style="width:100%"></textarea>
+        <label class="row" style="gap:6px"><input type="checkbox" id="dp-p-${i}" checked> Pubblica nella scheda del prodotto</label>
+        <span><button data-dp="${i}" data-st="risposta">Salva risposta e avvisa</button></span></div>`).join('') : '<p class="muted">Nessuna domanda aperta. Se è la prima volta, esegui funzioni_2.sql.</p>'}</div>`;
   el.onclick = async (e) => {
+    const dp = e.target.closest('button[data-dp]');
+    if (dp) {
+      const d = prod[Number(dp.dataset.dp)], st = dp.dataset.st;
+      const risposta = st === 'risposta' ? ($('dp-r-' + dp.dataset.dp)?.value || '').trim() : null;
+      if (st === 'risposta' && !risposta) return toast('Scrivi prima la risposta');
+      dp.disabled = true;
+      const r = await rpc('admin_rispondi_produttore', { p_id: d.id, p_stato: st, p_risposta: risposta, p_pubblica: st === 'risposta' ? !!$('dp-p-' + dp.dataset.dp)?.checked : false });
+      if (st === 'risposta' && r?.user_ids?.length) await fnCall('admin-push', { action: 'send', audience: 'utente', user_ids: r.user_ids, title: 'Ha risposto il produttore', body: `${d.prodotto || 'Il prodotto'}: ${risposta}`.slice(0, 240) }).catch(() => {});
+      toast(st === 'risposta' ? `Salvata${r?.user_ids?.length ? ` e ${r.user_ids.length} persone avvisate` : ''}` : 'Fatto'); return T.p2(el);
+    }
     if (e.target.id === 'p2-csv') return download(`non-trovati-${romeToday()}.csv`, csvOf(nt));
+    if (e.target.id === 'p2-cercati-csv') return download(`cercati-senza-ingredienti-${romeToday()}.csv`, csvOf(cercati));
+    const ec = e.target.closest('button[data-ean-cercati]');
+    if (ec) { const m = perMarca[Number(ec.dataset.eanCercati)]; return download(`ean-cercati-${m.marca.replace(/[^\w]+/g, '-').toLowerCase()}-${romeToday()}.csv`, csvOf(m.prodotti)); }
     const em = e.target.closest('button[data-ean-marca]');
     if (em) { const m = marche[Number(em.dataset.eanMarca)]; return download(`ean-${m.marca.replace(/[^\w]+/g, '-').toLowerCase()}-${romeToday()}.csv`, csvOf(m.prodotti)); }
     const pz = e.target.closest('button[data-pz]');

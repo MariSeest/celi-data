@@ -88,16 +88,22 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
         run: python scripts/build_venues.py
 
+      # Pacchetti per il viaggio: prodotti di ogni paese (solo dati aperti di Open Food Facts) da usare senza rete
+      - name: Pacchetti per il viaggio
+        continue-on-error: true   # se fallisce, il catalogo italiano si pubblica lo stesso
+        run: cd scripts && python pacchetti_paese.py --parquet ../food.parquet --out ../out
+
       - name: Pubblica il catalogo offline
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           V=$(python -c "import json;print(json.load(open('out/latest.json'))['version'])")
+          EXTRA=$(ls out/paese_*_$V.db out/paesi.json 2>/dev/null || true)
           # Se il workflow gira due volte nello stesso giorno, sostituisce i file della release di oggi
           if gh release view "catalogo-$V" >/dev/null 2>&1; then
-            gh release upload "catalogo-$V" "out/celi_offline_$V.db" out/latest.json --clobber
+            gh release upload "catalogo-$V" "out/celi_offline_$V.db" out/latest.json $EXTRA --clobber
           else
-            gh release create "catalogo-$V" "out/celi_offline_$V.db" out/latest.json \
+            gh release create "catalogo-$V" "out/celi_offline_$V.db" out/latest.json $EXTRA \
               --title "Catalogo $V" --notes "Dati prodotti: Open Food Facts, licenza ODbL." --latest
           fi
 
