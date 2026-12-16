@@ -63,6 +63,7 @@ def report(anno):
 <p class="lead">Quanti prodotti trovate, quanti mancano e cosa ha segnalato la community. Dati aggregati, senza informazioni sulle singole persone.</p></div></section>
 <div class="wrap" style="padding:48px 20px"><table class="art" style="display:table;width:100%;max-width:760px">{tab}</table>
 <p class="meta">Generato il {datetime.date.today().strftime('%d/%m/%Y')}. Le scansioni contano anche più volte lo stesso prodotto. Licenza CC BY 4.0: puoi riusare questi numeri citando Celì (celiapp.it).</p></div>
+<p style="max-width:760px;margin:24px auto;padding:0 20px;font-size:13px;color:#6B6E76">Celì è un'app indipendente e non rappresenta un ente governativo. Fonti ufficiali: <a href="https://www.salute.gov.it/new/it/tema/alimenti-fini-medici-speciali-ed-integratori/registro-nazionale-alimenti-fini-medici-speciali/" rel="noopener">Registro nazionale (Ministero della Salute)</a> · <a href="https://www.salute.gov.it/new/it/avvisi/avvisi-e-richiami-di-prodotti-alimentari/" rel="noopener">Richiami alimentari</a> · <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2005-07-04;123" rel="noopener">Legge 123/2005</a> · <a href="https://www.gazzettaufficiale.it/eli/gu/2018/08/28/199/sg/pdf" rel="noopener">DM 10 agosto 2018</a></p>
 </body></html>'''
     out = DOCS / 'report' / str(anno); out.mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text(pagina, encoding='utf-8')
