@@ -944,6 +944,7 @@ T.p2 = async (el) => {
   ]);
   // "Chiedi al produttore": domande arrivate dall'app (le scrivi tu all'azienda, poi inserisci la risposta)
   const prod = await quiet('admin_domande_produttore', { p_stato: null }, []);
+  const altre = await quiet('admin_altre_segnalazioni', {}, []);   // nomi in classifica e foto dei piatti segnalati (norme_play.sql)
   const TIPI_P = { contaminazione: 'Rischio di contaminazione con il glutine', linea: 'Linea separata o stabilimento senza glutine', tracce: 'Significato dell\'avviso sulle tracce', ingrediente: 'Un ingrediente non chiaro', altro: 'Altra domanda' };
   const letteraProd = (d) => encodeURIComponent(`Gentile ${d.marca || 'produttore'},\n\nsono Maria Luisa Mele e sviluppo Celì, un'app gratuita per persone con celiachia, intolleranze e allergie (https://celiapp.it).\n\nAlcune persone che usano l'app ci chiedono informazioni sul vostro prodotto "${d.prodotto || ''}" (EAN ${d.ean}):\n\n${TIPI_P[d.tipo]}${d.testo ? `\nDettagli: "${d.testo}"` : ''}\n\nCi aiutereste con una risposta? Con il vostro permesso la mostreremo nell'app citando la fonte, sempre con l'invito a leggere l'etichetta.\n\nGrazie per l'attenzione,\nMaria Luisa Mele – Celì`);
   // Più cercati senza ingredienti (90 giorni), e la stessa classifica per marca: a chi scrivere per primo
@@ -990,8 +991,15 @@ T.p2 = async (el) => {
           ${d.stato === 'aperta' ? `<button class="grey" data-dp="${i}" data-st="inviata">Segna inviata</button>` : ''}<button class="grey" data-dp="${i}" data-st="chiusa">Chiudi senza risposta</button></span>
         <textarea id="dp-r-${i}" rows="2" maxlength="2000" placeholder="Risposta del produttore (com'è arrivata, con la data)" style="width:100%"></textarea>
         <label class="row" style="gap:6px"><input type="checkbox" id="dp-p-${i}" checked> Pubblica nella scheda del prodotto</label>
-        <span><button data-dp="${i}" data-st="risposta">Salva risposta e avvisa</button></span></div>`).join('') : '<p class="muted">Nessuna domanda aperta. Se è la prima volta, esegui funzioni_2.sql.</p>'}</div>`;
+        <span><button data-dp="${i}" data-st="risposta">Salva risposta e avvisa</button></span></div>`).join('') : '<p class="muted">Nessuna domanda aperta. Se è la prima volta, esegui funzioni_2.sql.</p>'}</div>
+    <div class="card"><h2>Nomi e foto segnalati</h2>
+      <p class="muted">Nomi della classifica "Caccia ai codici" e foto dei piatti segnalati dagli utenti. "Rimuovi" cancella il nome o toglie la foto.</p>
+      ${altre?.length ? altre.map((a, i) => `<div class="row" style="justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line,#e6e6e6);padding:8px 0;flex-wrap:wrap">
+        <span><b>${a.tipo === 'nome' ? 'Nome' : 'Foto piatto'}</b>: ${esc(a.tipo === 'nome' ? a.rif : (a.piatto || '#' + a.rif))} <span class="muted">${num(a.quante)} segnalazioni · ${esc((a.motivi || []).join(', '))} · ${day(a.ultima)}</span></span>
+        <span class="row" style="gap:6px"><button data-alt="${i}" data-rm="1">Rimuovi</button><button class="grey" data-alt="${i}" data-rm="0">Ignora</button></span></div>`).join('') : '<p class="muted">Nessuna segnalazione. Se è la prima volta, esegui norme_play.sql.</p>'}</div>`;
   el.onclick = async (e) => {
+    const al = e.target.closest('button[data-alt]');
+    if (al) { const a = altre[Number(al.dataset.alt)]; al.disabled = true; await rpc('admin_decidi_altro', { p_tipo: a.tipo, p_rif: a.rif, p_rimuovi: al.dataset.rm === '1' }); toast('Fatto'); return T.p2(el); }
     const dp = e.target.closest('button[data-dp]');
     if (dp) {
       const d = prod[Number(dp.dataset.dp)], st = dp.dataset.st;
