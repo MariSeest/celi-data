@@ -50,7 +50,7 @@ def page(title, desc, body, path, jsonld=None):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{SITE}/{path}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{SITE}/{path}">
 {f'<script type="application/ld+json">{ld_json(jsonld)}</script>' if jsonld else ''}
-<style>{CSS}</style></head><body><header><a href="{SITE}/">Celì</a></header><main>{body}</main>
+<style>{CSS}</style><script type="module" src="/js/3d/sfondo3d.js?v=1"></script></head><body><header><a href="{SITE}/">Celì</a></header><main>{body}</main>
 <footer>Informazioni indicative basate sulle etichette e sui dati pubblici (Open Food Facts, Registro nazionale del Ministero della Salute, OpenStreetMap): leggi sempre la confezione e chiedi al personale del locale. Celì non è affiliata né certificata da AIC.</footer></body></html>"""
 
 # Categorie di Open Food Facts raggruppate in reparti italiani: vince la prima che corrisponde

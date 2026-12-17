@@ -435,3 +435,23 @@ section h2{font-size:clamp(40px,6vw,76px);text-align:center;margin:0 auto 16px;m
 .bimbi h2,.bimbi .sub{text-align:left;margin-left:0}
 .bimbi h2{font-size:clamp(34px,4.2vw,54px)}
 .bimbi .sub{margin-bottom:24px;font-size:19px}
+
+/* ---- scena 3D in alto nella home (si attiva solo con WebGL e senza "riduci movimento") ---- */
+.hero3d{position:absolute;inset:-30px -60px -40px -40px;z-index:1}
+.hero3d-tela{display:block;width:100%;height:100%}
+.stage2.con3d .mock{visibility:hidden}
+@media (max-width:820px){.hero3d{inset:-10px -16px -20px -16px}}
+
+/* ---- sito in 3D: oggetti che fluttuano dietro ai contenuti (sfondo3d) e schede che entrano e si inclinano in 3D ---- */
+html{background:#fff}
+html.con-sfondo3d body{background:transparent}
+.sfondo3d{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block}
+@media (prefers-reduced-motion:no-preference){
+  .anim .rv{opacity:0;transform:perspective(900px) translate3d(0,48px,-80px) rotateX(16deg);transform-origin:50% 100%}
+  .anim .rv.in{opacity:1;transform:none}
+  .tilt{transition:transform 180ms var(--m-std,ease),box-shadow 180ms var(--m-std,ease);will-change:transform}
+  .tilt.su{box-shadow:0 24px 48px rgba(110,20,35,.16)}
+}
+/* con lo sfondo 3D la colonna di testo delle pagine diventa un foglio smerigliato: gli oggetti passano dietro, sfocati, e il testo resta leggibile */
+html.con-sfondo3d .art > :first-child{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:24px;padding:20px 28px;margin:-20px -28px}
+@media (max-width:820px){html.con-sfondo3d .art > :first-child{padding:16px;margin:-16px}}

@@ -25,6 +25,20 @@
   els.forEach(function (el) { io.observe(el); });
   setTimeout(function () { els.forEach(function (el) { if (el.classList.contains('rv') && !el.classList.contains('in')) mostra(el); }); }, 4000);
 
+  // 1b. schede che si inclinano in 3D seguendo il puntatore (solo con mouse o trackpad)
+  if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    Array.prototype.forEach.call(document.querySelectorAll('.feat, .plan, .panel-box, .cbox, .infob, .faq details, .cardcta'), function (el) {
+      el.classList.add('tilt');
+      el.addEventListener('pointermove', function (e) {
+        if (el.classList.contains('rv')) return;   // aspetta che la comparsa sia finita
+        var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = 'perspective(900px) rotateX(' + (-y * 7).toFixed(2) + 'deg) rotateY(' + (x * 9).toFixed(2) + 'deg) translateZ(8px)';
+        el.classList.add('su');
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; el.classList.remove('su'); });
+    });
+  }
+
   // modulo tester: scossa sull'errore, conferma che sale (legge il messaggio, non tocca lo script del modulo)
   var msg = document.getElementById('tmsg');
   if (msg && 'MutationObserver' in window) {
