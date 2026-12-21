@@ -222,8 +222,13 @@ T.bug = async (el, filtro = 'aperte') => {
     const b = list[i], status = el.querySelector(`[data-s="${i}"]`).value, reply = el.querySelector(`[data-r="${i}"]`).value.trim();
     btn.disabled = true;
     const r = await rpc('admin_bug_update', { p_id: b.id, p_status: status, p_reply: reply });
-    if (r?.user_id) await fnCall('admin-push', { action: 'send', audience: 'utente', user_ids: [r.user_id], title: 'Celì: la tua segnalazione', body: `${status}${reply ? ' – ' + reply : ''}`.slice(0, 240) }).catch(() => {});
-    toast('Salvato e utente avvisato'); T.bug(el, filtro);
+    // La risposta arriva anche come notifica push; il tocco apre "Segnala un problema" dove l'utente la legge
+    if (!r?.user_id) toast('Salvato. Chi ha segnalato non ha un account: nessuna notifica possibile');
+    else {
+      const p = await fnCall('admin-push', { action: 'send', audience: 'utente', user_ids: [r.user_id], title: 'Celì: la tua segnalazione', body: `${status}${reply ? ' – ' + reply : ''}`.slice(0, 240), url: '/feedback' }).catch(() => ({ error: 'rete' }));
+      toast(p.error ? 'Salvato, ma la notifica non è partita: ' + p.error : p.sent > 0 ? 'Salvato e notifica inviata ✓' : 'Salvato. Notifica non inviata: l\'utente non ha un telefono registrato per le notifiche');
+    }
+    T.bug(el, filtro);
   };
 };
 
