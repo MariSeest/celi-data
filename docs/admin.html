@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- celi:sicurezza -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lsOMbFCm2EPhBAlz+CpSC0m7l2WMoT8aYL0nCf6mfGI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://celiapp.it https://phwongvzznvsykgkfqym.supabase.co; font-src 'self'; connect-src 'self' https://phwongvzznvsykgkfqym.supabase.co wss://phwongvzznvsykgkfqym.supabase.co https://world.openfoodfacts.org https://nominatim.openstreetmap.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eO2v58GAKmto3znPDKW/2gWljPg4YvRtAIfeMz9BG/k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://celiapp.it https://phwongvzznvsykgkfqym.supabase.co; font-src 'self'; connect-src 'self' https://phwongvzznvsykgkfqym.supabase.co wss://phwongvzznvsykgkfqym.supabase.co https://world.openfoodfacts.org https://nominatim.openstreetmap.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <script src="/js/no-frame.js"></script>
 <!-- /celi:sicurezza -->
@@ -382,7 +382,7 @@ async function loadTab(t) {
       const csv = 'Nome;Email;Telefono;Modello;Invitato;Codice;Usato;Data\n' + q.tester.map((x) => { const c = codes[key(x.email)]; return [x.name, x.email, x.platform, x.model, x.invited ? 'sì' : 'no', c?.code || '', c ? (c.used ? 'sì' : 'no') : '', dt(x.created_at)].map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';'); }).join('\n');
       const android = q.tester.filter((x) => x.platform === 'android' && !x.invited).map((x) => x.email).join(', ');
       const senza = q.tester.filter((x) => !codes[key(x.email)]);
-      const msgFor = (x, code) => `Ciao ${x.name}! Grazie per testare Celì 💚\nIl tuo codice tester personale è: ${code}\n\nApri l'app → Premium → "Hai un codice?" e inseriscilo dopo aver fatto l'accesso con questa email: ${x.email}\nIl codice funziona solo con la tua email e una volta sola.`;
+      const msgFor = (x, code) => `Ciao ${x.name}! 💚 Grazie per testare Celì.\n\nEcco come attivare il tuo codice tester, che sblocca Premium gratis durante il test 🎟️\n\nIl tuo codice personale: ${code}\n⚠️ Funziona solo con questa email: ${x.email} e una volta sola. L'account va creato con QUESTA email.\n\n1️⃣ Installa e apri Celì 📱\nDal link d'invito tocca "Diventa tester" e installa l'app dal Play Store.\n\n2️⃣ Crea il tuo account 👤\nIn basso a destra tocca "Altro" (l'icona con i quadratini). Nella lista cerca "Il tuo account", toccalo e crea l'account con la tua email.\n\n3️⃣ Conferma la tua email ✉️\nTi arriva una mail da Celì con oggetto "Conferma la tua email": aprila e tocca il link. Guarda anche nello spam.\n\n4️⃣ Vai alla sezione Premium ⭐\nTorna su "Altro" (in basso a destra). In alto c'è il riquadro rosso "Celì Premium": toccalo.\n\n5️⃣ Inserisci il codice 🔑\nScorri in basso fino a "Hai un codice?", scrivi il codice qui sopra e tocca "Attiva il codice".\n\n✅ Fatto! Premium risulta attivo.\n\nPoi usa l'app un po' ogni giorno per 14 giorni, scansiona prodotti e scrivimi cosa non funziona. Il tuo aiuto conta davvero 🙏\nSe qualcosa non va, rispondi qui. Lù · supporto@celiapp.it`;
       $('t-test').innerHTML = `<div class="card"><h2>Tester (${q.tester.length})</h2>
         <div class="row"><a download="tester-celi.csv" href="data:text/csv;charset=utf-8,${encodeURIComponent('﻿' + csv)}"><button>Scarica CSV (Excel)</button></a><button class="grey" id="copy-a">Copia email Android da invitare</button>
         <button class="green" id="gen-all" ${senza.length ? '' : 'disabled'}>Genera codici mancanti (${senza.length})</button></div>
@@ -394,7 +394,7 @@ async function loadTab(t) {
         <div class="card" style="margin:10px 0"><b>Invito via email</b><p class="mut">Ogni tester riceve una mail solo sua, con il link per scaricare l'app e il suo codice personale (creato se manca). I link restano salvati in questo browser.</p>
           <div class="row"><input id="lk-a" placeholder="Link Android (opt-in del test chiuso di Google Play)" style="flex:1"></div>
           <div class="row" style="margin-top:6px"><input id="lk-i" placeholder="Link iPhone (TestFlight o pagina istruzioni) – facoltativo" style="flex:1"></div>
-          <div class="row" style="margin-top:8px"><button class="green" id="inv-all">Invia invito a chi non è ancora invitato (${q.tester.filter((x) => !x.invited).length})</button></div></div>
+          <div class="row" style="margin-top:8px"><button class="green" id="inv-all">Invia invito a chi non è ancora invitato (${q.tester.filter((x) => !x.invited).length})</button> <button class="grey" id="inv-tutti">Rimanda la guida a TUTTI (${q.tester.length})</button></div></div>
         <table style="margin-top:10px"><tr><th>Nome</th><th>Email</th><th>Telefono</th><th>Invitato</th><th>Oggi</th><th>Codice tester</th></tr>${q.tester.map((x, i) => { const c = codes[key(x.email)]; return `<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.platform)} ${esc(x.model)}</td><td>${x.invited ? '✓' : ''}</td>
           <td>${(() => { const st = stato[key(x.email)]; if (!st?.user_id) return '<span class="mut">nessun account</span>';
             return `${st.today ? '✅' : '⏳'} <span class="mut">${st.streak || 0} gg di fila · ${st.days} in tutto</span>${st.today ? '' : st.reminded ? '<div class="mut">ricordato oggi</div>' : st.push ? `<div class="row" style="margin-top:4px"><button class="grey" data-rem="${i}">Ricorda</button></div>` : `<div class="row" style="margin-top:4px"><button class="grey" data-remc="${i}">Copia messaggio</button></div><div class="mut">notifiche non attive</div>`}`; })()}</td>
@@ -409,10 +409,15 @@ async function loadTab(t) {
         try { localStorage.setItem('celi_lk_a', la); localStorage.setItem('celi_lk_i', li); } catch { /* niente */ }
         if (!la && !li) return toast('Inserisci almeno un link');
         const { data: { session } } = await sb.auth.getSession();
-        const r = await fetch('https://phwongvzznvsykgkfqym.supabase.co/functions/v1/tester-invite', { method: 'POST', headers: { 'content-type': 'application/json', Authorization: `Bearer ${session.access_token}`, apikey: 'sb_publishable_-KjiriVA8D6c5Y8xE4VPWw_Pcy00qxR' }, body: JSON.stringify({ emails: lista.map((x) => x.email), link_android: la, link_iphone: li }) }).then((x) => x.json()).catch(() => ({ error: 'rete' }));
-        if (!r.results) return toast('Errore: ' + (r.error || 'invio non riuscito'));
-        const ko = r.results.filter((x) => !x.ok);
-        alert(`Inviti mandati: ${r.results.length - ko.length}` + (ko.length ? `\nNon inviati: ${ko.length}\n` + ko.map((x) => `${x.email}: ${x.err}`).join('\n') : ''));
+        const results = [];
+        for (let i = 0; i < lista.length; i += 20) {
+          const r = await fetch('https://phwongvzznvsykgkfqym.supabase.co/functions/v1/tester-invite', { method: 'POST', headers: { 'content-type': 'application/json', Authorization: `Bearer ${session.access_token}`, apikey: 'sb_publishable_-KjiriVA8D6c5Y8xE4VPWw_Pcy00qxR' }, body: JSON.stringify({ emails: lista.slice(i, i + 20).map((x) => x.email), link_android: la, link_iphone: li }) }).then((x) => x.json()).catch(() => ({ error: 'rete' }));
+          if (!r.results) { alert(`Invio interrotto: ${r.error || 'non riuscito'}\nMandati finora: ${results.filter((x) => x.ok).length}`); break; }
+          results.push(...r.results);
+          toast(`Inviati ${results.length} su ${lista.length}…`);
+        }
+        const ko = results.filter((x) => !x.ok);
+        alert(`Inviti mandati: ${results.length - ko.length}` + (ko.length ? `\nNon inviati: ${ko.length}\n` + ko.map((x) => `${x.email}: ${x.err}`).join('\n') : ''));
         loadTab('test');
       };
       const ricorda = async (lista) => {
@@ -429,6 +434,7 @@ async function loadTab(t) {
         if (b.dataset.remc) { const x = q.tester[b.dataset.remc]; navigator.clipboard.writeText($('rem-txt').value.replaceAll('{nome}', x.name)); toast('Messaggio copiato: mandalo su WhatsApp o Telegram'); return; }
         if (b.id === 'rem-all') { if (!confirm(`Mandare il promemoria a ${assenti.length} tester?`)) return; b.disabled = true; await ricorda(assenti); return; }
         if (b.dataset.inv) { const x = q.tester[b.dataset.inv]; if (!confirm(`Mandare l'invito con il codice personale a ${x.email}?`)) return; b.disabled = true; await invita([x]); }
+        if (b.id === 'inv-tutti') { if (!q.tester.length || !confirm(`Mandare di nuovo la mail con la guida e il codice personale a TUTTI i ${q.tester.length} tester?`)) return; b.disabled = true; await invita(q.tester); }
         if (b.id === 'inv-all') { const lista = q.tester.filter((x) => !x.invited); if (!lista.length || !confirm(`Mandare ${lista.length} inviti personali, ognuno con il proprio codice?`)) return; b.disabled = true; await invita(lista); }
         if (b.dataset.g) { b.disabled = true; try { await rpc('admin_tester_code', { p_email: q.tester[b.dataset.g].email }); toast('Codice creato'); } catch { toast('Errore nella creazione'); } loadTab('test'); }
         if (b.dataset.cc) { navigator.clipboard.writeText(codes[key(q.tester[b.dataset.cc].email)].code); toast('Codice copiato'); }
@@ -450,7 +456,7 @@ async function loadTab(t) {
   if (t === 'cod') {
     const list = await rpc('admin_manual_codes').catch(() => []);
     const tipo = (c) => c.kind === 'tester' ? 'Premium a vita' : `Premium ${c.days} giorni`;
-    const msgFor = (c) => `Ciao! Ecco il tuo codice Premium personale per Celì: ${c.code}\n(${tipo(c)})\n\nApri l'app → Premium → "Hai un codice?" e inseriscilo dopo aver fatto l'accesso con questa email: ${c.email}\nIl codice funziona solo con la tua email e una volta sola.`;
+    const msgFor = (c) => `Ciao! 💚 Grazie per usare Celì.\n\nEcco come attivare il tuo codice tester, che sblocca Premium gratis durante il test 🎟️\n\nIl tuo codice personale: ${c.code}\n⚠️ Funziona solo con questa email: ${c.email} e una volta sola. L'account va creato con QUESTA email.\n\n1️⃣ Installa e apri Celì 📱\nDal link d'invito tocca "Diventa tester" e installa l'app dal Play Store.\n\n2️⃣ Crea il tuo account 👤\nIn basso a destra tocca "Altro" (l'icona con i quadratini). Nella lista cerca "Il tuo account", toccalo e crea l'account con la tua email.\n\n3️⃣ Conferma la tua email ✉️\nTi arriva una mail da Celì con oggetto "Conferma la tua email": aprila e tocca il link. Guarda anche nello spam.\n\n4️⃣ Vai alla sezione Premium ⭐\nTorna su "Altro" (in basso a destra). In alto c'è il riquadro rosso "Celì Premium": toccalo.\n\n5️⃣ Inserisci il codice 🔑\nScorri in basso fino a "Hai un codice?", scrivi il codice qui sopra e tocca "Attiva il codice".\n\n✅ Fatto! Premium risulta attivo.\n\nPoi usa l'app un po' ogni giorno per 14 giorni, scansiona prodotti e scrivimi cosa non funziona. Il tuo aiuto conta davvero 🙏\nSe qualcosa non va, rispondi qui. Lù · supporto@celiapp.it`;
     $('t-cod').innerHTML = `<div class="card"><h2>Genera un codice Premium</h2>
         <p class="mut">Il codice viene creato a caso e collegato all'email che scrivi: funziona solo con quell'email e una volta sola. L'email viene salvata in automatico nel database.</p>
         <div class="row"><input id="c-email" type="email" placeholder="Email della persona" style="flex:2">
