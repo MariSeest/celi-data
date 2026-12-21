@@ -630,9 +630,10 @@ T.mail = async (el) => {
   loading(el);
   const [info, { data: storia }] = await Promise.all([fnCall('admin-mail', { action: 'info' }).catch(() => ({})), sb.from('admin_mails').select('*').order('created_at', { ascending: false }).limit(30)]);
   el.innerHTML = `<div class="card"><h2>Scrivi una mail</h2>
-      <p class="mut">Parte da <b>${esc(info.from || 'indirizzo di Celì')}</b>. Le risposte arrivano a <b>${esc(info.reply_to || '—')}</b> (puoi cambiarlo qui sotto). Massimo 10 destinatari; con Resend gratuito hai 100 mail al giorno in tutto.</p>
+      <p class="mut">Parte da <b>${esc(info.from || 'indirizzo di Celì')}</b>. Le risposte arrivano a <b>${esc(info.reply_to || '—')}</b> (puoi cambiarlo qui sotto). Massimo 10 destinatari in A e Cc, fino a 50 in Ccn (nessuno vede gli indirizzi in Ccn). Con Resend gratuito hai 100 mail al giorno in tutto, e ogni destinatario conta come una mail.</p>
       <p><input id="ml-to" placeholder="A: email, separate da virgola"></p>
       <p><input id="ml-cc" placeholder="Cc (facoltativo)"></p>
+      <p><input id="ml-bcc" placeholder="Ccn: indirizzi nascosti, separati da virgola (fino a 50)"></p>
       <p><input id="ml-rt" placeholder="Rispondi a" value="${esc(info.reply_to || '')}"></p>
       <p><input id="ml-sub" maxlength="200" placeholder="Oggetto"></p>
       <p><textarea id="ml-txt" style="min-height:240px" placeholder="Testo della mail (i link diventano cliccabili)"></textarea></p>
@@ -651,18 +652,19 @@ T.mail = async (el) => {
     const body = esc(txt || 'Scrivi il testo qui sopra…').replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1">$1</a>').replace(/\n/g, '<br>');
     $('ml-prev').srcdoc = `<!doctype html><meta charset="utf-8"><body style="margin:14px"><div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:15px;line-height:1.55;color:#141414">${body}</div>${$('ml-sign').checked ? (info.firma_html || '') : ''}</body>`;
     $('pv-from').textContent = `${nome}${info.address ? ' <' + info.address + '>' : ''}`;
-    $('pv-to').textContent = 'A: ' + ($('ml-to').value || '—') + ($('ml-cc').value ? ' · Cc: ' + $('ml-cc').value : '');
+    $('pv-to').textContent = 'A: ' + ($('ml-to').value || '(tu stessa)') + ($('ml-cc').value ? ' · Cc: ' + $('ml-cc').value : '') + ($('ml-bcc').value.trim() ? ` · Ccn: ${$('ml-bcc').value.split(/[,;\s]+/).filter(Boolean).length} nascosti` : '');
     $('pv-sub').textContent = $('ml-sub').value || '(senza oggetto)';
   };
-  ['ml-txt', 'ml-to', 'ml-cc', 'ml-sub'].forEach((id) => $(id).addEventListener('input', pv));
+  ['ml-txt', 'ml-to', 'ml-cc', 'ml-bcc', 'ml-sub'].forEach((id) => $(id).addEventListener('input', pv));
   ['ml-from', 'ml-sign'].forEach((id) => $(id).addEventListener('change', pv));
   pv();
   $('ml-send').onclick = async () => {
     const to = $('ml-to').value.trim(), subject = $('ml-sub').value.trim(), text = $('ml-txt').value.trim();
-    if (!to || !subject || !text) return toast('Servono destinatario, oggetto e testo');
-    if (!confirm(`Inviare la mail "${subject}" a: ${to}${$('ml-cc').value ? ' (cc ' + $('ml-cc').value + ')' : ''}?`)) return;
+    const bcc = $('ml-bcc').value.trim();
+    if ((!to && !bcc) || !subject || !text) return toast('Servono destinatario (A o Ccn), oggetto e testo');
+    if (!confirm(`Inviare la mail "${subject}" a: ${to || 'te stessa'}${$('ml-cc').value ? ' (cc ' + $('ml-cc').value + ')' : ''}${bcc ? ` e ${bcc.split(/[,;\s]+/).filter(Boolean).length} persone in Ccn` : ''}?`)) return;
     $('ml-send').disabled = true;
-    const r = await fnCall('admin-mail', { to, cc: $('ml-cc').value.trim(), reply_to: $('ml-rt').value.trim(), subject, text, signature: $('ml-sign').checked, from_name: $('ml-from').value }).catch(() => ({ error: 'rete' }));
+    const r = await fnCall('admin-mail', { to, cc: $('ml-cc').value.trim(), bcc, reply_to: $('ml-rt').value.trim(), subject, text, signature: $('ml-sign').checked, from_name: $('ml-from').value }).catch(() => ({ error: 'rete' }));
     if (r.ok) { toast('Mail inviata ✓'); T.mail(el); } else { toast(r.error || 'Invio non riuscito'); $('ml-send').disabled = false; }
   };
   el.onclick = (e) => {
