@@ -310,7 +310,8 @@ T.push = async (el) => {
       <div class="card" style="margin:12px 0;max-width:380px;background:var(--card2)"><div class="mut">Anteprima</div><div class="row" style="align-items:flex-start;gap:10px;margin-top:6px"><div class="logo" style="width:30px;height:30px;font-size:15px;border-radius:8px">C</div>
         <div><b id="pv-t">Titolo</b><div id="pv-b" class="mut" style="color:var(--ink)">Testo della notifica</div></div></div></div>
       <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px"><span class="muted">Modelli:</span>
-        <button class="grey" type="button" data-modello="ingr">Campagna ingredienti</button><button class="grey" type="button" data-modello="ingr-sg">Settimana dei prodotti senza glutine</button></div>
+        <button class="grey" type="button" data-modello="ingr">Campagna ingredienti</button><button class="grey" type="button" data-modello="ingr-sg">Settimana dei prodotti senza glutine</button><button class="grey" type="button" data-modello="nuova">Nuova versione dell'app</button></div>
+      <div class="row hide" id="pu-nv" style="gap:8px;margin-bottom:10px"><label class="muted">Numero di versione (versionCode) appena uscito:</label><input id="pu-build" type="number" min="2" style="width:90px" placeholder="es. 11"><span class="muted">La notifica va solo a chi ha una versione più vecchia.</span></div>
       <button class="green" id="pu-send">Invia</button></div>
     <div class="card"><h2>Inviate e programmate</h2><table><tr><th>Quando</th><th>Notifica</th><th>A chi</th><th>Stato</th><th></th></tr>${(storia || []).map((p) => `<tr><td>${dt(p.send_at)}</td><td><b>${esc(p.title)}</b><div class="mut">${esc(p.body)}</div></td>
       <td>${AUD[p.audience] || (p.audience === 'utente' ? 'Utenti scelti' : p.audience)}${p.platform ? ' · ' + p.platform : ''}</td><td>${p.sent_at ? `<span class="pill ok">inviata a ${p.sent_count ?? 0}</span>` : '<span class="pill">programmata</span>'}</td>
@@ -323,17 +324,20 @@ T.push = async (el) => {
     const send_at = $('pu-later').checked && $('pu-when').value ? new Date($('pu-when').value).toISOString() : null;
     if (!confirm(`${send_at ? 'Programmare' : 'Inviare adesso'} la notifica a: ${AUD[$('pu-a').value]}${$('pu-p').value ? ' (' + $('pu-p').value + ')' : ''}?`)) return;
     $('pu-send').disabled = true;
-    const r = await fnCall('admin-push', { action: 'send', title, body, audience: $('pu-a').value, platform: $('pu-p').value || null, send_at }).catch(() => ({}));
+    const nv = !$('pu-nv').classList.contains('hide'), build_sotto = nv ? parseInt($('pu-build').value, 10) : null;
+    if (nv && !(build_sotto > 1)) { $('pu-send').disabled = false; return toast('Scrivi il numero della versione appena uscita (es. 11)'); }
+    const r = await fnCall('admin-push', { action: 'send', title, body, audience: $('pu-a').value, platform: $('pu-p').value || null, send_at, ...(nv ? { build_sotto } : {}) }).catch(() => ({}));
     toast(r.scheduled ? 'Notifica programmata' : r.ok ? `Inviata a ${r.sent} telefoni su ${r.tokens}` : 'Errore: ' + (r.error || 'invio non riuscito')); T.push(el);
   };
   // Modelli pronti: campagne per completare gli ingredienti (la notifica apre "Completa i prodotti" solo se l'app gestisce il link)
   const MODELLI = {
     ingr: ['Ci aiuti a completare i prodotti?', 'Molti prodotti non hanno ancora gli ingredienti. Se ne hai uno in casa, apri Altro → Community → Completa i prodotti: basta una foto dell\'etichetta.'],
+    nuova: ['Nuova versione di Celì 💚', 'È uscito un aggiornamento: apri il Play Store, cerca Celì e tocca Aggiorna.'],
     'ingr-sg': ['Settimana dei prodotti senza glutine', 'Questa settimana completiamo insieme i prodotti senza glutine più cercati: li trovi in Altro → Community → Completa i prodotti. Grazie!'],
   };
   el.onclick = async (e) => {
     const m = e.target.closest('button[data-modello]');
-    if (m) { const [t, b] = MODELLI[m.dataset.modello]; $('pu-t').value = t; $('pu-b').value = b; pv(); return; }
+    if (m) { const [t, b] = MODELLI[m.dataset.modello]; $('pu-t').value = t; $('pu-b').value = b; pv(); $('pu-nv').classList.toggle('hide', m.dataset.modello !== 'nuova'); if (m.dataset.modello === 'nuova') $('pu-a').value = 'tutti'; return; }
     const b = e.target.closest('button[data-del]'); if (!b) return; await sb.from('scheduled_push').delete().eq('id', b.dataset.del); toast('Annullata'); T.push(el);
   };
 };
