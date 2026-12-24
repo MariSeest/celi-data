@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- celi:sicurezza -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7WbPz4SEYq6Y0MlAjo4qFoxtgk27mYYyo24EWeRf4yg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://celiapp.it https://phwongvzznvsykgkfqym.supabase.co; font-src 'self'; connect-src 'self' https://phwongvzznvsykgkfqym.supabase.co wss://phwongvzznvsykgkfqym.supabase.co https://world.openfoodfacts.org https://nominatim.openstreetmap.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aUSpAjxV9g6DhSbtXq9odhCHvvfuWXvfPKL3oTJJEf0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://celiapp.it https://phwongvzznvsykgkfqym.supabase.co; font-src 'self'; connect-src 'self' https://phwongvzznvsykgkfqym.supabase.co wss://phwongvzznvsykgkfqym.supabase.co https://world.openfoodfacts.org https://nominatim.openstreetmap.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <script src="/js/no-frame.js"></script>
 <!-- /celi:sicurezza -->
@@ -378,6 +378,7 @@ async function loadTab(t) {
       const key = (m) => String(m || '').trim().toLowerCase();
       const [codes, stato] = await Promise.all([rpc('admin_tester_codes').catch(() => ({})), quiet('admin_testers_today', undefined, {})]);
       const REM = 'Ciao {nome}! 👋 Oggi non hai ancora aperto Celì: bastano 30 secondi, scansiona un prodotto qualsiasi. Ci aiuti a superare i test di Google, grazie! 💚';
+      const verTester = q.tester.map((x) => stato[key(x.email)]?.version).filter(Boolean); const ultimaVer = verTester.sort((m, n) => m.localeCompare(n, undefined, { numeric: true })).pop(); const aggiornati = q.tester.filter((x) => ultimaVer && stato[key(x.email)]?.version === ultimaVer).length;
       const assenti = q.tester.filter((x) => { const st = stato[key(x.email)]; return st?.user_id && !st.today && !st.reminded && st.push; });
       const csv = 'Nome;Email;Telefono;Modello;Invitato;Codice;Usato;Data\n' + q.tester.map((x) => { const c = codes[key(x.email)]; return [x.name, x.email, x.platform, x.model, x.invited ? 'sì' : 'no', c?.code || '', c ? (c.used ? 'sì' : 'no') : '', dt(x.created_at)].map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';'); }).join('\n');
       const android = q.tester.filter((x) => x.platform === 'android' && !x.invited).map((x) => x.email).join(', ');
@@ -387,7 +388,7 @@ async function loadTab(t) {
         <div class="row"><a download="tester-celi.csv" href="data:text/csv;charset=utf-8,${encodeURIComponent('﻿' + csv)}"><button>Scarica CSV (Excel)</button></a><button class="grey" id="copy-a">Copia email Android da invitare</button>
         <button class="green" id="gen-all" ${senza.length ? '' : 'disabled'}>Genera codici mancanti (${senza.length})</button></div>
         <p class="mut">Ogni codice è personale: funziona solo con l'email accanto e una volta sola. "Copia messaggio" prepara il testo da mandare in privato.</p>
-        <div class="card" style="margin:10px 0"><b>Promemoria di oggi</b> <span class="pill">${q.tester.filter((x) => stato[key(x.email)]?.today).length} su ${q.tester.length} hanno aperto Celì oggi</span>
+        <div class="card" style="margin:10px 0"><b>Promemoria di oggi</b> <span class="pill">${q.tester.filter((x) => stato[key(x.email)]?.today).length} su ${q.tester.length} hanno aperto Celì oggi</span> <span class="pill">${ultimaVer ? `${aggiornati} su ${q.tester.length} con la versione ${esc(ultimaVer)}` : 'versione non ancora rilevata'}</span>
           <p class="mut">Il promemoria è una notifica push solo per quel tester, massimo una al giorno. {nome} diventa il nome del tester.</p>
           <textarea id="rem-txt" maxlength="240">${esc(REM)}</textarea>
           <div class="row" style="margin-top:8px"><button class="green" id="rem-all" ${assenti.length ? '' : 'disabled'}>Ricorda a tutti quelli che non hanno aperto oggi (${assenti.length})</button></div></div>
@@ -395,7 +396,7 @@ async function loadTab(t) {
           <div class="row"><input id="lk-a" placeholder="Link Android (opt-in del test chiuso di Google Play)" style="flex:1"></div>
           <div class="row" style="margin-top:6px"><input id="lk-i" placeholder="Link iPhone (TestFlight o pagina istruzioni) – facoltativo" style="flex:1"></div>
           <div class="row" style="margin-top:8px"><button class="green" id="inv-all">Invia invito a chi non è ancora invitato (${q.tester.filter((x) => !x.invited).length})</button> <button class="grey" id="inv-tutti">Rimanda la guida a TUTTI (${q.tester.length})</button></div></div>
-        <table style="margin-top:10px"><tr><th>Nome</th><th>Email</th><th>Telefono</th><th>Invitato</th><th>Oggi</th><th>Codice tester</th></tr>${q.tester.map((x, i) => { const c = codes[key(x.email)]; return `<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.platform)} ${esc(x.model)}</td><td>${x.invited ? '✓' : ''}</td>
+        <table style="margin-top:10px"><tr><th>Nome</th><th>Email</th><th>Telefono</th><th>Versione</th><th>Invitato</th><th>Oggi</th><th>Codice tester</th></tr>${q.tester.map((x, i) => { const c = codes[key(x.email)]; return `<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.platform)} ${esc(x.model)}</td><td>${stato[key(x.email)]?.version ? esc(stato[key(x.email)].version) : '<span class="mut">–</span>'}</td><td>${x.invited ? '✓' : ''}</td>
           <td>${(() => { const st = stato[key(x.email)]; if (!st?.user_id) return '<span class="mut">nessun account</span>';
             return `${st.today ? '✅' : '⏳'} <span class="mut">${st.streak || 0} gg di fila · ${st.days} in tutto</span>${st.today ? '' : st.reminded ? '<div class="mut">ricordato oggi</div>' : st.push ? `<div class="row" style="margin-top:4px"><button class="grey" data-rem="${i}">Ricorda</button></div>` : `<div class="row" style="margin-top:4px"><button class="grey" data-remc="${i}">Copia messaggio</button></div><div class="mut">notifiche non attive</div>`}`; })()}</td>
           <td>${c ? `<code>${esc(c.code)}</code> ${c.used ? '<span class="pill">usato</span>' : ''}<div class="row" style="margin-top:4px"><button class="grey" data-cc="${i}">Copia codice</button><button data-cm="${i}">Copia messaggio</button></div>` : `<button class="green" data-g="${i}">Genera</button>`}<div class="row" style="margin-top:4px"><button class="grey" data-inv="${i}">${x.invited ? 'Rimanda invito' : 'Invia invito'}</button></div></td></tr>`; }).join('')}</table></div>
