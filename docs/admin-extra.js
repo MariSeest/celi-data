@@ -25,17 +25,19 @@ const romeToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rom
 // Panoramica: persone di oggi, giorno del test chiuso, promemoria in scadenza
 // ---------------------------------------------------------------------------------------------
 window.celi.homeExtra = async () => {
-  const [st, kv, todos] = await Promise.all([
+  const [st, kv, todos, ric] = await Promise.all([
     quiet('admin_stats', { p_days: 14 }, null),
     sb.from('admin_kv').select('key,value').in('key', ['test_chiuso_inizio']).then((r) => r.data || []),
     sb.from('admin_todos').select('*').eq('done', false).order('due', { ascending: true, nullsFirst: false }).limit(5).then((r) => r.data || []),
+    quiet('admin_ricorrenti', { p_days: 7 }, null),
   ]);
   const inizio = kv.find((x) => x.key === 'test_chiuso_inizio')?.value;
   const giorno = inizio ? Math.floor((Date.parse(romeToday()) - Date.parse(inizio)) / 864e5) + 1 : null;
   const scad = todos.filter((t) => t.due && t.due <= romeToday());
   return `<div class="stats">
       <div class="card stat" data-go="stats"><span class="e">👥</span><div class="n">${num(st?.oggi)}</div><div class="t">Persone oggi (ieri ${num(st?.ieri)})</div></div>
-      <div class="card stat" data-go="stats"><span class="e">📅</span><div class="n">${num(st?.attivi7)}</div><div class="t">Attivi negli ultimi 7 giorni</div></div>
+      <div class="card stat" data-go="stats"><span class="e">📅</span><div class="n">${num(st?.attivi7)}</div><div class="t">Persone diverse negli ultimi 7 giorni</div></div>
+      ${ric === null ? '' : `<div class="card stat" data-go="stats"><span class="e">🔁</span><div class="n">${num(ric)}</div><div class="t">Tornate in almeno 2 giorni diversi (7 giorni)</div></div>`}
       <div class="card stat ${giorno && giorno < 14 ? '' : 'okk'}" data-go="check"><span class="e">⏱️</span><div class="n">${giorno ? `${Math.min(giorno, 14)}/14` : '—'}</div><div class="t">${giorno ? (giorno >= 14 ? 'Test chiuso: 14 giorni fatti!' : 'Giorni di test chiuso') : 'Imposta l\'inizio del test in Checklist'}</div></div>
       <div class="card stat ${scad.length ? 'alert' : ''}" data-go="todo"><span class="e">📝</span><div class="n">${scad.length}</div><div class="t">Promemoria scaduti o di oggi</div></div>
     </div>
@@ -408,6 +410,7 @@ T.ann = async (el) => {
 T.stats = async (el, giorni = 30) => {
   loading(el);
   const s = await rpc('admin_stats', { p_days: giorni });
+  const ric = await quiet('admin_ricorrenti', { p_days: 7 }, null);
   // "Dall'inizio": si parte dal primo giorno in cui qualcuno ha aperto l'app (la prima release)
   const G0 = s.giorni || [];
   const primo = G0.findIndex((g) => g.n > 0);
@@ -421,7 +424,7 @@ T.stats = async (el, giorni = 30) => {
   el.innerHTML = `<div class="hero"><div><h2>Statistiche</h2><div class="mut">Ogni persona conta una volta al giorno. Dati anonimi.</div></div>
       <div class="row">${[7, 30, 90, 365].map((d) => `<button class="${d === giorni ? '' : 'grey'}" data-d="${d}">${d === 365 ? 'Dall\'inizio' : d + ' giorni'}</button>`).join('')}</div></div>
     <div class="stats">${box(num(s.oggi), 'Persone oggi', '👥')}${box(num(s.ieri), 'Persone ieri', '🕐')}${box(num(s.media7), 'Media al giorno (7 gg)', '📊')}
-      ${box(num(s.attivi7), 'Attivi in 7 giorni', '📅')}${box(num(s.attivi30), 'Attivi in 30 giorni', '🗓️')}${box(num(s.utenti), 'Account registrati', '👤')}${box(num(s.premium), 'Premium', '⭐')}</div>
+      ${box(num(s.attivi7), 'Persone diverse in 7 giorni', '📅')}${ric === null ? '' : box(num(ric), 'Tornate in 2+ giorni (7 gg)', '🔁')}${box(num(s.attivi30), 'Attivi in 30 giorni', '🗓️')}${box(num(s.utenti), 'Account registrati', '👤')}${box(num(s.premium), 'Premium', '⭐')}</div>
     <div class="card"><h2>Persone al giorno</h2>${bars(G, 'n', (x) => `${day(x.day)}: ${x.n} persone (${x.tester} tester)`)}</div>
     <div class="card"><div class="row" style="justify-content:space-between"><h2>Accessi giorno per giorno</h2><button class="grey" data-csv="1">Scarica CSV (Excel)</button></div>
       <p class="mut">${G.length ? `Dal ${lungo(G[0].day)} a oggi: ${G.length} giorni.${picco && picco.n ? ` Giorno con più persone: ${lungo(picco.day)} (${num(picco.n)}).` : ''}` : 'Ancora nessun accesso.'} Ogni persona conta una volta al giorno.</p>
