@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- celi:sicurezza -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vV7PYkSoJ4Z8Qcwoz4KvcwcU0X14PbvMObq1JT8S/D8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://celiapp.it https://phwongvzznvsykgkfqym.supabase.co; font-src 'self'; connect-src 'self' https://phwongvzznvsykgkfqym.supabase.co wss://phwongvzznvsykgkfqym.supabase.co https://world.openfoodfacts.org https://nominatim.openstreetmap.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-t+eXsjx0JpPianUVCirLPYQgK8HVpUBtOUX2bRNmerY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://celiapp.it https://phwongvzznvsykgkfqym.supabase.co; font-src 'self'; connect-src 'self' https://phwongvzznvsykgkfqym.supabase.co wss://phwongvzznvsykgkfqym.supabase.co https://world.openfoodfacts.org https://nominatim.openstreetmap.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <script src="/js/no-frame.js"></script>
 <!-- /celi:sicurezza -->
@@ -373,15 +373,18 @@ async function loadTab(t) {
       const perEan = {};
       q.conflitti.forEach((c) => { (perEan[c.ean] = perEan[c.ean] || { ean: c.ean, name: c.name, brand: c.brand, campi: [] }).campi.push(c); });
       const lista = Object.values(perEan);
-      $('t-conf').innerHTML = lista.length ? `<div class="card"><h2>Dati da confermare (${lista.length} prodotti)</h2><p class="mut">I dati inseriti dagli utenti diventano ufficiali solo quando li confermi tu. "Conferma tutto" prende il valore più inserito di ogni campo.</p></div>` + lista.map((p) => `<div class="card"><b>${esc(p.name || 'Prodotto senza nome')}</b>${p.brand ? ' · ' + esc(p.brand) : ''} <span class="mut">EAN ${esc(p.ean)}</span>
+      $('t-conf').innerHTML = lista.length ? `<div class="card"><h2>Dati da confermare (${lista.length} prodotti)</h2><p class="mut">I dati inseriti dagli utenti diventano ufficiali solo quando li confermi tu. "Conferma tutto" prende il valore più inserito di ogni campo. "Rifiuta" cancella il dato inserito.</p></div>` + lista.map((p) => `<div class="card"><b>${esc(p.name || 'Prodotto senza nome')}</b>${p.brand ? ' · ' + esc(p.brand) : ''} <span class="mut">EAN ${esc(p.ean)}</span>
         ${p.campi.map((c) => `<div style="margin:10px 0 4px"><b>${CAMPI[c.field] || esc(c.field)}</b>${c.values.length > 1 ? ' <span class="mut">valori diversi: scegli tu</span>' : ''}</div>
-        ${c.values.map((v) => `<div class="row" style="margin:6px 0"><blockquote style="flex:1;margin:0">${esc(v.value)}</blockquote><span class="pill">${v.n}×</span><button data-e="${esc(c.ean)}" data-f="${esc(c.field)}" data-val="${esc(v.value)}">Conferma questo</button></div>`).join('')}`).join('')}
-        <div class="row" style="margin-top:10px"><button class="green" data-all="${esc(p.ean)}">Conferma tutto</button></div></div>`).join('') : '<div class="card">Nessun dato da confermare</div>';
+        ${c.values.map((v) => `<div class="row" style="margin:6px 0"><blockquote style="flex:1;margin:0">${esc(v.value)}</blockquote><span class="pill">${v.n}×</span><button data-e="${esc(c.ean)}" data-f="${esc(c.field)}" data-val="${esc(v.value)}">Conferma questo</button><button class="red" data-r="1" data-e="${esc(c.ean)}" data-f="${esc(c.field)}" data-val="${esc(v.value)}">Rifiuta</button></div>`).join('')}`).join('')}
+        <div class="row" style="margin-top:10px"><button class="green" data-all="${esc(p.ean)}">Conferma tutto</button><button class="red" data-rall="${esc(p.ean)}">Rifiuta tutto</button></div></div>`).join('') : '<div class="card">Nessun dato da confermare</div>';
       const tutti = Object.fromEntries(lista.map((p) => [p.ean, p]));
       $('t-conf').onclick = async (e) => {
-        const b = e.target.closest('button[data-e], button[data-all]'); if (!b) return;
+        const b = e.target.closest('button[data-e], button[data-all], button[data-rall]'); if (!b) return;
+        if (b.dataset.rall && !confirm('Rifiutare tutti i dati inseriti dagli utenti per questo prodotto?')) return;
         b.disabled = true;
-        if (b.dataset.all) { for (const c of tutti[b.dataset.all].campi) await rpc('admin_set_fact', { p_ean: c.ean, p_field: c.field, p_value: c.values[0].value }); toast('Prodotto confermato'); }
+        if (b.dataset.rall) { for (const c of tutti[b.dataset.rall].campi) for (const v of c.values) await rpc('admin_rifiuta_dato', { p_ean: c.ean, p_field: c.field, p_value: v.value }); toast('Dati rifiutati'); }
+        else if (b.dataset.r) { await rpc('admin_rifiuta_dato', { p_ean: b.dataset.e, p_field: b.dataset.f, p_value: b.dataset.val }); toast('Dato rifiutato'); }
+        else if (b.dataset.all) { for (const c of tutti[b.dataset.all].campi) await rpc('admin_set_fact', { p_ean: c.ean, p_field: c.field, p_value: c.values[0].value }); toast('Prodotto confermato'); }
         else { await rpc('admin_set_fact', { p_ean: b.dataset.e, p_field: b.dataset.f, p_value: b.dataset.val }); toast('Dato confermato'); }
         loadTab('conf');
       };
