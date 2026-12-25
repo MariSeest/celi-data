@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- celi:sicurezza -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-g6B6UG6oYCeatlC6OCKrTA36gh1S/oMLCFh+x1UORiU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://celiapp.it https://phwongvzznvsykgkfqym.supabase.co; font-src 'self'; connect-src 'self' https://phwongvzznvsykgkfqym.supabase.co wss://phwongvzznvsykgkfqym.supabase.co https://world.openfoodfacts.org https://nominatim.openstreetmap.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yBsnvAI+QA64+Xti2k79vELD1M02l0ixtVtBZe3UCqE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://celiapp.it https://phwongvzznvsykgkfqym.supabase.co; font-src 'self'; connect-src 'self' https://phwongvzznvsykgkfqym.supabase.co wss://phwongvzznvsykgkfqym.supabase.co https://world.openfoodfacts.org https://nominatim.openstreetmap.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <script src="/js/no-frame.js"></script>
 <!-- /celi:sicurezza -->
@@ -251,7 +251,7 @@ async function home() {
   $('t-home').onclick = (e) => { if (e.target.closest('#h-ref')) return home(); const g = e.target.closest('[data-go]'); if (g) document.querySelector(`#tabs button[data-t="${g.dataset.go}"]`).click(); };
 }
 window.celi = { sb, rpc, quiet, toast, esc, dt, fnCall, $, loadTab: (t) => loadTab(t), counts: () => counts() };
-import('./admin-extra.js?v=6').catch((e) => console.error('admin-extra', e));
+import('./admin-extra.js?v=7').catch((e) => console.error('admin-extra', e));
 let factorId = null;
 // Avvisi di accesso al guardiano (Telegram). Se il guardiano non è attivo la richiesta fallisce in silenzio.
 const secEv = async (tipo, extra = {}) => {
