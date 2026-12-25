@@ -408,15 +408,24 @@ T.ann = async (el) => {
 T.stats = async (el, giorni = 30) => {
   loading(el);
   const s = await rpc('admin_stats', { p_days: giorni });
-  const G = s.giorni || [];
-  const tot = (k) => G.reduce((a, x) => a + (x[k] || 0), 0);
+  // "Dall'inizio": si parte dal primo giorno in cui qualcuno ha aperto l'app (la prima release)
+  const G0 = s.giorni || [];
+  const primo = G0.findIndex((g) => g.n > 0);
+  const G = giorni >= 365 && primo > 0 ? G0.slice(primo) : G0;
+  const lungo = (d) => new Date(d).toLocaleDateString('it-IT', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
+  const righe = G.map((g) => ({ Giorno: g.day, Persone: g.n, Tester: g.tester, Altri: g.n - g.tester, Android: g.android, iPhone: g.ios, 'Nuovi account': g.nuovi, Scansioni: g.scansioni }));
+  const picco = G.reduce((m, g) => (g.n > (m ? m.n : -1) ? g : m), null);
+  const tot = (k) => G.reduce((a, g) => a + (g[k] || 0), 0);
   const andr = tot('android'), ios = tot('ios');
   const box = (n, t, e) => `<div class="card stat"><span class="e">${e}</span><div class="n">${n}</div><div class="t">${t}</div></div>`;
   el.innerHTML = `<div class="hero"><div><h2>Statistiche</h2><div class="mut">Ogni persona conta una volta al giorno. Dati anonimi.</div></div>
-      <div class="row">${[7, 30, 90].map((d) => `<button class="${d === giorni ? '' : 'grey'}" data-d="${d}">${d} giorni</button>`).join('')}</div></div>
+      <div class="row">${[7, 30, 90, 365].map((d) => `<button class="${d === giorni ? '' : 'grey'}" data-d="${d}">${d === 365 ? 'Dall\'inizio' : d + ' giorni'}</button>`).join('')}</div></div>
     <div class="stats">${box(num(s.oggi), 'Persone oggi', '👥')}${box(num(s.ieri), 'Persone ieri', '🕐')}${box(num(s.media7), 'Media al giorno (7 gg)', '📊')}
       ${box(num(s.attivi7), 'Attivi in 7 giorni', '📅')}${box(num(s.attivi30), 'Attivi in 30 giorni', '🗓️')}${box(num(s.utenti), 'Account registrati', '👤')}${box(num(s.premium), 'Premium', '⭐')}</div>
     <div class="card"><h2>Persone al giorno</h2>${bars(G, 'n', (x) => `${day(x.day)}: ${x.n} persone (${x.tester} tester)`)}</div>
+    <div class="card"><div class="row" style="justify-content:space-between"><h2>Accessi giorno per giorno</h2><button class="grey" data-csv="1">Scarica CSV (Excel)</button></div>
+      <p class="mut">${G.length ? `Dal ${lungo(G[0].day)} a oggi: ${G.length} giorni.${picco && picco.n ? ` Giorno con più persone: ${lungo(picco.day)} (${num(picco.n)}).` : ''}` : 'Ancora nessun accesso.'} Ogni persona conta una volta al giorno.</p>
+      <div style="max-height:420px;overflow:auto"><table><tr><th>Giorno</th><th>Persone</th><th>di cui tester</th><th>Android</th><th>iPhone</th><th>Nuovi account</th><th>Scansioni</th></tr>${[...G].reverse().map((g) => `<tr><td>${lungo(g.day)}</td><td><b>${num(g.n)}</b></td><td>${num(g.tester)}</td><td>${num(g.android)}</td><td>${num(g.ios)}</td><td>${num(g.nuovi)}</td><td>${num(g.scansioni)}</td></tr>`).join('') || '<tr><td colspan="7">Nessun dato</td></tr>'}</table></div></div>
     <div class="card"><h2>Nuovi account al giorno</h2>${bars(G, 'nuovi', (x) => `${day(x.day)}: ${x.nuovi} nuovi`)}</div>
     <div class="card"><h2>Scansioni al giorno</h2>${bars(G, 'scansioni', (x) => `${day(x.day)}: ${x.scansioni} scansioni`)}</div>
     <div class="card"><h2>Telefoni (accessi nel periodo)</h2><div class="row" style="justify-content:space-between"><span>🤖 Android ${num(andr)}</span><span>🍏 iPhone ${num(ios)}</span></div>
@@ -430,6 +439,7 @@ T.stats = async (el, giorni = 30) => {
   el.onclick = (e) => {
     const b = e.target.closest('button, a[data-go]'); if (!b) return;
     if (b.dataset.d) return T.stats(el, Number(b.dataset.d));
+    if (b.dataset.csv) return download('accessi-celi.csv', csvOf(righe));
     if (b.dataset.add) { window.celi.prodEan = b.dataset.add; return go('prod'); }
     if (b.dataset.go) { e.preventDefault(); go(b.dataset.go); }
   };
