@@ -97,7 +97,7 @@ def footer():
       <div><p><strong>Scopri</strong></p><p class="links">{sc}<a href="/locali/">Locali senza glutine</a></p></div>
     </div>
     <div style="margin-top:22px;max-width:900px">
-      <p>Informazioni indicative basate sulle etichette e sui dati disponibili: non sono una garanzia né una certificazione, e non sostituiscono il parere del medico o del dietista. Controlla sempre la confezione. Celì non è affiliata né certificata dall'Associazione Italiana Celiachia.</p>
+      <p>Informazioni indicative basate sulle etichette e sui dati disponibili: non sono una garanzia né una certificazione, e non sostituiscono il parere del medico o del dietista. Controlla sempre la confezione. Celì non è affiliata né certificata dall'Associazione Italiana Celiachia (AIC) né dall'Associazione Italiana Latto-Intolleranti (AILI).</p>
       <p>Celì è un'app indipendente e non rappresenta un ente governativo: non è affiliata al Ministero della Salute, al Servizio sanitario nazionale, alle Regioni o alle ASL.</p>
       <p>Fonti ufficiali: <a href="https://www.salute.gov.it/new/it/tema/alimenti-fini-medici-speciali-ed-integratori/registro-nazionale-alimenti-fini-medici-speciali/" rel="noopener">Registro nazionale (Ministero della Salute)</a> · <a href="https://www.salute.gov.it/new/it/avvisi/avvisi-e-richiami-di-prodotti-alimentari/" rel="noopener">Richiami alimentari (Ministero della Salute)</a> · <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2005-07-04;123" rel="noopener">Legge 123/2005</a> · <a href="https://www.gazzettaufficiale.it/eli/gu/2018/08/28/199/sg/pdf" rel="noopener">DM 10 agosto 2018 (limiti di spesa)</a> · <a href="https://eur-lex.europa.eu/eli/reg_impl/2014/828/oj" rel="noopener">Reg. UE 828/2014</a></p>
       <p>Dati prodotti: Open Food Facts (ODbL) · Locali: © contributori OpenStreetMap (ODbL).</p>
@@ -533,7 +533,7 @@ FAQ = [
     ('Celiachia', [
         ('Posso consultare il Registro nazionale?', 'Sì, puoi cercarlo per nome o marca e ricevere un avviso se un prodotto salvato esce dal Registro.'),
         ('Come funzionano i buoni SSN su Celì?', 'Imposti il tuo tetto mensile e registri la spesa con i prodotti erogabili, anche fotografando lo scontrino. I dati restano sul telefono.'),
-        ('Celì è certificata dall\'AIC?', "No. Celì non è affiliata né certificata dall'Associazione Italiana Celiachia: riconosce il marchio Spiga Barrata quando è presente sul prodotto."),
+        ('Celì è certificata dall\'AIC?', "No. Celì non è affiliata né certificata dall'Associazione Italiana Celiachia (AIC) né dall'Associazione Italiana Latto-Intolleranti (AILI): riconosce il marchio Spiga Barrata quando è presente sul prodotto."),
     ]),
     ('Sicurezza e privacy', [
         ('Dove vengono conservati i miei dati?', 'Intolleranze, profili familiari, buoni SSN e diario restano sul tuo telefono. Sui server arrivano solo i dati necessari al funzionamento, elencati nell\'informativa privacy.'),
@@ -785,7 +785,7 @@ PAGES['collaborazioni'] = dict(
 <li><strong>I dati dei produttori sono benvenuti, ma verificabili:</strong> valgono le stesse regole di tutte le altre fonti, e l'etichetta resta il riferimento.</li>
 <li><strong>Trasparenza:</strong> ogni contenuto realizzato in collaborazione o con un compenso viene dichiarato come tale. Se in futuro Celì userà link di affiliazione, saranno sempre segnalati.</li>
 <li><strong>Privacy:</strong> nessuna collaborazione prevede la cessione dei dati di chi usa l'app. Mai.</li>
-<li><strong>Nessuna certificazione:</strong> Celì non certifica prodotti né locali e non è affiliata all'Associazione Italiana Celiachia.</li>
+<li><strong>Nessuna certificazione:</strong> Celì non certifica prodotti né locali e non è affiliata all'Associazione Italiana Celiachia né all'Associazione Italiana Latto-Intolleranti (AILI).</li>
 </ul>""") +
     S('Materiali per la stampa', """<p>Puoi usare questi materiali per parlare di Celì, senza modificarli e citando il sito <a href="/">celiapp.it</a>.</p>
 <ul>

@@ -8,4 +8,4 @@ Dati pubblici dell'app **Celì**:
 
 Dati prodotti: [Open Food Facts](https://world.openfoodfacts.org), licenza [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
 
-Celì non è affiliata né certificata dall'Associazione Italiana Celiachia (AIC).
+Celì non è affiliata né certificata dall'Associazione Italiana Celiachia (AIC) né dall'Associazione Italiana Latto-Intolleranti (AILI).

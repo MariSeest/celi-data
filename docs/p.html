@@ -77,7 +77,7 @@ const row = (mode, score, level) => {
       ${p.registro ? '<span class="ssn">Nel Registro nazionale: erogabile con buoni SSN</span>' : ''}
       ${row('glutine', p.score, p.level)}${row('lattosio', p.lf_score, p.lf_level)}${row('vegano', p.veg_score, p.veg_level)}
       <div class="warn">⚠︎ Informazioni indicative, non una garanzia: controlla sempre l'etichetta della confezione. Le ricette dei prodotti possono cambiare.</div>
-      <p><small>Dati da Open Food Facts (licenza ODbL), dal Registro nazionale del Ministero della Salute e dalla community di Celì. Celì non è affiliata né certificata dall'AIC.</small></p>`;
+      <p><small>Dati da Open Food Facts (licenza ODbL), dal Registro nazionale del Ministero della Salute e dalla community di Celì. Celì non è affiliata né certificata dall'AIC o dall'AILI.</small></p>`;
   } catch (e) {
     m.innerHTML = '<p>Non riesco a caricare il prodotto. Riprova più tardi.</p>';
   }
