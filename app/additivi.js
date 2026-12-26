@@ -13,7 +13,7 @@ export default function Additivi() {
   const [q, setQ] = useState('');
   const res = cercaAdditivi(q);
   return (
-    <ScrollView style={{ backgroundColor: c.bg }} contentContainerStyle={[s.wrap, { paddingBottom: 16 + ins.bottom }]} keyboardShouldPersistTaps="handled">
+    <ScrollView keyboardDismissMode="on-drag" style={{ backgroundColor: c.bg }} contentContainerStyle={[s.wrap, { paddingBottom: 16 + ins.bottom }]} keyboardShouldPersistTaps="handled">
       <Text>Cerca un additivo per sigla (E330, 330) o per nome (acido citrico). Funziona anche senza internet.</Text>
       <Input value={q} onChangeText={setQ} placeholder="Es. E471 o lecitina" autoCorrect={false} accessibilityLabel="Cerca un additivo" />
       {q.trim().length >= 2 && !res.length && <Text style={s.mut}>Nessun additivo trovato tra quelli più comuni. Controlla la sigla sull'etichetta.</Text>}
