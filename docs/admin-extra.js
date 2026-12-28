@@ -25,20 +25,17 @@ const romeToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rom
 // Panoramica: persone di oggi, giorno del test chiuso, promemoria in scadenza
 // ---------------------------------------------------------------------------------------------
 window.celi.homeExtra = async () => {
-  const [st, kv, todos, ric, uv] = await Promise.all([
+  const [st, kv, todos] = await Promise.all([
     quiet('admin_stats', { p_days: 14 }, null),
     sb.from('admin_kv').select('key,value').in('key', ['test_chiuso_inizio']).then((r) => r.data || []),
     sb.from('admin_todos').select('*').eq('done', false).order('due', { ascending: true, nullsFirst: false }).limit(5).then((r) => r.data || []),
-    quiet('admin_ricorrenti', { p_days: 7 }, null),
-    quiet('admin_utenti_veri', undefined, null),
   ]);
   const inizio = kv.find((x) => x.key === 'test_chiuso_inizio')?.value;
   const giorno = inizio ? Math.floor((Date.parse(romeToday()) - Date.parse(inizio)) / 864e5) + 1 : null;
   const scad = todos.filter((t) => t.due && t.due <= romeToday());
   return `<div class="stats">
-      <div class="card stat" data-go="stats"><span class="e">👥</span><div class="n">${num(uv ? uv.oggi : st?.oggi)}</div><div class="t">${uv ? 'Utenti attivi oggi' : 'Persone oggi'} (ieri ${num(uv ? uv.ieri : st?.ieri)})</div></div>
-      <div class="card stat" data-go="stats"><span class="e">📅</span><div class="n">${num(uv ? uv.attivi7 : st?.attivi7)}</div><div class="t">${uv ? 'Utenti attivi negli ultimi 7 giorni' : 'Persone diverse negli ultimi 7 giorni'}</div></div>
-      ${(uv ? uv.ricorrenti7 : ric) == null ? '' : `<div class="card stat" data-go="stats"><span class="e">🔁</span><div class="n">${num(uv ? uv.ricorrenti7 : ric)}</div><div class="t">Tornate in almeno 2 giorni diversi (7 giorni)</div></div>`}
+      <div class="card stat" data-go="stats"><span class="e">👥</span><div class="n">${num(st?.oggi)}</div><div class="t">Persone oggi (ieri ${num(st?.ieri)})</div></div>
+      <div class="card stat" data-go="stats"><span class="e">📅</span><div class="n">${num(st?.attivi7)}</div><div class="t">Attivi negli ultimi 7 giorni</div></div>
       <div class="card stat ${giorno && giorno < 14 ? '' : 'okk'}" data-go="check"><span class="e">⏱️</span><div class="n">${giorno ? `${Math.min(giorno, 14)}/14` : '—'}</div><div class="t">${giorno ? (giorno >= 14 ? 'Test chiuso: 14 giorni fatti!' : 'Giorni di test chiuso') : 'Imposta l\'inizio del test in Checklist'}</div></div>
       <div class="card stat ${scad.length ? 'alert' : ''}" data-go="todo"><span class="e">📝</span><div class="n">${scad.length}</div><div class="t">Promemoria scaduti o di oggi</div></div>
     </div>
@@ -137,9 +134,9 @@ function bindEditor(el, after) {
 }
 // Correzioni dei dati proposte dagli utenti: si possono modificare prima di approvarle
 const CAMPI_CORR = { name: 'Nome', brand: 'Marca', ingredients: 'Ingredienti', traces: 'Tracce', claim_sg: 'Scritta "senza glutine"', spiga: 'Spiga barrata',
-  claim_lf: 'Scritta "senza lattosio"', claim_mf: 'Scritta "senza latte"', claim_vegan: 'Scritta "vegano"', energy_kcal: 'Energia (kcal/100 g)', fat: 'Grassi (g/100 g)',
+  claim_lf: 'Scritta "senza lattosio"', claim_mf: 'Scritta "senza latte"', claim_vegan: 'Scritta "vegano"', naturally_gf: 'Dovrebbe essere naturalmente senza glutine', naturally_lf: 'Dovrebbe essere naturalmente senza lattosio', energy_kcal: 'Energia (kcal/100 g)', fat: 'Grassi (g/100 g)',
   saturated_fat: 'di cui saturi', carbs: 'Carboidrati', sugars: 'di cui zuccheri', fiber: 'Fibre', proteins: 'Proteine', salt: 'Sale' };
-const SINO_CORR = ['claim_sg', 'spiga', 'claim_lf', 'claim_mf', 'claim_vegan'];
+const SINO_CORR = ['claim_sg', 'spiga', 'claim_lf', 'claim_mf', 'claim_vegan', 'naturally_gf', 'naturally_lf'];
 function campoCorr(id, k, val) {
   const name = `c-${id}-${k}`;
   if (SINO_CORR.includes(k)) return `<select data-k="${k}" id="${name}"><option value="si" ${val === 'si' ? 'selected' : ''}>Sì</option><option value="no" ${val === 'no' ? 'selected' : ''}>No</option></select>`;
@@ -411,28 +408,15 @@ T.ann = async (el) => {
 T.stats = async (el, giorni = 30) => {
   loading(el);
   const s = await rpc('admin_stats', { p_days: giorni });
-  const ric = await quiet('admin_ricorrenti', { p_days: 7 }, null);
-  const uv = await quiet('admin_utenti_veri', undefined, null);
-  // "Dall'inizio": si parte dal primo giorno in cui qualcuno ha aperto l'app (la prima release)
-  const G0 = s.giorni || [];
-  const primo = G0.findIndex((g) => g.n > 0);
-  const G = giorni >= 365 && primo > 0 ? G0.slice(primo) : G0;
-  const lungo = (d) => new Date(d).toLocaleDateString('it-IT', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
-  const righe = G.map((g) => ({ Giorno: g.day, Persone: g.n, Tester: g.tester, Altri: g.n - g.tester, Android: g.android, iPhone: g.ios, 'Nuovi account': g.nuovi, Scansioni: g.scansioni }));
-  const picco = G.reduce((m, g) => (g.n > (m ? m.n : -1) ? g : m), null);
-  const tot = (k) => G.reduce((a, g) => a + (g[k] || 0), 0);
+  const G = s.giorni || [];
+  const tot = (k) => G.reduce((a, x) => a + (x[k] || 0), 0);
   const andr = tot('android'), ios = tot('ios');
   const box = (n, t, e) => `<div class="card stat"><span class="e">${e}</span><div class="n">${n}</div><div class="t">${t}</div></div>`;
   el.innerHTML = `<div class="hero"><div><h2>Statistiche</h2><div class="mut">Ogni persona conta una volta al giorno. Dati anonimi.</div></div>
-      <div class="row">${[7, 30, 90, 365].map((d) => `<button class="${d === giorni ? '' : 'grey'}" data-d="${d}">${d === 365 ? 'Dall\'inizio' : d + ' giorni'}</button>`).join('')}</div></div>
-    ${uv ? `<div class="stats">${box(num(uv.registrati), 'Utenti registrati (con email)', '👤')}${box(num(uv.oggi), 'Utenti attivi oggi', '👥')}${box(num(uv.ieri), 'Utenti attivi ieri', '🕐')}${box(num(uv.attivi7), 'Utenti attivi in 7 giorni', '📅')}
-      ${box(num(uv.ricorrenti7), 'Tornati in 2+ giorni (7 gg)', '🔁')}${box(num(uv.attivi30), 'Utenti attivi in 30 giorni', '🗓️')}${box(num(s.premium), 'Premium', '⭐')}${box(num(uv.anonimi), 'Account anonimi (senza email)', '👻')}</div>
-      <div class="mut" style="margin:6px 2px 14px">Gli utenti veri sono quelli con email. Gli anonimi nascono a ogni installazione o cancellazione dati: una persona può averne più d'uno, per questo sono tenuti a parte.</div>` : `<div class="stats">${box(num(s.oggi), 'Persone oggi', '👥')}${box(num(s.ieri), 'Persone ieri', '🕐')}${box(num(s.media7), 'Media al giorno (7 gg)', '📊')}
-      ${box(num(s.attivi7), 'Persone diverse in 7 giorni', '📅')}${ric === null ? '' : box(num(ric), 'Tornate in 2+ giorni (7 gg)', '🔁')}${box(num(s.attivi30), 'Attivi in 30 giorni', '🗓️')}${box(num(s.utenti), 'Account registrati', '👤')}${box(num(s.premium), 'Premium', '⭐')}</div>`}
+      <div class="row">${[7, 30, 90].map((d) => `<button class="${d === giorni ? '' : 'grey'}" data-d="${d}">${d} giorni</button>`).join('')}</div></div>
+    <div class="stats">${box(num(s.oggi), 'Persone oggi', '👥')}${box(num(s.ieri), 'Persone ieri', '🕐')}${box(num(s.media7), 'Media al giorno (7 gg)', '📊')}
+      ${box(num(s.attivi7), 'Attivi in 7 giorni', '📅')}${box(num(s.attivi30), 'Attivi in 30 giorni', '🗓️')}${box(num(s.utenti), 'Account registrati', '👤')}${box(num(s.premium), 'Premium', '⭐')}</div>
     <div class="card"><h2>Persone al giorno</h2>${bars(G, 'n', (x) => `${day(x.day)}: ${x.n} persone (${x.tester} tester)`)}</div>
-    <div class="card"><div class="row" style="justify-content:space-between"><h2>Accessi giorno per giorno</h2><button class="grey" data-csv="1">Scarica CSV (Excel)</button></div>
-      <p class="mut">${G.length ? `Dal ${lungo(G[0].day)} a oggi: ${G.length} giorni.${picco && picco.n ? ` Giorno con più persone: ${lungo(picco.day)} (${num(picco.n)}).` : ''}` : 'Ancora nessun accesso.'} Ogni persona conta una volta al giorno.</p>
-      <div style="max-height:420px;overflow:auto"><table><tr><th>Giorno</th><th>Persone</th><th>di cui tester</th><th>Android</th><th>iPhone</th><th>Nuovi account</th><th>Scansioni</th></tr>${[...G].reverse().map((g) => `<tr><td>${lungo(g.day)}</td><td><b>${num(g.n)}</b></td><td>${num(g.tester)}</td><td>${num(g.android)}</td><td>${num(g.ios)}</td><td>${num(g.nuovi)}</td><td>${num(g.scansioni)}</td></tr>`).join('') || '<tr><td colspan="7">Nessun dato</td></tr>'}</table></div></div>
     <div class="card"><h2>Nuovi account al giorno</h2>${bars(G, 'nuovi', (x) => `${day(x.day)}: ${x.nuovi} nuovi`)}</div>
     <div class="card"><h2>Scansioni al giorno</h2>${bars(G, 'scansioni', (x) => `${day(x.day)}: ${x.scansioni} scansioni`)}</div>
     <div class="card"><h2>Telefoni (accessi nel periodo)</h2><div class="row" style="justify-content:space-between"><span>🤖 Android ${num(andr)}</span><span>🍏 iPhone ${num(ios)}</span></div>
@@ -446,7 +430,6 @@ T.stats = async (el, giorni = 30) => {
   el.onclick = (e) => {
     const b = e.target.closest('button, a[data-go]'); if (!b) return;
     if (b.dataset.d) return T.stats(el, Number(b.dataset.d));
-    if (b.dataset.csv) return download('accessi-celi.csv', csvOf(righe));
     if (b.dataset.add) { window.celi.prodEan = b.dataset.add; return go('prod'); }
     if (b.dataset.go) { e.preventDefault(); go(b.dataset.go); }
   };
@@ -660,6 +643,7 @@ T.mail = async (el) => {
       <p><input id="ml-to" placeholder="A: email, separate da virgola"></p>
       <p><input id="ml-cc" placeholder="Cc (facoltativo)"></p>
       <p><input id="ml-bcc" placeholder="Ccn: indirizzi nascosti, separati da virgola (fino a 50)"></p>
+      <p class="row" style="gap:8px;flex-wrap:wrap"><button class="grey" id="ml-bcc-t" type="button">Metti tutti i tester in Ccn</button><button class="grey" id="ml-bcc-x" type="button">Svuota Ccn</button><span class="mut" id="ml-bcc-n"></span></p>
       <p><input id="ml-rt" placeholder="Rispondi a" value="${esc(info.reply_to || '')}"></p>
       <p><input id="ml-sub" maxlength="200" placeholder="Oggetto"></p>
       <p><textarea id="ml-txt" style="min-height:240px" placeholder="Testo della mail (i link diventano cliccabili)"></textarea></p>
@@ -683,6 +667,21 @@ T.mail = async (el) => {
   };
   ['ml-txt', 'ml-to', 'ml-cc', 'ml-bcc', 'ml-sub'].forEach((id) => $(id).addEventListener('input', pv));
   ['ml-from', 'ml-sign'].forEach((id) => $(id).addEventListener('change', pv));
+  // Tutti i tester in Ccn: gli indirizzi restano nascosti ai destinatari (massimo 50 per mail)
+  $('ml-bcc-t').onclick = async () => {
+    const b = $('ml-bcc-t'); b.disabled = true;
+    try {
+      const q = await rpc('admin_queues');
+      const tutti = [...new Set((q.tester || []).map((t) => String(t.email || '').trim().toLowerCase()).filter((x) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)))];
+      const lista = tutti.slice(0, 50);
+      const gia = $('ml-bcc').value.split(/[,;\s]+/).filter(Boolean).map((x) => x.toLowerCase());
+      $('ml-bcc').value = [...new Set([...gia, ...lista])].slice(0, 50).join(', ');
+      $('ml-bcc-n').textContent = tutti.length > 50 ? `Ne ho messi 50 su ${tutti.length}: manda una seconda mail per gli altri ${tutti.length - 50}.` : `${lista.length} tester in Ccn, nascosti ai destinatari.`;
+      pv();
+    } catch { toast('Non riesco a leggere i tester'); }
+    b.disabled = false;
+  };
+  $('ml-bcc-x').onclick = () => { $('ml-bcc').value = ''; $('ml-bcc-n').textContent = ''; pv(); };
   pv();
   $('ml-send').onclick = async () => {
     const to = $('ml-to').value.trim(), subject = $('ml-sub').value.trim(), text = $('ml-txt').value.trim();
