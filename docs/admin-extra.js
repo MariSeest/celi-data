@@ -691,7 +691,9 @@ T.mail = async (el) => {
     try {
       const q = await rpc('admin_queues');
       const tutti = [...new Set((q.tester || []).map((t) => String(t.email || '').trim().toLowerCase()).filter((x) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)))];
-      const lista = tutti.slice(0, 50);
+      const { data: bl } = await sb.from('email_non_contattare').select('email');
+      const bloccate = new Set((bl || []).map((r) => String(r.email).toLowerCase()));
+      const lista = tutti.filter((x) => !bloccate.has(x)).slice(0, 50);
       const gia = $('ml-bcc').value.split(/[,;\s]+/).filter(Boolean).map((x) => x.toLowerCase());
       $('ml-bcc').value = [...new Set([...gia, ...lista])].slice(0, 50).join(', ');
       $('ml-bcc-n').textContent = tutti.length > 50 ? `Ne ho messi 50 su ${tutti.length}: manda una seconda mail per gli altri ${tutti.length - 50}.` : `${lista.length} tester in Ccn, nascosti ai destinatari.`;
@@ -702,7 +704,14 @@ T.mail = async (el) => {
   $('ml-bcc-x').onclick = () => { $('ml-bcc').value = ''; $('ml-bcc-n').textContent = ''; pv(); };
   $('ml-send').onclick = async () => {
     const to = $('ml-to').value.trim(), subject = $('ml-sub').value.trim(), text = $('ml-txt').value.trim();
-    const bcc = $('ml-bcc').value.trim();
+    let bcc = $('ml-bcc').value.trim();
+    try {
+      const { data: bl } = await sb.from('email_non_contattare').select('email');
+      const bloccate = new Set((bl || []).map((r) => String(r.email).toLowerCase()));
+      const prima = bcc;
+      bcc = bcc.split(/[,;\s]+/).filter((x) => x && !bloccate.has(x.toLowerCase())).join(', ');
+      if (bcc !== prima) { $('ml-bcc').value = bcc; toast('Tolti dal Ccn gli indirizzi che non vogliono più mail'); }
+    } catch { /* se non legge l'elenco, invia comunque */ }
     if ((!to && !bcc) || !subject || !text) return toast('Servono destinatario (A o Ccn), oggetto e testo');
     if (!confirm(`Inviare la mail "${subject}" a: ${to || 'te stessa'}${$('ml-cc').value ? ' (cc ' + $('ml-cc').value + ')' : ''}${bcc ? ` e ${bcc.split(/[,;\s]+/).filter(Boolean).length} persone in Ccn` : ''}?`)) return;
     $('ml-send').disabled = true;
